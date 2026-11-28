@@ -80,7 +80,7 @@ test.describe('Phase 3 Batch 3.3 — Section 08b Embedded Concierge & Sections 0
       })
     ).toBeVisible();
     await expect(
-      page.getByRole('heading', { level: 2, name: 'Meet the team behind the work.' })
+      page.getByRole('heading', { level: 2, name: 'Here’s what working together looks like.' })
     ).toBeVisible();
     await expect(
       page.getByRole('heading', {

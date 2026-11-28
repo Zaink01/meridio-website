@@ -1,112 +1,38 @@
 import Image from 'next/image';
-import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { MotionReveal } from '@/components/ui/MotionPrimitives';
 import { SectionBand } from '@/components/ui/SectionBand';
 import { MERIDIO_FLAGS } from '@/content/flags';
-import {
-  getWiderTeamCapabilities,
-  HOME_TEAM_STUDIO_CONTENT,
-  STUDIO_CONCEPT_ATTRIBUTION,
-} from '@/content/home';
+import { HOME_TEAM_STUDIO_CONTENT, STUDIO_CONCEPT_ATTRIBUTION } from '@/content/home';
 
 export interface TeamStudioSectionProps {
-  /** Optional overrides strictly for testing conditional governance flags. */
-  virtualSamplingConfirmed?: boolean;
+  /** Optional override strictly for testing conditional governance flags. */
   studioVideoReady?: boolean;
 }
 
 export function TeamStudioSection({
-  virtualSamplingConfirmed,
   studioVideoReady = MERIDIO_FLAGS.STUDIO_VIDEO_READY,
 }: TeamStudioSectionProps) {
-  const capabilities = getWiderTeamCapabilities(virtualSamplingConfirmed);
-  const { widerTeam, studioIntro } = HOME_TEAM_STUDIO_CONTENT;
+  const { studioIntro } = HOME_TEAM_STUDIO_CONTENT;
 
   return (
     <SectionBand id="team" surface="light" spacing="default" aria-labelledby="team-heading">
-      <Container className="space-y-16 lg:space-y-20">
-        {/* Part A — Collective Team Introduction + Approved Section 9 Wider-Team Capabilities */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          <MotionReveal className="space-y-6 lg:col-span-5">
-            <Eyebrow>{HOME_TEAM_STUDIO_CONTENT.eyebrow}</Eyebrow>
-            <h2
-              id="team-heading"
-              className="text-display-section font-medium text-[var(--text-on-light)]"
-            >
-              {HOME_TEAM_STUDIO_CONTENT.headingStem}{' '}
-              <span className="font-editorial-italic">
-                {HOME_TEAM_STUDIO_CONTENT.headingEmphasis}
-              </span>
-            </h2>
-            <div className="space-y-4 text-body-lead text-[var(--text-on-light-muted)]">
-              <p>{HOME_TEAM_STUDIO_CONTENT.paragraphOne}</p>
-              <p>{HOME_TEAM_STUDIO_CONTENT.paragraphTwo}</p>
-            </div>
-            <div className="pt-2">
-              <ButtonLink
-                href={HOME_TEAM_STUDIO_CONTENT.cta.href}
-                variant="outline-light"
-                size="lg"
-              >
-                {HOME_TEAM_STUDIO_CONTENT.cta.label}
-              </ButtonLink>
-            </div>
-          </MotionReveal>
-
-          <MotionReveal delay={0.06} className="lg:col-span-7">
-            <div className="rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-elevated)] p-6 sm:p-8">
-              <div className="space-y-3 border-b border-[var(--border-light)] pb-6">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-text-on-light)]">
-                  Capabilities across the collection journey
-                </p>
-                <h3 className="text-heading-card font-semibold text-[var(--text-on-light)]">
-                  {widerTeam.heading}
-                </h3>
-                <p className="max-w-[58ch] text-[0.9375rem] leading-relaxed text-[var(--text-on-light-muted)]">
-                  {widerTeam.body}
-                </p>
-              </div>
-
-              <ol className="grid grid-cols-1 divide-y divide-[var(--border-light)] sm:grid-cols-2 sm:divide-y-0">
-                {capabilities.map((item, idx) => (
-                  <li
-                    key={item.stage}
-                    className={
-                      idx % 2 === 0
-                        ? 'flex items-start gap-3.5 border-b border-[var(--border-light)] py-4 sm:border-r sm:pr-5'
-                        : 'flex items-start gap-3.5 border-b border-[var(--border-light)] py-4 sm:pl-5'
-                    }
-                  >
-                    <span className="mt-0.5 font-mono text-xs font-medium text-[var(--accent-text-on-light)]">
-                      {item.stage}
-                    </span>
-                    <span className="text-sm font-medium leading-snug text-[var(--text-on-light)]">
-                      {item.capability}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-
-              <p className="pt-5 font-mono text-xs leading-relaxed text-[var(--text-on-light-muted)]">
-                {widerTeam.scopeNote}
-              </p>
-            </div>
-          </MotionReveal>
-        </div>
-
-        {/* Part B — Come Into the Studio (Zero inactive play button until video is recorded) */}
-        <MotionReveal delay={0.08}>
+      <Container>
+        {/* Come Into the Studio (Zero inactive play button until video is recorded) */}
+        <MotionReveal>
           <div className="overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-sand)]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-6 lg:p-10">
                 <div className="space-y-4">
                   <Eyebrow>{studioIntro.eyebrow}</Eyebrow>
-                  <h3 className="text-[clamp(1.625rem,2.6vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--text-on-light)]">
+                  <h2
+                    id="team-heading"
+                    className="text-[clamp(1.625rem,2.6vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--text-on-light)]"
+                  >
                     {studioIntro.headingStem}{' '}
                     <span className="font-editorial-italic">{studioIntro.headingEmphasis}</span>
-                  </h3>
+                  </h2>
                   <p className="max-w-[48ch] text-base leading-relaxed text-[var(--text-on-light-muted)]">
                     {studioIntro.body}
                   </p>

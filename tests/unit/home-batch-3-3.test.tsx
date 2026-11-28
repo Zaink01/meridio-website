@@ -8,7 +8,6 @@ import {
   getWiderTeamCapabilities,
   HOME_CONNECTED_WORK_CONTENT,
   HOME_HOW_IT_WORKS_CONTENT,
-  HOME_TEAM_STUDIO_CONTENT,
   HOME_WAYS_TO_WORK_CONTENT,
 } from '@/content/home';
 
@@ -65,7 +64,7 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     }
   });
 
-  it('renders Section 11 Meet Meridio with Section 9 wider-team capabilities and NO inactive play button when video is unrecorded', () => {
+  it('renders Section 11 Studio Introduction with NO inactive play button and omits the removed team capabilities block', () => {
     expect(getWiderTeamCapabilities(false).some((c) => c.capability.includes('CLO 3D'))).toBe(
       false
     );
@@ -73,19 +72,15 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
 
     const { container } = render(<TeamStudioSection />);
 
-    expect(screen.getByText('THE PEOPLE IN YOUR CORNER')).toBeInTheDocument();
+    expect(screen.queryByText('THE PEOPLE IN YOUR CORNER')).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Meet the team behind the work.' })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        level: 3,
-        name: HOME_TEAM_STUDIO_CONTENT.widerTeam.heading,
-      })
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Get to know us' })).toHaveAttribute('href', '/about');
+      screen.queryByRole('heading', { level: 2, name: 'Meet the team behind the work.' })
+    ).not.toBeInTheDocument();
 
     expect(screen.getByText('COME INTO THE STUDIO')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Here’s what working together looks like.' })
+    ).toBeInTheDocument();
     expect(screen.getByText('A hello from Meridio')).toBeInTheDocument();
 
     // Strict brief rule: NO inactive play button and NO <video> until STUDIO_VIDEO_READY === true
