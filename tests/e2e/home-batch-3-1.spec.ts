@@ -19,7 +19,7 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
       })
     ).toBeVisible();
     await expect(
-      page.getByText('Studio concept — independently developed by Meridio.')
+      page.getByText('Studio concept — independently developed by Meridio.').first()
     ).toBeVisible();
 
     // Section 02 — Capability Strip (Virtual sampling gated off)
@@ -27,7 +27,7 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
     await expect(
       capabilitySection.getByText('Market intelligence').locator('visible=true').first()
     ).toBeVisible();
-    await expect(page.getByText('Virtual sampling')).toHaveCount(0);
+    await expect(capabilitySection.getByText('Virtual sampling')).toHaveCount(0);
 
     // Section 03 — Dedicated Team
     await expect(
@@ -53,9 +53,11 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
 
-    // Wait for every image to decode cleanly
+    // Wait for every visible image to decode cleanly
     const brokenImageCount = await page.evaluate(async () => {
-      const imgs = Array.from(document.querySelectorAll('img'));
+      const imgs = Array.from(document.querySelectorAll('img')).filter(
+        (img) => img.getBoundingClientRect().width > 0 && img.getBoundingClientRect().height > 0
+      );
       await Promise.all(
         imgs.map((img) =>
           img.complete

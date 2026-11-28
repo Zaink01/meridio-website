@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#EDE7DD"/>
+  <rect x="24" y="24" width="592" height="372" rx="8" fill="#FAF8F5" stroke="#DDD5C9"/>
+  <text x="48" y="58" fill="#57514B" font-family="monospace" font-size="11" letter-spacing="1.5">STUDIO CONCEPT · MARKET INTELLIGENCE TO RANGE DECISION</text>
+  <line x1="48" y1="74" x2="592" y2="74" stroke="#DDD5C9"/>
+
+  <!-- Column 1: Market Signals -->
+  <rect x="48" y="94" width="166" height="276" rx="6" fill="#F6F3EE" stroke="#DDD5C9"/>
+  <text x="64" y="120" fill="#A63820" font-family="monospace" font-size="10">01 · SIGNALS</text>
+  <text x="64" y="144" fill="#161413" font-family="sans-serif" font-size="13" font-weight="600">Buying patterns</text>
+  <line x1="64" y1="158" x2="198" y2="158" stroke="#DDD5C9"/>
+  <text x="64" y="184" fill="#57514B" font-family="sans-serif" font-size="11">Relaxed tailoring</text>
+  <rect x="64" y="194" width="122" height="8" rx="4" fill="#161413"/>
+  <rect x="186" y="194" width="12" height="8" rx="4" fill="#DDD5C9"/>
+  <text x="64" y="226" fill="#57514B" font-family="sans-serif" font-size="11">Natural linen blends</text>
+  <rect x="64" y="236" width="106" height="8" rx="4" fill="#B84229"/>
+  <rect x="170" y="236" width="28" height="8" rx="4" fill="#DDD5C9"/>
+  <text x="64" y="268" fill="#57514B" font-family="sans-serif" font-size="11">Transitional layers</text>
+  <rect x="64" y="278" width="92" height="8" rx="4" fill="#57514B"/>
+  <rect x="156" y="278" width="42" height="8" rx="4" fill="#DDD5C9"/>
+  <text x="64" y="324" fill="#57514B" font-family="sans-serif" font-size="10">Illustrative demand</text>
+  <text x="64" y="340" fill="#57514B" font-family="sans-serif" font-size="10">direction review</text>
+
+  <!-- Arrow 1 -->
+  <path d="M218 232 L233 232 M229 228 L233 232 L229 236" stroke="#B84229" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Column 2: Competitor Review -->
+  <rect x="237" y="94" width="166" height="276" rx="6" fill="#F6F3EE" stroke="#DDD5C9"/>
+  <text x="253" y="120" fill="#A63820" font-family="monospace" font-size="10">02 · COMPETITORS</text>
+  <text x="253" y="144" fill="#161413" font-family="sans-serif" font-size="13" font-weight="600">Whitespace map</text>
+  <line x1="253" y1="158" x2="387" y2="158" stroke="#DDD5C9"/>
+  <rect x="253" y="176" width="134" height="122" rx="4" fill="#FAF8F5" stroke="#DDD5C9"/>
+  <line x1="320" y1="176" x2="320" y2="298" stroke="#DDD5C9" stroke-dasharray="3 3"/>
+  <line x1="253" y1="237" x2="387" y2="237" stroke="#DDD5C9" stroke-dasharray="3 3"/>
+  <circle cx="282" cy="264" r="6" fill="#B8B0A6"/>
+  <circle cx="298" cy="248" r="6" fill="#B8B0A6"/>
+  <circle cx="352" cy="256" r="6" fill="#B8B0A6"/>
+  <circle cx="354" cy="204" r="9" fill="#F4E4DE" stroke="#B84229" stroke-width="2"/>
+  <text x="253" y="324" fill="#161413" font-family="sans-serif" font-size="10" font-weight="600">Target positioning</text>
+  <text x="253" y="340" fill="#57514B" font-family="sans-serif" font-size="10">Price &amp; silhouette gap</text>
+
+  <!-- Arrow 2 -->
+  <path d="M407 232 L422 232 M418 228 L422 232 L418 236" stroke="#B84229" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Column 3: Collection Decision -->
+  <rect x="426" y="94" width="166" height="276" rx="6" fill="#F4E4DE" stroke="#B84229"/>
+  <text x="442" y="120" fill="#A63820" font-family="monospace" font-size="10">03 · RANGE PLAN</text>
+  <text x="442" y="144" fill="#161413" font-family="sans-serif" font-size="13" font-weight="600">Range decisions</text>
+  <line x1="442" y1="158" x2="576" y2="158" stroke="#B84229" stroke-opacity="0.3"/>
+  <text x="442" y="186" fill="#161413" font-family="sans-serif" font-size="11" font-weight="600">Shapes</text>
+  <text x="442" y="202" fill="#57514B" font-family="sans-serif" font-size="10">Unlined jacket + wide pant</text>
+  <text x="442" y="232" fill="#161413" font-family="sans-serif" font-size="11" font-weight="600">Colour palette</text>
+  <rect x="442" y="242" width="24" height="16" rx="3" fill="#F6F3EE" stroke="#DDD5C9"/>
+  <rect x="472" y="242" width="24" height="16" rx="3" fill="#C9B9A6"/>
+  <rect x="502" y="242" width="24" height="16" rx="3" fill="#B84229"/>
+  <rect x="532" y="242" width="24" height="16" rx="3" fill="#161413"/>
+  <text x="442" y="288" fill="#161413" font-family="sans-serif" font-size="11" font-weight="600">Price architecture</text>
+  <text x="442" y="304" fill="#57514B" font-family="sans-serif" font-size="10">Entry, core &amp; hero tiers</text>
+  <text x="442" y="340" fill="#A63820" font-family="monospace" font-size="10">READY FOR DESIGN →</text>
+</svg>

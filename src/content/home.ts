@@ -205,3 +205,189 @@ export const HOME_WORKING_BENEFITS_CONTENT = {
   ],
   closingLine: 'We agree the team, scope and fees together before work begins.',
 } as const;
+
+/**
+ * Approved Homepage Copy — Phase 3, Batch 3.2 (Sections 05–08).
+ *
+ * Preserved verbatim from docs/Meridio-Website-Content-and-Design-Brief.md.
+ * Section 05 incorporates the approved Section 9 Market Intelligence headline
+ * and subheading pair. Section 07 uses src/content/comparison.ts directly.
+ */
+
+export interface ServiceItem {
+  readonly id: string;
+  readonly anchorId: string;
+  readonly index: string;
+  readonly title: string;
+  readonly description: string;
+  readonly artifactSrc: string;
+  readonly artifactAlt: string;
+  readonly artifactCaption: string;
+  readonly stageTag: string;
+}
+
+export const HOME_SERVICES_CONTENT = {
+  eyebrow: 'WHAT WE WORK ON',
+  headingStem: 'Good ideas need a lot of',
+  headingEmphasis: 'good decisions.',
+  headingFull: 'Good ideas need a lot of good decisions.',
+  body: 'We help you make them, from what belongs in the range to what the factory needs to get it right.',
+  marketIntelligenceSpotlight: {
+    anchorId: 'service-intelligence',
+    eyebrow: 'MARKET INTELLIGENCE & CREATIVE STRATEGY',
+    headlineStem: 'A creative point of view.',
+    headlineEmphasis: 'A commercial reason behind it.',
+    headlineFull: 'A creative point of view. A commercial reason behind it.',
+    subheading:
+      'We bring market data, competitor analysis and trend forecasting into your collection decisions. What to make, who it’s for, where to price it—and how to give it a reason to be chosen.',
+    cardTitle: 'A feel for what’s next. The data to back it.',
+    cardBody:
+      'We analyse market data and buying patterns to spot emerging trends and forecast where demand is heading. Then we bring that insight into your collection, from the shapes and colours to the price points.',
+    artifactSrc: '/images/concepts/service-market-intelligence.svg',
+    artifactAlt:
+      'Studio concept showing how market buying signals and competitor whitespace inform collection range and price decisions',
+    artifactCaption: 'Insight connected to range & price-point decisions',
+  },
+  services: [
+    {
+      id: 'collection-design',
+      anchorId: 'service-design',
+      index: '02',
+      title: 'Build the collection',
+      description:
+        'Shapes, colours, fabrics and details that make sense together. Designs you can review, refine and make your own.',
+      artifactSrc: '/images/concepts/hero-fabric-swatches.jpg',
+      artifactAlt:
+        'Tactile linen, wool, charcoal suiting and terracotta swatches paired for collection direction',
+      artifactCaption: 'Shapes, fabrics & colour palette developed together',
+      stageTag: 'Design',
+    },
+    {
+      id: 'sample-development',
+      anchorId: 'service-sampling',
+      index: '03',
+      title: 'Work through the sample',
+      description:
+        'Tech packs, virtual sampling where useful, and physical fit reviews. Turn feedback into clear changes.',
+      artifactSrc: '/images/concepts/hero-studio-draping.jpg',
+      artifactAlt:
+        'Unbleached muslin toile jacket pinned on a linen tailor dress form for physical fit review',
+      artifactCaption: 'Tech packs, physical fit reviews & clear revision notes',
+      stageTag: 'Sampling',
+    },
+    {
+      id: 'production-fit',
+      anchorId: 'service-sourcing',
+      index: '04',
+      title: 'Find the right production fit',
+      description:
+        'Compare supplier capability, quotes, quantities and lead times. Bring the options into one clear conversation.',
+      artifactSrc: '/images/concepts/showcase-sourcing-comparison.svg',
+      artifactAlt:
+        'Studio concept redacted supplier comparison weighing MOQ fit, lead times and compliance scope',
+      artifactCaption: 'Quotes, quantities, capability & lead times side by side',
+      stageTag: 'Sourcing',
+    },
+    {
+      id: 'production-moving',
+      anchorId: 'service-production',
+      index: '05',
+      title: 'Keep production moving',
+      description:
+        'Track approvals, coordinate quality checks and follow up on delivery. Raise issues while there’s still time to act.',
+      artifactSrc: '/images/concepts/service-production-tracker.svg',
+      artifactAlt:
+        'Studio concept production milestone schedule tracking pre-production approvals, inline checks and dispatch',
+      artifactCaption: 'Approvals, quality checks & delivery tracking',
+      stageTag: 'Production',
+    },
+  ] satisfies readonly ServiceItem[],
+  processLink: {
+    label: 'See the process',
+    href: '/#how-it-works',
+  },
+} as const;
+
+export const HOME_STUDIO_WORK_CONTENT = {
+  eyebrow: 'INSIDE THE WORK',
+  headingStem: 'See what goes into',
+  headingEmphasis: 'a collection.',
+  headingFull: 'See what goes into a collection.',
+  body: 'The research behind a direction. The details inside a tech pack. The changes between the first sample and the next. Here’s a closer look at the work.',
+  tiles: [
+    {
+      id: 'thinking-behind-range',
+      caption: 'The thinking behind the range',
+      summary:
+        'Connecting customer signals, fabric hand-feel, and colour balance into a cohesive seasonal direction.',
+      tags: ['Market research', 'Range direction', 'Materials'],
+      src: '/images/concepts/hero-fabric-swatches.jpg',
+      alt: 'Linen, bouclé wool, cotton twill, charcoal and terracotta fabric swatches arranged for range planning',
+      href: '/work',
+    },
+    {
+      id: 'details-make-workable',
+      caption: 'The details that make it workable',
+      summary:
+        'Front and back technical flats, stitch callouts, and construction tolerances prepared for the factory floor.',
+      tags: ['Tech pack', 'Construction', 'Spec sheet'],
+      src: '/images/concepts/hero-tech-flat.jpg',
+      alt: 'Front and back technical flat drawing of a cropped jacket and wide-leg trousers with measurement lines',
+      href: '/work',
+    },
+    {
+      id: 'changed-after-fitting',
+      caption: 'What changed after the fitting',
+      summary:
+        'Pinning the first toile, logging shoulder slope and fusing adjustments, and turning fit feedback into exact pattern revisions.',
+      tags: ['Physical sample', 'Fit review', 'Revisions'],
+      src: '/images/concepts/hero-studio-draping.jpg',
+      alt: 'Pinned unbleached muslin toile jacket on a tailor dress form undergoing fit adjustments',
+      secondarySrc: '/images/concepts/showcase-fit-review.svg',
+      secondaryAlt:
+        'Studio concept fit review table logging first-sample observations and next-revision pattern changes',
+      href: '/work',
+    },
+  ],
+  cta: {
+    label: 'Explore our studio work',
+    href: '/work',
+  },
+} as const;
+
+export const HOME_WORKING_STANDARDS_CONTENT = {
+  eyebrow: 'THE DETAILS MATTER',
+  headingStem: 'You should know what you’re',
+  headingEmphasis: 'saying yes to.',
+  headingFull: 'You should know what you’re saying yes to.',
+  body: 'Who’s making your collection. What the quote covers. What needs checking. We make room for those conversations from the start.',
+  blocks: [
+    {
+      index: '01',
+      title: 'Clear costs',
+      description: 'Understand what’s included and approve changes before we proceed.',
+    },
+    {
+      index: '02',
+      title: 'Your ideas, protected',
+      description:
+        'Agree design ownership and confidentiality in writing before development begins.',
+    },
+    {
+      index: '03',
+      title: 'Supplier claims, checked',
+      description:
+        'Review the evidence behind sustainability and compliance claims. Flag gaps as well as strengths.',
+    },
+    {
+      index: '04',
+      title: 'Quality, followed through',
+      description:
+        'Use the approved sample and agreed specifications as the reference for production checks.',
+    },
+  ],
+  link: {
+    label: 'How we assess production partners',
+    href: '/manufacturing-network',
+  },
+} as const;
