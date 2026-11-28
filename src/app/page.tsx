@@ -12,7 +12,6 @@ import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { StudioWorkSection } from '@/components/sections/StudioWorkSection';
-import { TeamStudioSection } from '@/components/sections/TeamStudioSection';
 import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
 import { WorkingBenefits } from '@/components/sections/WorkingBenefits';
 import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsSection';
@@ -54,7 +53,6 @@ export default function HomePage() {
       <HowItWorksSection />
       <CollectionStitchGameSection />
       <ConnectedWorkSection />
-      <TeamStudioSection />
       <WaysToWorkSection />
       <ResourcesPreviewSection />
       <FaqSection />

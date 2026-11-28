@@ -118,12 +118,10 @@ test.describe('Phase 3.5 — Section 06 Two-Row Opposing Portfolio Marquee E2E',
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
 
-    const animationNames = await page.locator('#studio-work').evaluate((section) => {
-      const rtl = section.querySelector('.meridio-portfolio-track-rtl') as HTMLElement;
-      const ltr = section.querySelector('.meridio-portfolio-track-ltr') as HTMLElement;
-      return [getComputedStyle(rtl).animationName, getComputedStyle(ltr).animationName];
-    });
+    const rtl = page.locator('#studio-work .meridio-portfolio-track-rtl');
+    const ltr = page.locator('#studio-work .meridio-portfolio-track-ltr');
 
-    expect(animationNames).toEqual(['none', 'none']);
+    await expect(rtl).toHaveCSS('animation-name', 'none');
+    await expect(ltr).toHaveCSS('animation-name', 'none');
   });
 });
