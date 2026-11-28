@@ -130,3 +130,47 @@ body {
     transform: none;
   }
 }
+
+/* Section 06 — Two-row opposing Studio Work portfolio marquee (isolated from Section 02) */
+@keyframes meridio-portfolio-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes meridio-portfolio-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.meridio-portfolio-track-rtl {
+  animation: meridio-portfolio-rtl 42s linear infinite;
+  will-change: transform;
+}
+
+.meridio-portfolio-track-ltr {
+  animation: meridio-portfolio-ltr 50s linear infinite;
+  will-change: transform;
+}
+
+.meridio-portfolio-marquee[data-paused='true'] .meridio-portfolio-track,
+.meridio-portfolio-marquee:hover .meridio-portfolio-track,
+.meridio-portfolio-marquee:focus-within .meridio-portfolio-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridio-portfolio-track-rtl,
+  .meridio-portfolio-track-ltr {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
