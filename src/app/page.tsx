@@ -3,8 +3,11 @@ import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
+import { EnquirySection } from '@/components/sections/EnquirySection';
+import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
+import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { StudioWorkSection } from '@/components/sections/StudioWorkSection';
 import { TeamStudioSection } from '@/components/sections/TeamStudioSection';
@@ -13,7 +16,8 @@ import { WorkingBenefits } from '@/components/sections/WorkingBenefits';
 import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsSection';
 
 /**
- * Meridio Homepage — Phase 3, Batches 3.1, 3.2 & 3.3 (Sections 01–12 + Section 08b).
+ * Meridio Homepage — Complete 16-Section Sequence + Embedded Section 08b AI Concierge
+ * (Footer renders as Section 16 in src/app/layout.tsx).
  *
  * 01. Hero & Visual Showcase
  * 02. Capability Strip
@@ -28,9 +32,10 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  * 10. Keep the Work Connected
  * 11. Meet Meridio + Studio Introduction (with Section 9 wider-team capabilities)
  * 12. Ways to Work (Launch / Grow / Scale)
- *
- * Sections 13–15 (Resources Preview, FAQ, Enquiry Form) are scheduled for
- * Batch 3.4 upon explicit approval.
+ * 13. Resources Preview (Conditionally rendered only when RESOURCES_READY && items exist)
+ * 14. FAQ (10 approved questions)
+ * 15. Collection Enquiry (5-field form with mock adapter until Phase 8 Zoho)
+ * 16. Footer (Shared root layout)
  */
 export default function HomePage() {
   return (
@@ -48,6 +53,9 @@ export default function HomePage() {
       <ConnectedWorkSection />
       <TeamStudioSection />
       <WaysToWorkSection />
+      <ResourcesPreviewSection />
+      <FaqSection />
+      <EnquirySection sourcePath="/" />
     </>
   );
 }
