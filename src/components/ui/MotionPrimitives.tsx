@@ -19,16 +19,19 @@ export interface MotionRevealProps {
 }
 
 /**
- * Restrained scroll-entry reveal. Never hides content permanently and gracefully
- * degrades to static render under reduced motion.
+ * Restrained scroll-entry glide.
+ *
+ * Strictly honors the Meridio brief's accessibility and motion rule:
+ * content NEVER starts at opacity: 0 and NEVER depends on animation or
+ * IntersectionObserver firing to become readable.
  */
 export function MotionReveal({ children, delay = 0, className }: MotionRevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ y: 10 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.42, delay, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
     >
       {children}

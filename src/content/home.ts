@@ -391,3 +391,224 @@ export const HOME_WORKING_STANDARDS_CONTENT = {
     href: '/manufacturing-network',
   },
 } as const;
+
+/**
+ * Approved Homepage Copy — Phase 3, Batch 3.3 (Sections 09–12).
+ *
+ * Preserved verbatim from docs/Meridio-Website-Content-and-Design-Brief.md.
+ * Section 11 incorporates the approved Section 9 Wider-Team Capabilities block
+ * (Decision #3 from Phase 1) and respects STUDIO_VIDEO_READY &
+ * VIRTUAL_SAMPLING_CONFIRMED governance flags.
+ */
+
+export const HOME_HOW_IT_WORKS_CONTENT = {
+  eyebrow: 'HOW IT WORKS',
+  headingStem: 'From “here’s the idea” to',
+  headingEmphasis: '“here’s the collection.”',
+  headingFull: 'From “here’s the idea” to “here’s the collection.”',
+  body: 'A clear next step, with room to review the details as we go.',
+  entryNote:
+    'Already have designs, technical files or samples underway? We can step in at the stage you’re at.',
+  steps: [
+    {
+      index: '01',
+      title: '01 — Tell us what you have in mind',
+      description:
+        'Share your ideas, customer, target price and timing. We work out where you need support.',
+      artifactSrc: '/images/concepts/showcase-range-architecture.svg',
+      artifactAlt:
+        'Studio concept range architecture showing colour direction and assortment balance',
+      artifactCaption: 'Brief alignment & range direction',
+    },
+    {
+      index: '02',
+      title: '02 — Shape the collection together',
+      description:
+        'We use market intelligence and trend forecasts to help shape the range, then develop designs and material directions for you to review.',
+      artifactSrc: '/images/concepts/hero-coat-sketch.jpg',
+      artifactAlt: 'Hand-drawn black ink tailored coat silhouette sketch on warm drafting paper',
+      artifactCaption: 'Silhouette & material direction',
+    },
+    {
+      index: '03',
+      title: '03 — Get the details right',
+      description:
+        'Develop the technical files, work through sampling and fit, and review costs before production approval.',
+      artifactSrc: '/images/concepts/hero-tech-flat.jpg',
+      artifactAlt:
+        'Front and back technical flat drawing of a cropped jacket and trousers with construction lines',
+      artifactCaption: 'Technical packs, sampling & costing',
+    },
+    {
+      index: '04',
+      title: '04 — Keep production on track',
+      description:
+        'Coordinate with the factory, follow up on checks and track the agreed dispatch plan.',
+      artifactSrc: '/images/concepts/service-production-tracker.svg',
+      artifactAlt:
+        'Studio concept production milestone plan tracking pre-production approvals, inline checks and dispatch',
+      artifactCaption: 'Factory checks & dispatch tracking',
+    },
+  ],
+  cta: {
+    label: 'Talk us through your collection',
+    href: '/contact',
+  },
+} as const;
+
+export const HOME_CONNECTED_WORK_CONTENT = {
+  intro: {
+    eyebrow: 'SOUND FAMILIAR?',
+    headingStem: 'The collection is yours.',
+    headingEmphasis: 'So is everyone’s follow-up.',
+    headingFull: 'The collection is yours. So is everyone’s follow-up.',
+    body: 'The designer needs a fabric decision. The factory needs a revised spec. A sample comes back wrong. Suddenly, you’re spending more time joining the dots than moving the collection forward.',
+    chips: [
+      'Scattered feedback',
+      'Sample revisions',
+      'Unclear costs',
+      'Supplier chasing',
+      'Shifting dates',
+    ],
+    closingLine: 'That’s where we come in.',
+  },
+  comparison: {
+    eyebrow: 'KEEP THE WORK CONNECTED',
+    headingStem: 'Less chasing.',
+    headingEmphasis: 'More progress.',
+    headingFull: 'Less chasing. More progress.',
+    body: 'The decisions still belong to you. The coordination has a home.',
+    leftPanel: {
+      title: 'When you’re joining every dot',
+      points: [
+        'Feedback scattered across chats',
+        'Different people waiting on each other',
+        'Cost changes arriving without context',
+        'You chasing the next update',
+      ],
+    },
+    rightPanel: {
+      title: 'With your Meridio team',
+      points: [
+        'Feedback gathered into a clear next step',
+        'Design and production talking to each other',
+        'Changes explained before approval',
+        'One lead keeping the work moving',
+      ],
+    },
+  },
+} as const;
+
+export function getWiderTeamCapabilities(
+  virtualSamplingConfirmed: boolean = MERIDIO_FLAGS.VIRTUAL_SAMPLING_CONFIRMED
+): readonly { readonly stage: string; readonly capability: string }[] {
+  return [
+    { stage: '01', capability: 'Creative design and creative strategy.' },
+    {
+      stage: '02',
+      capability: 'Market intelligence, competitor analysis, trend analysis and forecasting.',
+    },
+    { stage: '03', capability: 'Merchandising and technical development.' },
+    { stage: '04', capability: 'Pattern development.' },
+    {
+      stage: '05',
+      capability: virtualSamplingConfirmed
+        ? 'Graphics and CLO 3D / virtual sampling.'
+        : 'Graphics and technical visual presentation.',
+    },
+    { stage: '06', capability: 'Sourcing, production coordination and operations.' },
+  ];
+}
+
+export const HOME_TEAM_STUDIO_CONTENT = {
+  eyebrow: 'THE PEOPLE IN YOUR CORNER',
+  headingStem: 'Meet the team',
+  headingEmphasis: 'behind the work.',
+  headingFull: 'Meet the team behind the work.',
+  paragraphOne:
+    'Meridio connects the creative direction with the practical decisions that follow: fabric, fit, construction and sampling.',
+  paragraphTwo:
+    'Our team brings design, merchandising and production coordination into the same conversation. So your collection keeps its direction as it moves through development.',
+  cta: {
+    label: 'Get to know us',
+    href: '/about',
+  },
+  widerTeam: {
+    heading: 'The thinking behind the collection. The people to bring it to life.',
+    body: 'Creative strategy, market intelligence, design and development, connected with the technical and production expertise to carry the idea through.',
+    scopeNote:
+      'Team composition is shaped around the agreed scope rather than assigning every specialist to every engagement.',
+  },
+  studioIntro: {
+    eyebrow: 'COME INTO THE STUDIO',
+    headingStem: 'Here’s what working together',
+    headingEmphasis: 'looks like.',
+    headingFull: 'Here’s what working together looks like.',
+    body: 'Meet the people who will get to know your brand, work through the details and help move your collection forward.',
+    videoLabel: 'A hello from Meridio',
+    scriptParagraphs: [
+      '“You might have a folder full of references. Or a collection already underway and a team that could use a few more hands.',
+      'We start by understanding your customer, your price point and what you want to make. Then we bring the right people into the work, from research and design through sampling and production coordination.',
+      'You stay involved in the decisions. We keep the details moving between them.”',
+    ],
+    stillSrc: '/images/concepts/hero-studio-draping.jpg',
+    stillAlt:
+      'Studio concept photograph of an unbleached muslin toile jacket pinned onto a linen tailor dress form in studio daylight',
+    pendingVideoNote: 'Studio introduction film in preparation — real studio craft view shown.',
+  },
+} as const;
+
+export const HOME_WAYS_TO_WORK_CONTENT = {
+  eyebrow: 'START WHERE YOU ARE',
+  headingStem: 'First collection? Next collection?',
+  headingEmphasis: 'More collections?',
+  headingFull: 'First collection? Next collection? More collections?',
+  body: 'Tell us where your brand is today. We’ll shape the support around what comes next.',
+  stages: [
+    {
+      id: 'launch',
+      name: 'Launch',
+      headline: 'Let’s get your first collection off the ground.',
+      body: 'Bring the idea. We’ll help shape the range, develop the samples and work through the steps towards production.',
+      focus: [
+        'Collection direction and range planning',
+        'Design and technical development',
+        'Sampling, sourcing and production preparation',
+      ],
+      ctaLabel: 'Explore Launch',
+      href: '/launch',
+    },
+    {
+      id: 'grow',
+      name: 'Grow',
+      headline: 'Give your team more room to create.',
+      body: 'Keep your brand direction and add the hands you need across design, development and supplier coordination.',
+      focus: [
+        'Market intelligence and design support',
+        'Ongoing sampling and fit development',
+        'Sourcing, costing and production follow-up',
+      ],
+      ctaLabel: 'Explore Grow',
+      href: '/grow',
+    },
+    {
+      id: 'scale',
+      name: 'Scale',
+      headline: 'Keep more moving parts moving together.',
+      body: 'Bring collections, suppliers and development timelines into a coordinated workflow, with a team that stays close to the detail.',
+      focus: [
+        'Planning across collections',
+        'Development and supplier coordination',
+        'Quality follow-up and delivery visibility',
+      ],
+      ctaLabel: 'Explore Scale',
+      href: '/scale',
+    },
+  ],
+  sharedLine: 'The stage changes. The care, clarity and accountability stay.',
+  pricingLine: 'We’ll agree the scope and fees after understanding your collection.',
+  helpPrompt: {
+    label: 'Not sure where you fit? Tell us what’s on your plate.',
+    href: '/contact',
+  },
+} as const;
