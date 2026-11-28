@@ -13,6 +13,14 @@ import {
 
 type GameStatus = 'idle' | 'playing' | 'crashed' | 'won';
 
+type AtelierObstacleKind = 'mannequin' | 'shears' | 'pincushion';
+
+const OBSTACLE_SEQUENCE: readonly AtelierObstacleKind[] = [
+  'mannequin',
+  'shears',
+  'pincushion',
+] as const;
+
 interface GateObstacle {
   id: number;
   stepIndex: number;
@@ -21,7 +29,7 @@ interface GateObstacle {
   gapY: number;
   gapHeight: number;
   collected: boolean;
-  styleVariant: 'spool-bolt' | 'bolt-spool';
+  obstacleKind: AtelierObstacleKind;
 }
 
 interface SparkParticle {
@@ -170,127 +178,596 @@ function drawTextileHatch(
   ctx.restore();
 }
 
-/** Draw top hanging wound thread spool or fabric bolt obstacle. */
-function drawTopAtelierObstacle(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  bottomY: number,
-  width: number,
-  isSpool: boolean
-) {
-  if (bottomY <= 4) return;
-  const capH = 14;
-  const bodyH = Math.max(0, bottomY - capH);
+/** Object 1 (Top): Overhead garment rail + wooden hanger + draped atelier blazer/toile. */
+function drawTopHangingGarment(ctx: CanvasRenderingContext2D, cx: number, bottomY: number) {
+  if (bottomY <= 12) return;
 
-  // Main wound thread / rolled cloth shaft
-  ctx.fillStyle = isSpool ? COLORS.sand : COLORS.ecru;
+  const garmentH = Math.min(Math.max(bottomY * 0.62, 42), 108);
+  const garmentTop = bottomY - garmentH;
+  const shoulderW = 24;
+  const hemW = 28;
+  const hangerY = garmentTop - 6;
+
+  ctx.save();
+  // Vertical suspension rod from top studio rack down to hanger hook
+  ctx.strokeStyle = 'rgba(22, 20, 19, 0.55)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(cx, 0);
+  ctx.lineTo(cx, Math.max(0, hangerY - 11));
+  ctx.stroke();
+
+  // Wire hook
   ctx.strokeStyle = COLORS.ink;
   ctx.lineWidth = 1.6;
-  ctx.fillRect(x + 5, 0, width - 10, bodyH);
-  ctx.strokeRect(x + 5, -1, width - 10, bodyH + 1);
+  ctx.beginPath();
+  ctx.arc(cx, Math.max(4, hangerY - 7), 4.5, Math.PI * 0.85, Math.PI * 2.25);
+  ctx.stroke();
 
-  if (isSpool) {
-    // Horizontal wound thread lines + subtle terracotta accent thread band
-    ctx.strokeStyle = 'rgba(22, 20, 19, 0.22)';
-    ctx.lineWidth = 1;
+  // Wooden coat hanger crossbar
+  if (hangerY > 4) {
+    ctx.strokeStyle = COLORS.ink;
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
-    for (let yy = 7; yy < bodyH - 3; yy += 6) {
-      ctx.moveTo(x + 6, yy);
-      ctx.lineTo(x + width - 6, yy + 2);
-    }
+    ctx.moveTo(cx - shoulderW, garmentTop + 4);
+    ctx.quadraticCurveTo(cx, hangerY - 2, cx + shoulderW, garmentTop + 4);
     ctx.stroke();
-
-    if (bodyH > 26) {
-      ctx.fillStyle = COLORS.blush;
-      ctx.fillRect(x + 6, bodyH - 22, width - 12, 10);
-      ctx.strokeStyle = COLORS.terracotta;
-      ctx.beginPath();
-      ctx.moveTo(x + 6, bodyH - 17);
-      ctx.lineTo(x + width - 6, bodyH - 17);
-      ctx.stroke();
-    }
-  } else {
-    drawTextileHatch(ctx, x + 5, 0, width - 10, bodyH, 8, 'rgba(22, 20, 19, 0.16)', true);
   }
 
-  // Flanged wooden spool / rolled bolt end-cap
-  ctx.fillStyle = COLORS.paper;
+  // Draped tailored blazer / toile silhouette
+  ctx.fillStyle = COLORS.sand;
   ctx.strokeStyle = COLORS.ink;
-  ctx.lineWidth = 1.8;
+  ctx.lineWidth = 1.7;
   ctx.beginPath();
-  ctx.roundRect(x, bodyH, width, capH, 4);
+  ctx.moveTo(cx - 8, garmentTop);
+  ctx.lineTo(cx - shoulderW, garmentTop + 7);
+  ctx.lineTo(cx - hemW, bottomY - 2);
+  ctx.quadraticCurveTo(cx, bottomY + 1, cx + hemW, bottomY - 2);
+  ctx.lineTo(cx + shoulderW, garmentTop + 7);
+  ctx.lineTo(cx + 8, garmentTop);
+  ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  // Rivet / pin end details on cap
-  ctx.fillStyle = COLORS.ink;
+  // Subtle woven linen hatch on blazer
+  ctx.save();
+  ctx.clip();
+  drawTextileHatch(
+    ctx,
+    cx - hemW,
+    garmentTop,
+    hemW * 2,
+    garmentH + 4,
+    9,
+    'rgba(22, 20, 19, 0.1)',
+    false
+  );
+  ctx.restore();
+
+  // Notched lapels + center-front placket
+  const lapelDepth = Math.min(garmentH * 0.44, 38);
+  ctx.fillStyle = COLORS.paper;
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.3;
   ctx.beginPath();
-  ctx.arc(x + 9, bodyH + capH / 2, 1.8, 0, Math.PI * 2);
-  ctx.arc(x + width - 9, bodyH + capH / 2, 1.8, 0, Math.PI * 2);
+  ctx.moveTo(cx - 8, garmentTop);
+  ctx.lineTo(cx, garmentTop + lapelDepth);
+  ctx.lineTo(cx + 8, garmentTop);
+  ctx.closePath();
   ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx, garmentTop + lapelDepth);
+  ctx.lineTo(cx, bottomY - 2);
+  ctx.stroke();
+
+  // Two terracotta tailor buttons & chalk pocket line
+  ctx.fillStyle = COLORS.terracotta;
+  if (garmentH > 54) {
+    ctx.beginPath();
+    ctx.arc(cx + 4.5, garmentTop + lapelDepth + 12, 2, 0, Math.PI * 2);
+    ctx.arc(cx + 4.5, garmentTop + lapelDepth + 24, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = COLORS.terracotta;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, garmentTop + lapelDepth + 4);
+    ctx.lineTo(cx + 18, garmentTop + lapelDepth + 4);
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
-/** Draw bottom stacked fabric bolt or upright bobbin rising from the cutting mat. */
-function drawBottomAtelierObstacle(
+/** Object 1 (Bottom): Classic standing tailor's linen dress-form mannequin on tripod pedestal. */
+function drawBottomMannequin(
   ctx: CanvasRenderingContext2D,
-  x: number,
+  cx: number,
   topY: number,
-  width: number,
-  floorY: number,
-  isSpool: boolean
+  floorY: number
 ) {
   const totalH = floorY - topY;
-  if (totalH <= 4) return;
-  const capH = 14;
-  const bodyY = topY + capH;
-  const bodyH = Math.max(0, floorY - bodyY);
+  if (totalH <= 16) return;
 
-  // Bolt / spool shaft
-  ctx.fillStyle = isSpool ? COLORS.sand : COLORS.ecru;
+  const finialH = 11;
+  const baseH = 12;
+  const torsoH = Math.min(Math.max((totalH - finialH - baseH) * 0.68, 44), 118);
+  const torsoTop = topY + finialH;
+  const torsoBottom = Math.min(floorY - baseH - 4, torsoTop + torsoH);
+  const actualTorsoH = Math.max(24, torsoBottom - torsoTop);
+
+  const shoulderW = 24;
+  const waistW = 14.5;
+  const hipW = 25;
+  const waistY = torsoTop + actualTorsoH * 0.56;
+
+  ctx.save();
+  // Pedestal pole & turned tripod base resting on the cutting mat
   ctx.strokeStyle = COLORS.ink;
-  ctx.lineWidth = 1.6;
-  ctx.fillRect(x + 5, bodyY, width - 10, bodyH);
-  ctx.strokeRect(x + 5, bodyY, width - 10, bodyH + 1);
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(cx, torsoBottom - 1);
+  ctx.lineTo(cx, floorY - 6);
+  ctx.stroke();
 
-  if (isSpool) {
-    ctx.strokeStyle = 'rgba(22, 20, 19, 0.22)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let yy = bodyY + 6; yy < floorY - 3; yy += 6) {
-      ctx.moveTo(x + 6, yy);
-      ctx.lineTo(x + width - 6, yy - 2);
-    }
-    ctx.stroke();
-  } else {
-    // Diagonal woven textile hatch + subtle stitched selvedge strip
-    drawTextileHatch(ctx, x + 5, bodyY, width - 10, bodyH, 8, 'rgba(22, 20, 19, 0.16)', false);
-    ctx.save();
-    ctx.strokeStyle = COLORS.terracotta;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x + 12, bodyY + 4);
-    ctx.lineTo(x + 12, floorY - 4);
-    ctx.stroke();
-    ctx.restore();
-  }
+  // Tripod legs
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, floorY - 12);
+  ctx.quadraticCurveTo(cx - 8, floorY - 5, cx - 19, floorY);
+  ctx.moveTo(cx, floorY - 12);
+  ctx.quadraticCurveTo(cx + 8, floorY - 5, cx + 19, floorY);
+  ctx.moveTo(cx, floorY - 12);
+  ctx.lineTo(cx, floorY);
+  ctx.stroke();
 
-  // Top selvedge fold / wooden flange cap
-  ctx.fillStyle = COLORS.paper;
+  // Turned wooden neck cap finial right at topY
+  ctx.fillStyle = COLORS.ink;
+  ctx.beginPath();
+  ctx.roundRect(cx - 6, topY + 5, 12, 6, 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, topY + 3.5, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sculpted hourglass linen dress-form torso
+  ctx.fillStyle = COLORS.ecru;
   ctx.strokeStyle = COLORS.ink;
   ctx.lineWidth = 1.8;
   ctx.beginPath();
-  ctx.roundRect(x, topY, width, capH, 4);
+  ctx.moveTo(cx - 7, torsoTop);
+  ctx.quadraticCurveTo(
+    cx - shoulderW,
+    torsoTop + 3,
+    cx - shoulderW,
+    torsoTop + actualTorsoH * 0.18
+  );
+  ctx.bezierCurveTo(
+    cx - shoulderW,
+    torsoTop + actualTorsoH * 0.36,
+    cx - waistW,
+    waistY - 8,
+    cx - waistW,
+    waistY
+  );
+  ctx.bezierCurveTo(
+    cx - waistW,
+    waistY + 10,
+    cx - hipW,
+    torsoBottom - 16,
+    cx - hipW + 2,
+    torsoBottom
+  );
+  ctx.lineTo(cx + hipW - 2, torsoBottom);
+  ctx.bezierCurveTo(cx + hipW, torsoBottom - 16, cx + waistW, waistY + 10, cx + waistW, waistY);
+  ctx.bezierCurveTo(
+    cx + waistW,
+    waistY - 8,
+    cx + shoulderW,
+    torsoTop + actualTorsoH * 0.36,
+    cx + shoulderW,
+    torsoTop + actualTorsoH * 0.18
+  );
+  ctx.quadraticCurveTo(cx + shoulderW, torsoTop + 3, cx + 7, torsoTop);
+  ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  // Rolled core emblem in center of cap
+  // Subtle dress-form center & princess seam lines
+  ctx.strokeStyle = 'rgba(22, 20, 19, 0.28)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx, torsoTop + 1);
+  ctx.lineTo(cx, torsoBottom - 1);
+  ctx.moveTo(cx - 9, torsoTop + 4);
+  ctx.quadraticCurveTo(cx - 11, waistY, cx - 13, torsoBottom - 1);
+  ctx.moveTo(cx + 9, torsoTop + 4);
+  ctx.quadraticCurveTo(cx + 11, waistY, cx + 13, torsoBottom - 1);
+  ctx.stroke();
+
+  // Signature dashed Kiln Terracotta tailor's waist & bust style tape
   ctx.strokeStyle = COLORS.terracotta;
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(cx - waistW + 1, waistY);
+  ctx.lineTo(cx + waistW - 1, waistY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Wooden hem rim at bottom of dress form
+  ctx.fillStyle = COLORS.sand;
+  ctx.strokeStyle = COLORS.ink;
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(x + width / 2 - 10, topY + capH / 2);
-  ctx.lineTo(x + width / 2 + 10, topY + capH / 2);
+  ctx.roundRect(cx - hipW + 1, torsoBottom - 4, (hipW - 1) * 2, 5, 2);
+  ctx.fill();
   ctx.stroke();
+  ctx.restore();
+}
+
+/** Object 2 (Top): Hanging tailor's cutting shears suspended by the handle ring. */
+function drawTopShears(ctx: CanvasRenderingContext2D, cx: number, bottomY: number) {
+  if (bottomY <= 16) return;
+
+  const handleH = Math.min(36, bottomY * 0.34);
+  const pivotY = Math.min(bottomY - 26, Math.max(handleH + 14, bottomY * 0.42));
+  const cordBottom = Math.max(4, pivotY - handleH - 6);
+
+  ctx.save();
+  // Studio wall peg cord from top edge to handle
+  ctx.strokeStyle = 'rgba(22, 20, 19, 0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx, 0);
+  ctx.lineTo(cx, cordBottom + 4);
+  ctx.stroke();
+
+  // Asymmetric dressmaker scissor handle loops (ink outlined)
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 2.6;
+  ctx.fillStyle = COLORS.paper;
+  // Left larger finger loop
+  ctx.beginPath();
+  ctx.ellipse(
+    cx - 12,
+    cordBottom + handleH * 0.45,
+    9,
+    Math.max(10, handleH * 0.42),
+    -0.18,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+  ctx.stroke();
+  // Right compact thumb loop
+  ctx.beginPath();
+  ctx.ellipse(
+    cx + 12,
+    cordBottom + handleH * 0.42,
+    7.5,
+    Math.max(8, handleH * 0.32),
+    0.18,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+  ctx.stroke();
+
+  // Handle shanks converging to central pivot
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 8, cordBottom + handleH * 0.8);
+  ctx.lineTo(cx, pivotY);
+  ctx.moveTo(cx + 8, cordBottom + handleH * 0.72);
+  ctx.lineTo(cx, pivotY);
+  ctx.stroke();
+
+  // Slightly parted steel cutting blades reaching cleanly to bottomY
+  const tipSpread = 8;
+  // Back blade
+  ctx.fillStyle = '#DDD7CE';
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(cx - 5, pivotY - 2);
+  ctx.lineTo(cx + 6, pivotY - 2);
+  ctx.lineTo(cx + tipSpread + 1, bottomY - 2);
+  ctx.lineTo(cx + tipSpread - 6, bottomY - 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Front blade
+  ctx.fillStyle = '#F2EFEA';
+  ctx.beginPath();
+  ctx.moveTo(cx - 6, pivotY - 2);
+  ctx.lineTo(cx + 5, pivotY - 2);
+  ctx.lineTo(cx - tipSpread + 6, bottomY - 8);
+  ctx.lineTo(cx - tipSpread - 1, bottomY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Brass screw pivot pin
+  ctx.fillStyle = COLORS.terracotta;
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.arc(cx, pivotY, 3.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Object 2 (Bottom): Upright tailor's shears standing on the cutting mat. */
+function drawBottomShears(ctx: CanvasRenderingContext2D, cx: number, topY: number, floorY: number) {
+  const totalH = floorY - topY;
+  if (totalH <= 16) return;
+
+  const handleH = Math.min(38, totalH * 0.36);
+  const pivotY = Math.max(topY + 26, floorY - handleH - 12);
+  const tipSpread = 8;
+
+  ctx.save();
+  // Asymmetric dressmaker scissor handle loops resting on cutting mat
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 2.6;
+  ctx.fillStyle = COLORS.paper;
+  ctx.beginPath();
+  ctx.ellipse(
+    cx - 12,
+    floorY - handleH * 0.46,
+    9,
+    Math.max(9, handleH * 0.42),
+    0.18,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.ellipse(
+    cx + 12,
+    floorY - handleH * 0.4,
+    7.5,
+    Math.max(8, handleH * 0.32),
+    -0.18,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+  ctx.stroke();
+
+  // Handle shanks converging to central pivot
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 8, floorY - handleH * 0.78);
+  ctx.lineTo(cx, pivotY);
+  ctx.moveTo(cx + 8, floorY - handleH * 0.7);
+  ctx.lineTo(cx, pivotY);
+  ctx.stroke();
+
+  // Back steel blade pointing up to topY
+  ctx.fillStyle = '#DDD7CE';
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(cx - 5, pivotY + 2);
+  ctx.lineTo(cx + 6, pivotY + 2);
+  ctx.lineTo(cx + tipSpread + 1, topY + 2);
+  ctx.lineTo(cx + tipSpread - 6, topY + 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Front steel blade
+  ctx.fillStyle = '#F2EFEA';
+  ctx.beginPath();
+  ctx.moveTo(cx - 6, pivotY + 2);
+  ctx.lineTo(cx + 5, pivotY + 2);
+  ctx.lineTo(cx - tipSpread + 6, topY + 8);
+  ctx.lineTo(cx - tipSpread - 1, topY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Brass/terracotta pivot screw
+  ctx.fillStyle = COLORS.terracotta;
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.arc(cx, pivotY, 3.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Object 3 (Top): Hanging textile swatch waterfall clip with pinked zig-zag fabric edges. */
+function drawTopSwatchHanger(ctx: CanvasRenderingContext2D, cx: number, bottomY: number) {
+  if (bottomY <= 16) return;
+
+  const waterfallH = Math.min(Math.max(bottomY * 0.62, 40), 104);
+  const clipY = bottomY - waterfallH;
+  const cardW = 46;
+
+  ctx.save();
+  // Wire hanger stem from top rail down to swatch clamp
+  ctx.strokeStyle = 'rgba(22, 20, 19, 0.55)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(cx, 0);
+  ctx.lineTo(cx, Math.max(0, clipY - 6));
+  ctx.stroke();
+
+  // Three staggered overlapping fabric swatches with pinked zig-zag bottom hems
+  const swatches = [
+    { offsetY: 0, h: waterfallH * 0.58, fill: COLORS.sand, hatch: true },
+    { offsetY: waterfallH * 0.22, h: waterfallH * 0.58, fill: COLORS.blush, hatch: false },
+    { offsetY: waterfallH * 0.42, h: waterfallH * 0.58, fill: COLORS.ecru, hatch: true },
+  ] as const;
+
+  for (const sw of swatches) {
+    const sy = clipY + sw.offsetY;
+    const sb = Math.min(bottomY, sy + sw.h);
+    const left = cx - cardW / 2;
+    const right = cx + cardW / 2;
+
+    ctx.fillStyle = sw.fill;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(left, sy);
+    ctx.lineTo(right, sy);
+    ctx.lineTo(right, sb - 4);
+    // Pinked zig-zag fabric edge
+    const teeth = 6;
+    const toothW = cardW / teeth;
+    for (let t = teeth - 1; t >= 0; t--) {
+      ctx.lineTo(left + t * toothW + toothW / 2, sb);
+      ctx.lineTo(left + t * toothW, sb - 4);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    if (sw.hatch) {
+      drawTextileHatch(
+        ctx,
+        left + 2,
+        sy + 2,
+        cardW - 4,
+        Math.max(0, sb - sy - 8),
+        7,
+        'rgba(22, 20, 19, 0.14)',
+        false
+      );
+    }
+  }
+
+  // Wooden studio header clamp bar at top of swatch waterfall
+  ctx.fillStyle = COLORS.ink;
+  ctx.beginPath();
+  ctx.roundRect(cx - cardW / 2 - 4, clipY - 8, cardW + 8, 10, 3);
+  ctx.fill();
+  ctx.fillStyle = COLORS.terracottaLight;
+  ctx.beginPath();
+  ctx.arc(cx, clipY - 3, 2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Object 3 (Bottom): Dressmaker's quilted pincushion on wooden pedestal with pearl-head pins. */
+function drawBottomPincushion(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  topY: number,
+  floorY: number
+) {
+  const totalH = floorY - topY;
+  if (totalH <= 18) return;
+
+  const pinReach = Math.min(Math.max(totalH * 0.34, 18), 38);
+  const cushionTopY = topY + pinReach;
+  const cushionR = 23;
+  const cushionBaseY = Math.min(floorY - 10, cushionTopY + cushionR);
+
+  ctx.save();
+  // Turned wooden pedestal stand rising from cutting mat to cushion cup
+  ctx.fillStyle = COLORS.sand;
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.7;
+  ctx.beginPath();
+  ctx.moveTo(cx - 18, floorY);
+  ctx.quadraticCurveTo(cx - 10, floorY - 8, cx - 7, cushionBaseY + 4);
+  ctx.lineTo(cx + 7, cushionBaseY + 4);
+  ctx.quadraticCurveTo(cx + 10, floorY - 8, cx + 18, floorY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Three slender dressmaker pins bristling cleanly up to topY
+  const pins = [
+    { angle: -0.34, len: pinReach * 0.92, headColor: COLORS.ink },
+    { angle: 0, len: pinReach, headColor: COLORS.terracotta },
+    { angle: 0.34, len: pinReach * 0.9, headColor: COLORS.paper },
+  ] as const;
+
+  for (const pin of pins) {
+    const startX = cx + Math.sin(pin.angle) * 12;
+    const startY = cushionBaseY - 8;
+    const tipX = cx + Math.sin(pin.angle) * (pin.len + 12);
+    const tipY = cushionTopY - Math.cos(pin.angle) * pin.len + 12;
+
+    ctx.strokeStyle = COLORS.ink;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(tipX, tipY);
+    ctx.stroke();
+
+    // Round pearl pin head
+    ctx.fillStyle = pin.headColor;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(tipX, tipY, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Plump quilted linen/blush dome pincushion
+  ctx.fillStyle = COLORS.blush;
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.arc(cx, cushionBaseY, cushionR, Math.PI, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Quilted tufted vertical ribs on pincushion dome
+  ctx.strokeStyle = 'rgba(184, 66, 41, 0.45)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cushionBaseY - cushionR);
+  ctx.lineTo(cx, cushionBaseY);
+  ctx.moveTo(cx, cushionBaseY - cushionR);
+  ctx.quadraticCurveTo(cx - 12, cushionBaseY - 12, cx - 12, cushionBaseY);
+  ctx.moveTo(cx, cushionBaseY - cushionR);
+  ctx.quadraticCurveTo(cx + 12, cushionBaseY - 12, cx + 12, cushionBaseY);
+  ctx.stroke();
+
+  // Wooden cup rim holding the cushion
+  ctx.fillStyle = COLORS.ink;
+  ctx.beginPath();
+  ctx.roundRect(cx - cushionR - 2, cushionBaseY - 1, (cushionR + 2) * 2, 6, 3);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Dispatch helper rendering the gate's matching top & bottom sculptural atelier objects. */
+function drawAtelierGatePair(ctx: CanvasRenderingContext2D, gate: GateObstacle, floorY: number) {
+  const cx = gate.x + gate.width / 2;
+  const topBottomY = gate.gapY - gate.gapHeight / 2;
+  const bottomTopY = gate.gapY + gate.gapHeight / 2;
+
+  switch (gate.obstacleKind) {
+    case 'mannequin':
+      drawTopHangingGarment(ctx, cx, topBottomY);
+      drawBottomMannequin(ctx, cx, bottomTopY, floorY);
+      break;
+    case 'shears':
+      drawTopShears(ctx, cx, topBottomY);
+      drawBottomShears(ctx, cx, bottomTopY, floorY);
+      break;
+    case 'pincushion':
+      drawTopSwatchHanger(ctx, cx, topBottomY);
+      drawBottomPincushion(ctx, cx, bottomTopY, floorY);
+      break;
+  }
 }
 
 /** Draw a 4-hole brass/terracotta atelier garment button milestone inside the gate gap. */
@@ -515,12 +992,12 @@ export function CollectionStitchGameSection() {
       {
         id: 0,
         stepIndex: 0,
-        x: 615,
+        x: 630,
         width: GATE_WIDTH,
         gapY: LOGICAL_H * 0.44,
         gapHeight: GAP_HEIGHT,
         collected: false,
-        styleVariant: 'spool-bolt',
+        obstacleKind: 'mannequin',
       },
     ];
   }, []);
@@ -534,25 +1011,25 @@ export function CollectionStitchGameSection() {
     sim.sparks = [];
     sim.callouts = [];
     sim.trail = [{ x: NEEDLE_X - 22, y: sim.needleY }];
-    // Spawn first 3 gates with gentle lead-in so player finds rhythm before 01 First brief
+    // Spawn first 4 gates cycling Mannequin → Tailor's Shears → Pincushion/Swatch Hanger
     const initialGates: GateObstacle[] = [];
-    const safeMinY = 104;
-    const safeMaxY = LOGICAL_H - FLOOR_H - 104;
+    const safeMinY = 108;
+    const safeMaxY = LOGICAL_H - FLOOR_H - 108;
     let lastGapY = LOGICAL_H * 0.45;
 
     for (let i = 0; i < Math.min(4, TOTAL_STEPS); i++) {
-      const delta = (Math.random() - 0.5) * 125;
+      const delta = (Math.random() - 0.5) * 118;
       const gapY = Math.max(safeMinY, Math.min(safeMaxY, lastGapY + delta));
       lastGapY = gapY;
       initialGates.push({
         id: i,
         stepIndex: i,
-        x: 560 + i * GATE_SPACING,
+        x: 540 + i * GATE_SPACING,
         width: GATE_WIDTH,
         gapY,
         gapHeight: GAP_HEIGHT,
         collected: false,
-        styleVariant: i % 2 === 0 ? 'spool-bolt' : 'bolt-spool',
+        obstacleKind: OBSTACLE_SEQUENCE[i % OBSTACLE_SEQUENCE.length] ?? 'mannequin',
       });
     }
     sim.gates = initialGates;
@@ -631,14 +1108,9 @@ export function CollectionStitchGameSection() {
       ctx.stroke();
     }
 
-    // 2. Fabric Bolts & Wound Spools + Floating Milestone Buttons
+    // 2. Sculptural Atelier Obstacles (Mannequin, Shears, Swatch Hanger/Pincushion) + Milestone Buttons
     for (const gate of sim.gates) {
-      const topBottomY = gate.gapY - gate.gapHeight / 2;
-      const bottomTopY = gate.gapY + gate.gapHeight / 2;
-      const topIsSpool = gate.styleVariant === 'spool-bolt';
-
-      drawTopAtelierObstacle(ctx, gate.x, topBottomY, gate.width, topIsSpool);
-      drawBottomAtelierObstacle(ctx, gate.x, bottomTopY, gate.width, floorY, !topIsSpool);
+      drawAtelierGatePair(ctx, gate, floorY);
 
       if (!gate.collected) {
         drawMilestoneButton(ctx, gate.x + gate.width / 2, gate.gapY, gate.stepIndex, sim.elapsed);
@@ -902,7 +1374,7 @@ export function CollectionStitchGameSection() {
           gapY,
           gapHeight: GAP_HEIGHT,
           collected: false,
-          styleVariant: stepIdx % 2 === 0 ? 'spool-bolt' : 'bolt-spool',
+          obstacleKind: OBSTACLE_SEQUENCE[stepIdx % OBSTACLE_SEQUENCE.length] ?? 'mannequin',
         });
         sim.nextStepToSpawn += 1;
       }
@@ -1018,7 +1490,7 @@ export function CollectionStitchGameSection() {
           <div
             role="application"
             tabIndex={0}
-            aria-label="Thread the collection game. Click, tap, or press Space to lift the tailor’s needle through fabric bolts and collect all 11 collection steps from First brief to Final dispatch."
+            aria-label="Thread the collection game. Click, tap, or press Space to lift the tailor’s needle past mannequins, tailor’s shears and studio swatch hangers to collect all 11 collection steps from First brief to Final dispatch."
             data-game-status={status}
             onPointerDown={(event) => {
               // Avoid stealing clicks from overlay links/buttons

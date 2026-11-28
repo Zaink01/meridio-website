@@ -98,9 +98,9 @@ export const COLLECTION_STITCH_GAME_COPY = {
   headingStem: 'Thread the',
   headingEmphasis: 'collection.',
   subheading:
-    'Guide the tailor’s needle between stacked fabric bolts and wound spools to stitch together all 11 steps — from first brief to final dispatch.',
+    'Guide the tailor’s needle past dress-form mannequins, tailor’s shears and studio swatch hangers to stitch together all 11 steps — from first brief to final dispatch.',
   idlePrompt: 'Click or press Space to thread the needle',
-  idleHint: 'Weave cleanly between the fabric bolts to collect each milestone button.',
+  idleHint: 'Weave cleanly past the studio tools to collect each milestone button.',
   crashedHeading: 'Snagged a seam!',
   wonHeading: 'Collection dispatched!',
   wonSubheading: 'All 11 steps connected cleanly — from First brief to Final dispatch.',

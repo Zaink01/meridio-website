@@ -36,11 +36,13 @@ test.describe('Section 09b — Atelier Playground (Thread the Collection Game)',
     await section.getByRole('button', { name: /Start threading/i }).click();
     await expect(board).toHaveAttribute('data-game-status', 'playing');
 
-    await page.waitForTimeout(260);
+    await page.waitForTimeout(280);
     await board.click({ position: { x: 220, y: 180 } });
-    await page.waitForTimeout(260);
+    await page.waitForTimeout(320);
     await board.click({ position: { x: 220, y: 180 } });
-    await page.waitForTimeout(220);
+    await page.waitForTimeout(340);
+    await board.click({ position: { x: 220, y: 180 } });
+    await page.waitForTimeout(340);
 
     if (SCREENSHOT_DIR && !isMobile) {
       await section.screenshot({
