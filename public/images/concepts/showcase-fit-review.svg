@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F6F3EE"/>
+  <rect x="28" y="28" width="544" height="344" rx="6" fill="#FAF8F5" stroke="#DDD5C9"/>
+  <text x="52" y="64" fill="#57514B" font-family="monospace" font-size="11" letter-spacing="1.6">STUDIO CONCEPT · SAMPLE FIT REVIEW LOG</text>
+  <line x1="52" y1="80" x2="548" y2="80" stroke="#DDD5C9"/>
+  <!-- Header Row -->
+  <rect x="52" y="96" width="496" height="32" rx="4" fill="#EDE7DD"/>
+  <text x="68" y="116" fill="#161413" font-family="monospace" font-size="10">AREA</text>
+  <text x="190" y="116" fill="#161413" font-family="monospace" font-size="10">FIRST SAMPLE OBSERVATION</text>
+  <text x="424" y="116" fill="#161413" font-family="monospace" font-size="10">NEXT REVISION</text>
+  <!-- Row 1 -->
+  <text x="68" y="160" fill="#161413" font-family="sans-serif" font-size="12" font-weight="600">Shoulder slope</text>
+  <text x="190" y="160" fill="#57514B" font-family="sans-serif" font-size="12">Slight pulling across upper armhole</text>
+  <rect x="424" y="144" width="108" height="24" rx="12" fill="#F4E4DE"/>
+  <text x="438" y="160" fill="#A63820" font-family="monospace" font-size="10">DROP 0.6 CM</text>
+  <line x1="52" y1="184" x2="548" y2="184" stroke="#DDD5C9"/>
+  <!-- Row 2 -->
+  <text x="68" y="218" fill="#161413" font-family="sans-serif" font-size="12" font-weight="600">Lapel roll</text>
+  <text x="190" y="218" fill="#57514B" font-family="sans-serif" font-size="12">Fusing too rigid for linen drape</text>
+  <rect x="424" y="202" width="108" height="24" rx="12" fill="#F4E4DE"/>
+  <text x="438" y="218" fill="#A63820" font-family="monospace" font-size="10">SOFTER FUSE</text>
+  <line x1="52" y1="242" x2="548" y2="242" stroke="#DDD5C9"/>
+  <!-- Row 3 -->
+  <text x="68" y="276" fill="#161413" font-family="sans-serif" font-size="12" font-weight="600">Pocket depth</text>
+  <text x="190" y="276" fill="#57514B" font-family="sans-serif" font-size="12">Matches approved proportion &amp; bar-tack</text>
+  <rect x="424" y="260" width="108" height="24" rx="12" fill="#E3EFE8"/>
+  <text x="444" y="276" fill="#2B5B44" font-family="monospace" font-size="10">APPROVED</text>
+  <line x1="52" y1="300" x2="548" y2="300" stroke="#DDD5C9"/>
+  <text x="52" y="334" fill="#57514B" font-family="sans-serif" font-size="11">All revisions tracked with annotated photos before second sample approval</text>
+</svg>

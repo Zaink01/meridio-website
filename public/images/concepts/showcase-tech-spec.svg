@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F6F3EE"/>
+  <rect x="28" y="28" width="544" height="344" rx="6" fill="#FAF8F5" stroke="#DDD5C9"/>
+  <text x="52" y="64" fill="#57514B" font-family="monospace" font-size="11" letter-spacing="1.6">STUDIO CONCEPT · TECHNICAL SPEC EXCERPT</text>
+  <line x1="52" y1="80" x2="548" y2="80" stroke="#DDD5C9"/>
+  <!-- Left: Construction Detail Sketch -->
+  <rect x="52" y="100" width="210" height="240" rx="4" fill="#F6F3EE" stroke="#DDD5C9"/>
+  <path d="M110 132 L157 120 L204 132 L218 282 L182 288 L176 206 L176 312 L138 312 L138 206 L132 288 L96 282 Z" stroke="#161413" stroke-width="1.5" fill="#FAF8F5"/>
+  <line x1="157" y1="120" x2="157" y2="312" stroke="#161413" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="110" y1="132" x2="204" y2="132" stroke="#B84229" stroke-width="1"/>
+  <circle cx="110" cy="132" r="2.5" fill="#B84229"/>
+  <circle cx="204" cy="132" r="2.5" fill="#B84229"/>
+  <text x="72" y="328" fill="#57514B" font-family="monospace" font-size="9">POINT-OF-MEASURE CALLOUTS</text>
+  <!-- Right: Spec Rows -->
+  <text x="286" y="122" fill="#161413" font-family="sans-serif" font-size="13" font-weight="600">Construction &amp; tolerance notes</text>
+  <line x1="286" y1="138" x2="548" y2="138" stroke="#DDD5C9"/>
+  <text x="286" y="164" fill="#57514B" font-family="monospace" font-size="10">SEAM TYPE</text>
+  <text x="410" y="164" fill="#161413" font-family="sans-serif" font-size="12">French / bound internal</text>
+  <line x1="286" y1="180" x2="548" y2="180" stroke="#DDD5C9"/>
+  <text x="286" y="206" fill="#57514B" font-family="monospace" font-size="10">STITCH DENSITY</text>
+  <text x="410" y="206" fill="#161413" font-family="sans-serif" font-size="12">Confirmed per fabric wt.</text>
+  <line x1="286" y1="222" x2="548" y2="222" stroke="#DDD5C9"/>
+  <text x="286" y="248" fill="#57514B" font-family="monospace" font-size="10">INTERLINING</text>
+  <text x="410" y="248" fill="#161413" font-family="sans-serif" font-size="12">Fused collar &amp; placket</text>
+  <line x1="286" y1="264" x2="548" y2="264" stroke="#DDD5C9"/>
+  <text x="286" y="290" fill="#57514B" font-family="monospace" font-size="10">TOLERANCE</text>
+  <text x="410" y="290" fill="#A63820" font-family="monospace" font-size="12">+/- 0.5 cm key POM</text>
+  <line x1="286" y1="306" x2="548" y2="306" stroke="#DDD5C9"/>
+  <text x="286" y="330" fill="#57514B" font-family="sans-serif" font-size="11">Ready for factory pattern &amp; first proto</text>
+</svg>

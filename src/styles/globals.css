@@ -105,3 +105,28 @@ body {
 .skip-to-content:focus {
   top: 1rem;
 }
+
+/* Optional slow mobile capability marquee with pause & reduced-motion support */
+@keyframes meridio-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.meridio-marquee-track {
+  animation: meridio-marquee 34s linear infinite;
+}
+
+.meridio-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridio-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
+import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
+import { HeroShowcase } from '@/components/sections/HeroShowcase';
+import { WorkingBenefits } from '@/components/sections/WorkingBenefits';
+import {
+  getCapabilityStripItems,
+  HOME_DEDICATED_TEAM_CONTENT,
+  HOME_HERO_CONTENT,
+  HOME_WORKING_BENEFITS_CONTENT,
+  STUDIO_CONCEPT_ATTRIBUTION,
+} from '@/content/home';
+
+describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Governance', () => {
+  it('renders Section 01 Hero with exact approved brief copy and Studio concept attribution', () => {
+    render(<HeroShowcase />);
+
+    expect(screen.getByText('YOUR COLLECTION. OUR TEAM.')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'You have a collection in mind. Let’s make it happen.',
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(HOME_HERO_CONTENT.body)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tell us what you’re working on' })).toHaveAttribute(
+      'href',
+      '/contact'
+    );
+    expect(screen.getByRole('link', { name: /See how we work/i })).toHaveAttribute(
+      'href',
+      '/#how-it-works'
+    );
+    expect(
+      screen.getByText('From the first idea to the final production checks.')
+    ).toBeInTheDocument();
+    expect(screen.getByText(STUDIO_CONCEPT_ATTRIBUTION)).toBeInTheDocument();
+  });
+
+  it('gates Virtual sampling in Section 02 Capability Strip behind operational confirmation flag', () => {
+    // Default state: VIRTUAL_SAMPLING_CONFIRMED === false
+    expect(getCapabilityStripItems()).toEqual([
+      'Market intelligence',
+      'Collection design',
+      'Technical development',
+      'Sourcing',
+      'Production coordination',
+    ]);
+
+    // When confirmed operational: Virtual sampling appears in exact brief position
+    expect(getCapabilityStripItems(true)).toEqual([
+      'Market intelligence',
+      'Collection design',
+      'Virtual sampling',
+      'Technical development',
+      'Sourcing',
+      'Production coordination',
+    ]);
+
+    render(<CapabilityStrip />);
+    expect(screen.queryByText('Virtual sampling')).not.toBeInTheDocument();
+
+    const pauseBtn = screen.getByRole('button', { name: /Pause capability strip movement/i });
+    expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(pauseBtn);
+    expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('renders Section 03 Dedicated Team with exact brief copy, both situations, and pod roles', () => {
+    render(<DedicatedTeam />);
+
+    expect(screen.getByText('MEET YOUR EXTENDED TEAM')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'More hands. Fewer handovers.' })
+    ).toBeInTheDocument();
+    expect(screen.getByText(HOME_DEDICATED_TEAM_CONTENT.paragraphOne)).toBeInTheDocument();
+    expect(screen.getByText(HOME_DEDICATED_TEAM_CONTENT.paragraphTwo)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Find your way to work with us' })).toBeInTheDocument();
+
+    expect(screen.getByText('Design lead')).toBeInTheDocument();
+    expect(screen.getByText('Designers')).toBeInTheDocument();
+    expect(screen.getByText('Merchandising support')).toBeInTheDocument();
+  });
+
+  it('renders Section 04 Working Benefits with all 4 exact cards and closing scope line', () => {
+    render(<WorkingBenefits />);
+
+    expect(screen.getByText('AROUND YOUR COLLECTION')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'A team that knows what’s happening next.',
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(HOME_WORKING_BENEFITS_CONTENT.body)).toBeInTheDocument();
+    expect(
+      screen.getByText('We agree the team, scope and fees together before work begins.')
+    ).toBeInTheDocument();
+
+    for (const card of HOME_WORKING_BENEFITS_CONTENT.cards) {
+      expect(screen.getByRole('heading', { level: 3, name: card.title })).toBeInTheDocument();
+      expect(screen.getByText(card.description)).toBeInTheDocument();
+    }
+  });
+});

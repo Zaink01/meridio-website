@@ -1,0 +1,111 @@
+import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const SCREENSHOT_DIR = process.env.BATCH31_SCREENSHOT_DIR;
+
+test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibility', () => {
+  test('renders Sections 01–04 cleanly with all images loaded, zero overflow and zero WCAG AA violations', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/');
+
+    // Section 01 — Hero & Visual Showcase
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'You have a collection in mind. Let’s make it happen.',
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByText('Studio concept — independently developed by Meridio.')
+    ).toBeVisible();
+
+    // Section 02 — Capability Strip (Virtual sampling gated off)
+    const capabilitySection = page.getByLabel('Meridio capabilities');
+    await expect(
+      capabilitySection.getByText('Market intelligence').locator('visible=true').first()
+    ).toBeVisible();
+    await expect(page.getByText('Virtual sampling')).toHaveCount(0);
+
+    // Section 03 — Dedicated Team
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'More hands. Fewer handovers.' })
+    ).toBeVisible();
+
+    // Section 04 — Working Benefits
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'A team that knows what’s happening next.' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 3, name: 'People who know your brief' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 3, name: 'Work you can review' })
+    ).toBeVisible();
+
+    // Scroll through page so lazy images & below-fold MotionReveal settle cleanly
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+    await page.waitForTimeout(450);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(550);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+
+    // Wait for every image to decode cleanly
+    const brokenImageCount = await page.evaluate(async () => {
+      const imgs = Array.from(document.querySelectorAll('img'));
+      await Promise.all(
+        imgs.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise<void>((resolve) => {
+                img.addEventListener('load', () => resolve(), { once: true });
+                img.addEventListener('error', () => resolve(), { once: true });
+              })
+        )
+      );
+      return imgs.filter((img) => !img.complete || img.naturalWidth === 0).length;
+    });
+    expect(brokenImageCount).toBe(0);
+
+    // Ensure zero unintended horizontal overflow
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(hasHorizontalOverflow).toBe(false);
+
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({
+        path: path.join(
+          SCREENSHOT_DIR,
+          isMobile ? 'batch31-mobile-full.png' : 'batch31-desktop-full.png'
+        ),
+        fullPage: true,
+      });
+
+      if (!isMobile) {
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, 'batch31-desktop-hero-above-fold.png'),
+        });
+      }
+    }
+
+    const axeResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(axeResults.violations).toEqual([]);
+  });
+
+  test('mobile capability strip pause toggle works cleanly', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Mobile capability marquee pause check');
+    await page.goto('/');
+
+    const pauseBtn = page.getByRole('button', { name: /Pause capability strip movement/i });
+    await expect(pauseBtn).toBeVisible();
+    await pauseBtn.click();
+
+    const resumeBtn = page.getByRole('button', { name: /Resume capability strip movement/i });
+    await expect(resumeBtn).toBeVisible();
+    await expect(resumeBtn).toHaveAttribute('aria-pressed', 'true');
+  });
+});
