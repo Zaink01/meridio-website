@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
+import { RetailExperienceStrip } from '@/components/sections/RetailExperienceStrip';
 import { WorkingBenefits } from '@/components/sections/WorkingBenefits';
 import {
   getCapabilityStripItems,
@@ -36,6 +37,22 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       screen.getByText('From the first idea to the final production checks.')
     ).toBeInTheDocument();
     expect(screen.getByText(STUDIO_CONCEPT_ATTRIBUTION)).toBeInTheDocument();
+  });
+
+  it('renders the flag-gated retail-experience brand marquee with factual heading and 6 brands', () => {
+    render(<RetailExperienceStrip enabled={true} />);
+
+    expect(screen.getByText('Experience shaped by global retail standards')).toBeInTheDocument();
+    expect(screen.queryByText(/Loved by 1000\+/i)).not.toBeInTheDocument();
+
+    for (const brandLabel of ['ZARA', 'H&M', 'Marks & Spencer (M&S)', 'ASOS', 'MANGO', 'COS']) {
+      expect(screen.getByText(brandLabel)).toBeInTheDocument();
+    }
+  });
+
+  it('omits the retail-experience brand marquee cleanly when toggled off', () => {
+    const { container } = render(<RetailExperienceStrip enabled={false} />);
+    expect(container.firstChild).toBeNull();
   });
 
   it('gates Virtual sampling in Section 02 Capability Strip behind operational confirmation flag', () => {

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { RetailExperienceStrip } from '@/components/sections/RetailExperienceStrip';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -29,12 +30,12 @@ export function HeroShowcase() {
       </div>
 
       {/* Primary Centered Monumental Editorial Hero — Immediate opacity:1 for optimal LCP */}
-      <div className="relative py-[clamp(4rem,8vw,6.75rem)]">
+      <div className="relative pb-10 pt-[clamp(3.75rem,7.2vw,6.25rem)] sm:pb-12">
         <Container className="flex flex-col items-center text-center">
-          <div className="mx-auto max-w-4xl space-y-6">
+          <div className="mx-auto max-w-5xl space-y-6">
             <Eyebrow tone="on-light">{HOME_HERO_CONTENT.eyebrow}</Eyebrow>
 
-            <h1 className="text-[clamp(2.625rem,5.8vw,5.125rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[var(--text-on-light)]">
+            <h1 className="text-[clamp(2.5rem,5.1vw,4.625rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[var(--text-on-light)]">
               <span className="block">You have a collection in mind.</span>
               <span className="mt-1 block">
                 Let’s{' '}
@@ -110,6 +111,9 @@ export function HeroShowcase() {
           </div>
         </Container>
       </div>
+
+      {/* Flag-Gated Retail-Experience Brand Wordmark Marquee (Bottom of Light Hero Canvas) */}
+      <RetailExperienceStrip />
 
       {/* Contrasting Deep Ink Horizontal Development Artefacts Showcase Below the Fold */}
       <div className="border-t border-[var(--border-dark)] bg-[var(--surface-dark)] py-9 text-[var(--text-on-dark)] sm:py-11">

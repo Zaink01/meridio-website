@@ -42,6 +42,13 @@ export const MERIDIO_FLAGS = {
    * never replaces a saved enquiry).
    */
   WHATSAPP_FOLLOWUP_ENABLED: false,
+
+  /**
+   * Toggle for the hero retail-experience brand marquee strip (ZARA, H&M, M&S,
+   * ASOS, MANGO, COS) framed under a factual, non-endorsement heading.
+   * Set to false to remove the strip cleanly before launch if required.
+   */
+  RETAIL_EXPERIENCE_STRIP_ENABLED: true,
 } as const;
 
 export type MeridioFlags = typeof MERIDIO_FLAGS;

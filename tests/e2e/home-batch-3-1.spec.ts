@@ -91,6 +91,16 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
         await page.screenshot({
           path: path.join(SCREENSHOT_DIR, 'batch31-desktop-hero-above-fold.png'),
         });
+
+        const retailStrip = page.getByRole('region', {
+          name: 'Global retail experience reference brands',
+        });
+        if ((await retailStrip.count()) > 0) {
+          await retailStrip.scrollIntoViewIfNeeded();
+          await retailStrip.screenshot({
+            path: path.join(SCREENSHOT_DIR, 'hero-retail-brands-strip.png'),
+          });
+        }
       }
     }
 
