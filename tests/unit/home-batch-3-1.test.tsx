@@ -116,7 +116,7 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
   });
 
-  it('renders Section 03 Dedicated Team with exact brief copy, both situations, and pod roles', () => {
+  it('renders Section 03 Dedicated Team with exact brief copy and both situations without the pod card', () => {
     render(<DedicatedTeam />);
 
     expect(screen.getByText('MEET YOUR EXTENDED TEAM')).toBeInTheDocument();
@@ -127,9 +127,9 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     expect(screen.getByText(HOME_DEDICATED_TEAM_CONTENT.paragraphTwo)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Find your way to work with us' })).toBeInTheDocument();
 
-    expect(screen.getByText('Design lead')).toBeInTheDocument();
-    expect(screen.getByText('Designers')).toBeInTheDocument();
-    expect(screen.getByText('Merchandising support')).toBeInTheDocument();
+    expect(screen.getByText('First team')).toBeInTheDocument();
+    expect(screen.getByText('Extended team')).toBeInTheDocument();
+    expect(screen.queryByText('Your Meridio pod')).not.toBeInTheDocument();
   });
 
   it('renders Section 04 Working Benefits with all 4 exact cards and closing scope line', () => {
