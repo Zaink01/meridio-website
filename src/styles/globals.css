@@ -202,3 +202,63 @@ body {
     will-change: auto;
   }
 }
+
+/* Section 01 — 3-column vertical opposing Hero card wall (Up / Down / Up) */
+@keyframes meridio-hero-vertical-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes meridio-hero-vertical-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.meridio-hero-col-up {
+  animation-name: meridio-hero-vertical-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.meridio-hero-col-down {
+  animation-name: meridio-hero-vertical-down;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.meridio-hero-col-medium {
+  animation-duration: 34s;
+}
+
+.meridio-hero-col-slow {
+  animation-duration: 42s;
+}
+
+.meridio-hero-col-steady {
+  animation-duration: 38s;
+}
+
+.meridio-hero-vertical-marquee[data-paused='true'] .meridio-hero-col-track,
+.meridio-hero-vertical-marquee:hover .meridio-hero-col-track,
+.meridio-hero-vertical-marquee:focus-within .meridio-hero-col-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridio-hero-col-up,
+  .meridio-hero-col-down {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}

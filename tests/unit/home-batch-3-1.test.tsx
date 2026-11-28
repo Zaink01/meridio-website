@@ -55,6 +55,30 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     expect(container.firstChild).toBeNull();
   });
 
+  it('renders 3 opposing vertical hero columns (up, down, up) with a working pause toggle', () => {
+    const { container } = render(<HeroShowcase />);
+
+    const columns = Array.from(container.querySelectorAll('[data-direction]')).map((el) =>
+      el.getAttribute('data-direction')
+    );
+    expect(columns).toEqual(['up', 'down', 'up']);
+
+    const marqueeRegion = screen.getByRole('region', {
+      name: /Moving collection development showcase/i,
+    });
+    expect(marqueeRegion).toHaveAttribute('data-paused', 'false');
+
+    const toggleBtn = screen.getByRole('button', { name: /Pause hero card movement/i });
+    expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(toggleBtn);
+    expect(marqueeRegion).toHaveAttribute('data-paused', 'true');
+    expect(screen.getByRole('button', { name: /Resume hero card movement/i })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+  });
+
   it('gates Virtual sampling in Section 02 Capability Strip behind operational confirmation flag', () => {
     // Default state: VIRTUAL_SAMPLING_CONFIRMED === false
     expect(getCapabilityStripItems()).toEqual([
