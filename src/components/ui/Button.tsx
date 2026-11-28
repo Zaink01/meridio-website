@@ -15,29 +15,29 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary-hover)] border border-transparent',
+    'bg-[var(--accent-primary)] text-white active:bg-[var(--accent-primary-hover)] hover:bg-[var(--accent-primary-hover)] border border-transparent',
   'secondary-light':
-    'bg-[var(--surface-dark)] text-[var(--text-on-dark)] hover:bg-[var(--surface-dark-elevated)] border border-transparent',
+    'bg-[var(--surface-light)] text-[var(--text-on-light)] border border-[var(--border-light)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-soft)]',
   'secondary-dark':
-    'bg-[var(--surface-light)] text-[var(--text-on-light)] hover:bg-[var(--surface-sand)] border border-transparent',
+    'bg-[var(--surface-light)] text-[var(--text-on-light)] border border-transparent hover:bg-[var(--surface-soft)]',
   'outline-light':
-    'bg-transparent text-[var(--text-on-light)] border border-[var(--border-light)] hover:border-[var(--text-on-light)] hover:bg-[var(--surface-sand)]',
+    'bg-[var(--surface-light)] text-[var(--text-on-light)] border border-[var(--border-light)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-soft)]',
   'outline-dark':
-    'bg-transparent text-[var(--text-on-dark)] border border-[var(--border-dark)] hover:border-[var(--text-on-dark-muted)] hover:bg-[var(--surface-dark-elevated)]',
+    'bg-[var(--surface-light)] text-[var(--text-on-light)] border border-transparent hover:bg-[var(--surface-soft)]',
   'link-light':
-    'bg-transparent text-[var(--text-on-light)] underline underline-offset-4 decoration-[var(--border-light)] hover:decoration-[var(--text-on-light)] px-0 min-h-0 rounded-none',
+    'bg-transparent text-[var(--accent-text-on-light)] underline underline-offset-4 decoration-[var(--accent-text-on-light)]/40 hover:text-[var(--accent-text-on-light-active)] px-0 min-h-0 rounded-none',
   'link-dark':
-    'bg-transparent text-[var(--text-on-dark)] underline underline-offset-4 decoration-[var(--border-dark)] hover:decoration-[var(--text-on-dark)] px-0 min-h-0 rounded-none',
+    'bg-transparent text-[var(--text-on-dark)] underline underline-offset-4 decoration-white/40 hover:decoration-white px-0 min-h-0 rounded-none',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'min-h-[2.5rem] px-4 py-2 text-sm',
-  md: 'min-h-[2.75rem] px-6 py-2.5 text-[0.9375rem]', // >= 44px touch target
-  lg: 'min-h-[3.125rem] px-7 py-3 text-base',
+  md: 'min-h-[2.75rem] px-6 py-3 text-base',
+  lg: 'min-h-[3.25rem] px-6 py-4 text-base',
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-2 rounded-[var(--radius-panel)] font-sans font-medium transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

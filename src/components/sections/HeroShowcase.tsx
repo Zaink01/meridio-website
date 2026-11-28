@@ -22,24 +22,15 @@ import { HOME_HERO_CONTENT, STUDIO_CONCEPT_ATTRIBUTION } from '@/content/home';
 export function HeroShowcase() {
   return (
     <SectionBand surface="light" spacing="none" className="relative overflow-x-clip">
-      {/* Subtle Atelier Ambient Wash (pure CSS radial gradients in Direction A tones) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[40rem] overflow-hidden"
-      >
-        <div className="absolute -left-24 top-8 h-96 w-96 rounded-full bg-[var(--accent-tint)]/75 blur-3xl" />
-        <div className="absolute -right-24 top-20 h-96 w-96 rounded-full bg-[var(--surface-sand)]/90 blur-3xl" />
-      </div>
-
-      {/* Primary Split Hero — Immediate opacity:1 for optimal LCP */}
-      <div className="relative pb-10 pt-10 sm:pb-12 sm:pt-14 lg:pb-14 lg:pt-16">
+      {/* Primary Split Hero on Pure White Canvas (no ambient gradients per DESIGN.md) */}
+      <div className="relative pb-12 pt-12 sm:pb-14 sm:pt-16 lg:pb-16 lg:pt-20">
         <Container>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-            {/* Left Column: Monumental Mixed-Type Copy + Pill CTA */}
+            {/* Left Column: Sober Editorial Display Copy + Signature Button Pair */}
             <div className="space-y-6 lg:col-span-6 xl:col-span-5">
               <Eyebrow tone="on-light">{HOME_HERO_CONTENT.eyebrow}</Eyebrow>
 
-              <h1 className="text-[clamp(2.5rem,4.3vw,4.125rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[var(--text-on-light)]">
+              <h1 className="text-[clamp(2.5rem,4.1vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-[var(--text-on-light)]">
                 <span className="block">You have a collection in mind.</span>
                 <span className="mt-1.5 block">
                   Let’s{' '}
@@ -49,26 +40,27 @@ export function HeroShowcase() {
                 </span>
               </h1>
 
-              <p className="text-body-lead max-w-[48ch] text-[var(--text-on-light-muted)]">
+              <p className="text-body-lead max-w-[48ch] text-[var(--text-body)]">
                 {HOME_HERO_CONTENT.body}
               </p>
 
-              {/* Signature Pill CTA with Inset Arrow Disc + Secondary Action */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
+              {/* Primary Near-Black CTA (rounded 12px) + Secondary White Outlined Button */}
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href={HOME_HERO_CONTENT.primaryCta.href}
-                  className="group inline-flex min-h-[3.375rem] items-center gap-3.5 rounded-full bg-[var(--surface-dark)] py-2 pl-7 pr-2 text-[0.9375rem] font-medium text-[var(--text-on-dark)] transition-colors duration-200 hover:bg-[var(--accent-primary)]"
+                  className="group inline-flex min-h-[3.25rem] items-center gap-3 rounded-[var(--radius-panel)] bg-[var(--accent-primary)] py-2.5 pl-6 pr-2.5 text-base font-medium text-white transition-colors duration-200 hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-hover)]"
                 >
                   <span>{HOME_HERO_CONTENT.primaryCta.label}</span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-light)] text-[var(--text-on-light)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--text-on-light)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
                     <ArrowUpRight aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
                   </span>
                 </Link>
 
                 <ButtonLink
                   href={HOME_HERO_CONTENT.secondaryLink.href}
-                  variant="link-light"
-                  className="inline-flex items-center gap-1.5 text-[0.9375rem]"
+                  variant="secondary-light"
+                  size="lg"
+                  className="inline-flex items-center gap-1.5"
                 >
                   <span>{HOME_HERO_CONTENT.secondaryLink.label}</span>
                   <ArrowDownRight aria-hidden="true" strokeWidth={1.5} className="h-4 w-4" />

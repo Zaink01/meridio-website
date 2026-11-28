@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export type SectionSurface = 'light' | 'sand' | 'elevated' | 'dark' | 'dark-elevated';
+export type SectionSurface =
+  'light' | 'sand' | 'elevated' | 'dark' | 'dark-elevated' | 'coral' | 'forest';
 
 export interface SectionBandProps {
   id?: string;
@@ -21,6 +22,8 @@ const surfaceClasses: Record<SectionSurface, string> = {
   elevated: 'bg-[var(--surface-elevated)] text-[var(--text-on-light)]',
   dark: 'bg-[var(--surface-dark)] text-[var(--text-on-dark)]',
   'dark-elevated': 'bg-[var(--surface-dark-elevated)] text-[var(--text-on-dark)]',
+  coral: 'bg-[var(--signature-coral)] text-[var(--text-on-dark)]',
+  forest: 'bg-[var(--signature-forest)] text-[var(--text-on-dark)]',
 };
 
 const spacingClasses = {
@@ -40,8 +43,17 @@ export function SectionBand({
   'aria-labelledby': ariaLabelledBy,
   children,
 }: SectionBandProps) {
-  const isDark = surface === 'dark' || surface === 'dark-elevated';
-  const borderColor = isDark ? 'border-[var(--border-dark)]' : 'border-[var(--border-light)]';
+  const isDark =
+    surface === 'dark' ||
+    surface === 'dark-elevated' ||
+    surface === 'coral' ||
+    surface === 'forest';
+  const borderColor =
+    surface === 'coral' || surface === 'forest'
+      ? 'border-white/20'
+      : isDark
+        ? 'border-[var(--border-dark)]'
+        : 'border-[var(--border-light)]';
 
   return (
     <section

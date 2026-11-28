@@ -65,13 +65,13 @@ export function Header() {
     <header
       ref={headerRef}
       className={cn(
-        'sticky top-0 z-40 w-full bg-[var(--surface-dark)] text-[var(--text-on-dark)] transition-colors duration-200',
+        'sticky top-0 z-40 w-full bg-[var(--surface-light)] text-[var(--text-on-light)] transition-colors duration-200',
         scrolled || activeGroup
-          ? 'border-b border-[var(--border-dark)]'
-          : 'border-b border-[var(--border-dark)]/60'
+          ? 'border-b border-[var(--border-light)]'
+          : 'border-b border-[var(--border-light)]/70'
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+      <Container className="flex h-16 items-center justify-between gap-4">
         {/* Brand Wordmark */}
         <Link
           href="/"
@@ -79,7 +79,7 @@ export function Header() {
           onClick={() => setOpenMenuId(null)}
           className="inline-flex min-h-[2.75rem] items-center rounded-sm"
         >
-          <MeridioWordmark tone="light" size="md" />
+          <MeridioWordmark tone="dark" size="md" />
         </Link>
 
         {/* Desktop Primary Navigation (5 concise groups — no Login, no Pricing) */}
@@ -93,10 +93,10 @@ export function Header() {
                   href={item.href}
                   onClick={() => setOpenMenuId(null)}
                   className={cn(
-                    'inline-flex min-h-[2.75rem] items-center rounded-full px-3.5 text-sm font-medium transition-colors',
+                    'inline-flex min-h-[2.75rem] items-center rounded-[var(--radius-input)] px-3.5 text-sm font-normal transition-colors',
                     isCurrent
-                      ? 'text-[var(--text-on-dark)] underline decoration-[var(--accent-on-dark-text)] underline-offset-8'
-                      : 'text-[var(--text-on-dark)]/85 hover:text-[var(--text-on-dark)]'
+                      ? 'font-medium text-[var(--text-on-light)] underline decoration-[var(--accent-primary)] underline-offset-8'
+                      : 'text-[var(--text-body)] hover:text-[var(--text-on-light)]'
                   )}
                 >
                   {item.label}
@@ -113,10 +113,10 @@ export function Header() {
                 aria-controls={`nav-panel-${item.id}`}
                 onClick={() => toggleMenu(item.id)}
                 className={cn(
-                  'inline-flex min-h-[2.75rem] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors',
+                  'inline-flex min-h-[2.75rem] cursor-pointer items-center gap-1.5 rounded-[var(--radius-input)] px-3.5 text-sm font-normal transition-colors',
                   isOpen
-                    ? 'bg-[var(--surface-dark-elevated)] text-[var(--text-on-dark)]'
-                    : 'text-[var(--text-on-dark)]/85 hover:text-[var(--text-on-dark)]'
+                    ? 'bg-[var(--surface-soft)] font-medium text-[var(--text-on-light)]'
+                    : 'text-[var(--text-body)] hover:text-[var(--text-on-light)]'
                 )}
               >
                 <span>{item.label}</span>
@@ -124,8 +124,8 @@ export function Header() {
                   aria-hidden="true"
                   strokeWidth={1.5}
                   className={cn(
-                    'h-4 w-4 text-[var(--text-on-dark-muted)] transition-transform duration-200 motion-reduce:transition-none',
-                    isOpen && 'rotate-180 text-[var(--text-on-dark)]'
+                    'h-4 w-4 text-[var(--text-on-light-muted)] transition-transform duration-200 motion-reduce:transition-none',
+                    isOpen && 'rotate-180 text-[var(--text-on-light)]'
                   )}
                 />
               </button>

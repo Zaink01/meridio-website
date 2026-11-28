@@ -23,7 +23,7 @@ export function MobileNavDrawer({ open, onOpenChange }: MobileNavDrawerProps) {
           type="button"
           aria-label="Open navigation menu"
           aria-expanded={open}
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-dark)] text-[var(--text-on-dark)] transition-colors hover:border-[var(--text-on-dark-muted)] hover:bg-[var(--surface-dark-elevated)] lg:hidden"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-light)] bg-[var(--surface-light)] text-[var(--text-on-light)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-soft)] lg:hidden"
         >
           <Menu aria-hidden="true" strokeWidth={1.5} className="h-5 w-5" />
         </button>
@@ -37,21 +37,21 @@ export function MobileNavDrawer({ open, onOpenChange }: MobileNavDrawerProps) {
         >
           <Dialog.Title className="sr-only">Main navigation</Dialog.Title>
 
-          {/* Dark Top Header Bar */}
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-dark)] bg-[var(--surface-dark)] px-5">
+          {/* Clean Light Top Header Bar */}
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-light)] bg-[var(--surface-light)] px-5">
             <Link
               href="/"
               onClick={closeDrawer}
               aria-label="Meridio home"
               className="inline-flex min-h-[2.75rem] items-center"
             >
-              <MeridioWordmark tone="light" size="sm" />
+              <MeridioWordmark tone="dark" size="sm" />
             </Link>
             <Dialog.Close asChild>
               <button
                 type="button"
                 aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-dark)] text-[var(--text-on-dark)] transition-colors hover:bg-[var(--surface-dark-elevated)]"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-light)] bg-[var(--surface-light)] text-[var(--text-on-light)] transition-colors hover:bg-[var(--surface-soft)]"
               >
                 <X aria-hidden="true" strokeWidth={1.5} className="h-5 w-5" />
               </button>

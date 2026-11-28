@@ -34,7 +34,7 @@ export function FormField({ id, label, optional = false, error, children }: Form
 }
 
 const inputBaseClasses =
-  'w-full rounded-[var(--radius-input)] border border-[var(--border-light)] bg-[var(--surface-elevated)] px-4 py-3 text-base text-[var(--text-on-light)] placeholder:text-[var(--text-on-light-muted)]/75 transition-colors focus:border-[var(--accent-primary)] disabled:opacity-60';
+  'w-full rounded-[var(--radius-input)] border border-[var(--border-light)] bg-[var(--surface-light)] px-4 py-3 text-sm text-[var(--text-on-light)] placeholder:text-[var(--text-on-light-muted)]/75 transition-colors focus:border-[var(--info-border)] disabled:opacity-60';
 
 export function TextInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(inputBaseClasses, 'min-h-[3rem]', className)} {...props} />;

@@ -24,12 +24,9 @@ export function CoreTeamRailSection() {
       action={
         <Link
           href={CORE_TEAM_RAIL_COPY.ctaHref}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--surface-dark)] px-6 py-2.5 text-sm font-medium text-[var(--text-on-dark)] shadow-sm transition-colors hover:bg-[var(--accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+          className="inline-flex items-center gap-2 rounded-[var(--radius-panel)] bg-[var(--accent-primary)] px-6 py-3 text-base font-medium text-white transition-colors hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--info-border)]"
         >
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-[var(--accent-on-dark-text)]"
-          />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--signature-coral)]" />
           <span>{CORE_TEAM_RAIL_COPY.ctaLabel}</span>
         </Link>
       }

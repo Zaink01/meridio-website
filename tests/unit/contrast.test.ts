@@ -87,6 +87,9 @@ describe('Direction A Palette — Independent WCAG 2.1 AA Contrast Verification'
       min: 4.5,
     },
     { name: 'Error crimson on Atelier Ecru', fg: P.statusError, bg: P.surfaceLight, min: 4.5 },
+    { name: 'White text on Signature Coral', fg: P.white, bg: P.signatureCoral, min: 4.5 },
+    { name: 'White text on Signature Forest', fg: P.white, bg: P.signatureForest, min: 4.5 },
+    { name: 'Primary ink on CTA Band Strong', fg: P.textOnLight, bg: P.surfaceStrong, min: 4.5 },
   ];
 
   for (const pair of normalTextPairs) {

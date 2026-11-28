@@ -66,21 +66,21 @@ const GATE_SPACING = 268;
 const GAP_HEIGHT = 152;
 const TOTAL_STEPS = COLLECTION_STITCH_STEPS.length;
 
-// Direction A Atelier Drafting Palette
+// Airtable DESIGN.md Drafting Palette
 const COLORS = {
-  paper: '#FAF8F5',
-  ecru: '#F6F3EE',
-  sand: '#EDE7DD',
-  grid: '#E6DFD4',
-  ink: '#161413',
-  inkSoft: '#4A4642',
-  terracotta: '#B84229',
-  terracottaLight: '#E37B63',
-  blush: '#F4E4DE',
+  paper: '#FFFFFF',
+  ecru: '#F8FAFC',
+  sand: '#F5E9D4',
+  grid: '#E8ECEF',
+  ink: '#181D26',
+  inkSoft: '#41454D',
+  terracotta: '#AA2D00',
+  terracottaLight: '#FCAB79',
+  blush: '#F5E9D4',
   brass: '#D9A441',
   brassDark: '#9A6F1E',
-  pine: '#2D5A3D',
-  crimson: '#A62D2D',
+  pine: '#006400',
+  crimson: '#AA2D00',
 } as const;
 
 function playAtelierTone(

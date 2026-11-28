@@ -56,9 +56,9 @@ export function EnquirySection({ defaultStage, sourcePath = '/', adapter }: Enqu
           sizes="100vw"
           className="object-cover object-center opacity-35 saturate-[0.75]"
         />
-        {/* Deep Ink Charcoal + Warm Umber + Subtle Kiln Terracotta Color Grade */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#161413]/92 via-[#1c1816]/86 to-[#2d1b15]/82" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(184,66,41,0.22)_0%,rgba(22,20,19,0)_58%)]" />
+        {/* Deep Navy (#181d26) + Subtle Signature Coral (#aa2d00) Color Grade */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#181d26]/94 via-[#1d1f25]/88 to-[#2a1914]/84" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(170,45,0,0.22)_0%,rgba(24,29,38,0)_58%)]" />
 
         {/* Subtle Floating Atelier Ambient Orbs */}
         <div className="absolute inset-0 overflow-hidden">

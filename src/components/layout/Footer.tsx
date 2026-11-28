@@ -12,18 +12,16 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--surface-dark)] text-[var(--text-on-dark)]">
-      {/* Pre-Footer Brand Promise & Enquiry Action */}
-      <div className="border-b border-[var(--border-dark)] py-[clamp(4rem,7vw,6.5rem)]">
+    <footer className="border-t border-[var(--border-light)] bg-[var(--surface-light)] text-[var(--text-on-light)]">
+      {/* Pre-Footer Light Gray CTA Band (`cta-band-light` from DESIGN.md) */}
+      <div className="border-b border-[var(--border-light)] bg-[var(--surface-strong)] py-12 sm:py-16">
         <Container>
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-2xl space-y-4">
-              <h2 className="text-display-section font-medium text-[var(--text-on-dark)]">
+            <div className="max-w-2xl space-y-3">
+              <h2 className="text-display-section font-normal text-[var(--text-on-light)]">
                 Let’s give your collection <span className="font-editorial-italic">a team.</span>
               </h2>
-              <p className="text-body-lead text-[var(--text-on-dark-muted)]">
-                {FOOTER_CONTENT.body}
-              </p>
+              <p className="text-body-lead text-[var(--text-body)]">{FOOTER_CONTENT.body}</p>
             </div>
             <div className="w-full sm:w-auto">
               <ButtonLink
@@ -39,8 +37,8 @@ export function Footer() {
         </Container>
       </div>
 
-      {/* Grouped Directory Links — Desktop 4-Column Grid */}
-      <div className="py-12 md:py-16">
+      {/* Grouped Directory Links — Desktop 4-Column Grid on Crisp White Canvas */}
+      <div className="py-14 md:py-16">
         <Container>
           <nav
             aria-label="Footer navigation"
@@ -48,15 +46,15 @@ export function Footer() {
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.id} className="space-y-4">
-                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-on-dark-muted)]">
+                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--text-on-light-muted)]">
                   {column.heading}
                 </h3>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {column.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-[2rem] items-center text-[0.9375rem] text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--text-on-dark)] hover:underline underline-offset-4"
+                        className="inline-flex min-h-[2rem] items-center text-sm text-[var(--text-body)] transition-colors hover:text-[var(--accent-text-on-light)] hover:underline underline-offset-4"
                       >
                         {link.label}
                       </Link>
@@ -71,12 +69,12 @@ export function Footer() {
           <nav aria-label="Footer navigation mobile" className="md:hidden">
             <RadixAccordion.Root
               type="multiple"
-              className="divide-y divide-[var(--border-dark)] border-b border-t border-[var(--border-dark)]"
+              className="divide-y divide-[var(--border-light)] border-b border-t border-[var(--border-light)]"
             >
               {FOOTER_COLUMNS.map((column) => (
                 <RadixAccordion.Item key={column.id} value={column.id}>
                   <RadixAccordion.Header>
-                    <RadixAccordion.Trigger className="group flex min-h-[3.25rem] w-full cursor-pointer items-center justify-between py-3 text-left font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-on-dark-muted)]">
+                    <RadixAccordion.Trigger className="group flex min-h-[3.25rem] w-full cursor-pointer items-center justify-between py-3 text-left font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--text-on-light-muted)]">
                       <span>{column.heading}</span>
                       <ChevronDown
                         aria-hidden="true"
@@ -91,7 +89,7 @@ export function Footer() {
                         <li key={link.href}>
                           <Link
                             href={link.href}
-                            className="inline-flex min-h-[2.5rem] items-center text-[0.9375rem] text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--text-on-dark)]"
+                            className="inline-flex min-h-[2.5rem] items-center text-sm text-[var(--text-body)] transition-colors hover:text-[var(--accent-text-on-light)]"
                           >
                             {link.label}
                           </Link>
@@ -107,13 +105,13 @@ export function Footer() {
       </div>
 
       {/* Bottom Legal Bar & Active Social Accounts Only */}
-      <div className="border-t border-[var(--border-dark)] py-6">
+      <div className="border-t border-[var(--border-light)] py-6">
         <Container className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/" aria-label="Meridio home" className="inline-flex items-center">
-              <MeridioWordmark tone="light" size="sm" />
+              <MeridioWordmark tone="dark" size="sm" />
             </Link>
-            <p className="text-sm text-[var(--text-on-dark-muted)]">
+            <p className="text-sm text-[var(--text-on-light-muted)]">
               © {currentYear} {FOOTER_CONTENT.legalEntity}
             </p>
           </div>
@@ -126,7 +124,7 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm text-[var(--text-on-dark-muted)] transition-colors hover:text-[var(--text-on-dark)]"
+                    className="text-sm text-[var(--text-on-light-muted)] transition-colors hover:text-[var(--accent-text-on-light)]"
                   >
                     {social.label}
                   </a>

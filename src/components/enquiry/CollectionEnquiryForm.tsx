@@ -140,7 +140,7 @@ export function CollectionEnquiryForm({
         aria-live="polite"
         data-enquiry-mode={activeAdapter.mode}
         data-enquiry-status="success"
-        className="space-y-5 rounded-2xl border border-[var(--border-light)]/90 bg-[var(--surface-elevated)]/95 p-6 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8 lg:p-10"
+        className="space-y-5 rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-light)] p-6 shadow-xl sm:p-8 lg:p-10"
       >
         <div className="flex flex-wrap items-center gap-3">
           <CheckCircle2
@@ -186,7 +186,7 @@ export function CollectionEnquiryForm({
       onSubmit={handleSubmit}
       data-enquiry-mode={activeAdapter.mode}
       aria-label="Collection enquiry form"
-      className="space-y-6 rounded-2xl border border-[var(--border-light)]/90 bg-[var(--surface-elevated)]/95 p-6 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8 lg:p-10"
+      className="space-y-6 rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-light)] p-6 shadow-xl sm:p-8 lg:p-10"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-light)] pb-5">
         <div className="space-y-1">
