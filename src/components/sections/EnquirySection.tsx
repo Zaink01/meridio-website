@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { CollectionEnquiryForm } from '@/components/enquiry/CollectionEnquiryForm';
 import { Container } from '@/components/ui/Container';
@@ -13,49 +15,116 @@ export interface EnquirySectionProps {
   readonly adapter?: EnquiryAdapter;
 }
 
+/** Deterministic ambient light orbs (avoids Math.random SSR hydration mismatches). */
+const ATELIER_AMBIENT_ORBS = [
+  { left: '8%', top: '76%', size: 18, duration: '14s', delay: '0s', driftX: '18px' },
+  { left: '16%', top: '88%', size: 12, duration: '18s', delay: '2.4s', driftX: '-14px' },
+  { left: '24%', top: '66%', size: 24, duration: '16s', delay: '1.1s', driftX: '22px' },
+  { left: '34%', top: '82%', size: 14, duration: '19s', delay: '4.2s', driftX: '-16px' },
+  { left: '42%', top: '72%', size: 20, duration: '15s', delay: '3.0s', driftX: '12px' },
+  { left: '53%', top: '90%', size: 15, duration: '17s', delay: '1.8s', driftX: '-20px' },
+  { left: '64%', top: '78%', size: 22, duration: '20s', delay: '5.1s', driftX: '16px' },
+  { left: '74%', top: '86%', size: 13, duration: '15s', delay: '0.7s', driftX: '-12px' },
+  { left: '84%', top: '74%', size: 19, duration: '18s', delay: '3.6s', driftX: '20px' },
+  { left: '92%', top: '84%', size: 14, duration: '16s', delay: '2.1s', driftX: '-18px' },
+] as const;
+
 /**
- * Section 15 — Collection Enquiry.
+ * Section 15 — Atmospheric Direction-A Collection Enquiry.
  *
- * Generous closing light-ecru section pairing a warm editorial invitation
- * beside the 5-field CollectionEnquiryForm.
+ * Adapts the full-bleed backdrop + floating ambient particles + bottom-anchored
+ * monumental editorial headline + elevated glass form card layout strictly into
+ * Meridio's Direction A Deep Ink Charcoal / Warm Umber / Kiln Terracotta /
+ * Pure Cotton color grading and 5-field CollectionEnquiryForm contract.
  */
 export function EnquirySection({ defaultStage, sourcePath = '/', adapter }: EnquirySectionProps) {
   return (
-    <SectionBand id="enquiry" surface="light" spacing="default" aria-labelledby="enquiry-heading">
-      <Container>
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Editorial Invitation */}
-          <MotionReveal className="space-y-6 lg:col-span-5">
-            <Eyebrow>{HOME_ENQUIRY_CONTENT.eyebrow}</Eyebrow>
-            <h2
-              id="enquiry-heading"
-              className="text-display-section font-medium text-[var(--text-on-light)]"
-            >
-              {HOME_ENQUIRY_CONTENT.headingStem}{' '}
-              <span className="font-editorial-italic">{HOME_ENQUIRY_CONTENT.headingEmphasis}</span>
-            </h2>
-            <p className="text-body-lead max-w-[44ch] text-[var(--text-on-light-muted)]">
-              {HOME_ENQUIRY_CONTENT.body}
-            </p>
+    <SectionBand
+      id="enquiry"
+      surface="dark"
+      spacing="default"
+      hairlineTop
+      aria-labelledby="enquiry-heading"
+      className="relative overflow-hidden"
+    >
+      {/* Full-Bleed Color-Graded Atelier Draping Backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Image
+          src="/images/concepts/hero-studio-draping.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-35 saturate-[0.75]"
+        />
+        {/* Deep Ink Charcoal + Warm Umber + Subtle Kiln Terracotta Color Grade */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#161413]/92 via-[#1c1816]/86 to-[#2d1b15]/82" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(184,66,41,0.22)_0%,rgba(22,20,19,0)_58%)]" />
 
-            <ul className="space-y-3 border-t border-[var(--border-light)] pt-6">
-              {HOME_ENQUIRY_CONTENT.reassurancePoints.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-on-light-muted)]"
-                >
-                  <Check
-                    aria-hidden="true"
-                    strokeWidth={1.75}
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text-on-light)]"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+        {/* Subtle Floating Atelier Ambient Orbs */}
+        <div className="absolute inset-0 overflow-hidden">
+          {ATELIER_AMBIENT_ORBS.map((orb, idx) => (
+            <span
+              key={idx}
+              className="meridio-atelier-orb absolute rounded-full bg-[var(--accent-tint)]/30 blur-[1px]"
+              style={
+                {
+                  left: orb.left,
+                  top: orb.top,
+                  width: `${orb.size}px`,
+                  height: `${orb.size}px`,
+                  '--orb-duration': orb.duration,
+                  '--orb-delay': orb.delay,
+                  '--orb-drift-x': orb.driftX,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Main Split Content Overlay */}
+      <Container className="relative z-10">
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Bottom-Anchored Monumental Editorial Invitation */}
+          <MotionReveal className="flex flex-col justify-between gap-10 lg:col-span-5 lg:py-4">
+            <div>
+              <Eyebrow tone="on-dark">{HOME_ENQUIRY_CONTENT.eyebrow}</Eyebrow>
+            </div>
+
+            <div className="space-y-6">
+              <h2
+                id="enquiry-heading"
+                className="text-[clamp(2.375rem,4.3vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.025em] text-[var(--text-on-dark)]"
+              >
+                {HOME_ENQUIRY_CONTENT.headingStem}{' '}
+                <span className="font-editorial-italic font-normal text-[var(--accent-tint)]">
+                  {HOME_ENQUIRY_CONTENT.headingEmphasis}
+                </span>
+              </h2>
+
+              <p className="text-body-lead max-w-[42ch] text-[var(--text-on-dark-muted)]">
+                {HOME_ENQUIRY_CONTENT.body}
+              </p>
+
+              <ul className="space-y-3 border-t border-[var(--border-dark)] pt-6">
+                {HOME_ENQUIRY_CONTENT.reassurancePoints.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-on-dark-muted)]"
+                  >
+                    <Check
+                      aria-hidden="true"
+                      strokeWidth={1.75}
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-on-dark-text)]"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </MotionReveal>
 
-          {/* Right 5-Field Collection Enquiry Form */}
+          {/* Right Column: Elevated Translucent Atelier Glass Form Card */}
           <div className="lg:col-span-7">
             <CollectionEnquiryForm
               defaultStage={defaultStage}

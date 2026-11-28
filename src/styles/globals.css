@@ -277,3 +277,35 @@ body {
     will-change: auto;
   }
 }
+
+/* Section 15 — Subtle floating atelier ambient light orbs (Enquiry backdrop) */
+@keyframes meridio-atelier-float {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.82);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--orb-drift-x, 18px), -140px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.meridio-atelier-orb {
+  animation: meridio-atelier-float var(--orb-duration, 16s) ease-in-out var(--orb-delay, 0s)
+    infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridio-atelier-orb {
+    animation: none;
+    opacity: 0.16;
+    will-change: auto;
+  }
+}
