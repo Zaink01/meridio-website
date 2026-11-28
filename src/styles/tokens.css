@@ -1,0 +1,46 @@
+/* Meridio Design Tokens — Approved Direction A: Atelier Ecru / Deep Ink Charcoal / Editorial Terracotta */
+
+:root {
+  /* Surfaces */
+  --surface-light: #f6f3ee;
+  --surface-sand: #ede7dd;
+  --surface-elevated: #faf8f5;
+  --surface-dark: #161413;
+  --surface-dark-elevated: #221f1d;
+
+  /* Ink & Foreground */
+  --text-on-light: #161413;
+  --text-on-light-muted: #57514b;
+  --text-on-dark: #f6f3ee;
+  --text-on-dark-muted: #b8b0a6;
+
+  /* Editorial Terracotta Accent */
+  --accent-primary: #b84229;
+  --accent-primary-hover: #9e351f;
+  --accent-text-on-light: #a63820;
+  --accent-on-dark-text: #e37b63;
+  --accent-tint: #f4e4de;
+
+  /* Structural Hairlines */
+  --border-light: #ddd5c9;
+  --border-dark: #2e2a27;
+
+  /* Semantic Status */
+  --status-check: #2b5b44;
+  --status-error: #b42318;
+  --status-error-surface: #fdf2f0;
+
+  /* Radii */
+  --radius-artifact: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-input: 0.5rem;
+  --radius-pill: 9999px;
+
+  /* Layout & Spacing */
+  --container-max: 85rem; /* 1360px */
+  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.5rem, 8vw, 8.5rem);
+  --section-py-compact: clamp(2rem, 3.5vw, 3rem);
+  --header-height-desktop: 4.5rem; /* 72px */
+  --header-height-mobile: 4rem; /* 64px */
+}

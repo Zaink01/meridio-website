@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  /* Fonts bound to next/font CSS variables */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Color utilities */
+  --color-ecru: var(--surface-light);
+  --color-sand: var(--surface-sand);
+  --color-cotton: var(--surface-elevated);
+  --color-ink: var(--surface-dark);
+  --color-umber: var(--surface-dark-elevated);
+  --color-ink-muted: var(--text-on-light-muted);
+  --color-ecru-muted: var(--text-on-dark-muted);
+  --color-terracotta: var(--accent-primary);
+  --color-terracotta-hover: var(--accent-primary-hover);
+  --color-terracotta-text: var(--accent-text-on-light);
+  --color-terracotta-dark: var(--accent-on-dark-text);
+  --color-blush: var(--accent-tint);
+  --color-hairline-light: var(--border-light);
+  --color-hairline-dark: var(--border-dark);
+  --color-pine: var(--status-check);
+  --color-crimson: var(--status-error);
+}
+
+html {
+  background-color: var(--surface-light);
+  color: var(--text-on-light);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface-light);
+  color: var(--text-on-light);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible high-visibility keyboard focus states */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Typography helpers */
+.text-display-hero {
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.text-display-section {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.text-heading-card {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.text-body-lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+.font-editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Skip to content accessibility link */
+.skip-to-content {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+}
