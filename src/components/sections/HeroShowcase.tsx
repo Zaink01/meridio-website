@@ -1,119 +1,118 @@
 import Image from 'next/image';
-import { ArrowDownRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionBand } from '@/components/ui/SectionBand';
 import { HOME_HERO_CONTENT, STUDIO_CONCEPT_ATTRIBUTION } from '@/content/home';
 
+/**
+ * Section 01 — Hero & Visual Showcase.
+ *
+ * Translates the spacious centered editorial composition and signature
+ * circular-arrow pill CTA from the hero-01 reference strictly into Meridio's
+ * approved Direction A palette (Atelier Ecru, Deep Ink Charcoal, Kiln
+ * Terracotta), verbatim brief copy, and studio-concept fashion artefacts.
+ * Zero stock avatars, zero client logo walls, zero unverified metrics.
+ */
 export function HeroShowcase() {
   return (
-    <SectionBand surface="dark" spacing="none" className="overflow-x-clip">
-      {/* Primary Opening Screen — Immediate opacity:1 for optimal LCP */}
-      <div className="py-[clamp(3.25rem,6vw,5.75rem)]">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-            {/* Left Editorial Proposition */}
-            <div className="space-y-6 lg:col-span-6">
-              <Eyebrow tone="on-dark">{HOME_HERO_CONTENT.eyebrow}</Eyebrow>
+    <SectionBand surface="light" spacing="none" className="relative overflow-x-clip">
+      {/* Subtle Atelier Ambient Wash (pure CSS radial gradients in Direction A tones) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] overflow-hidden"
+      >
+        <div className="absolute -left-24 top-8 h-96 w-96 rounded-full bg-[var(--accent-tint)]/75 blur-3xl" />
+        <div className="absolute -right-24 top-16 h-96 w-96 rounded-full bg-[var(--surface-sand)]/90 blur-3xl" />
+      </div>
 
-              <h1 className="text-display-hero font-medium text-[var(--text-on-dark)]">
-                {HOME_HERO_CONTENT.headlineStem}{' '}
-                <span className="font-editorial-italic">{HOME_HERO_CONTENT.headlineEmphasis}</span>
-              </h1>
+      {/* Primary Centered Monumental Editorial Hero — Immediate opacity:1 for optimal LCP */}
+      <div className="relative py-[clamp(4rem,8vw,6.75rem)]">
+        <Container className="flex flex-col items-center text-center">
+          <div className="mx-auto max-w-4xl space-y-6">
+            <Eyebrow tone="on-light">{HOME_HERO_CONTENT.eyebrow}</Eyebrow>
 
-              <p className="text-body-lead max-w-[52ch] text-[var(--text-on-dark-muted)]">
-                {HOME_HERO_CONTENT.body}
-              </p>
+            <h1 className="text-[clamp(2.625rem,5.8vw,5.125rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[var(--text-on-light)]">
+              <span className="block">You have a collection in mind.</span>
+              <span className="mt-1 block">
+                Let’s{' '}
+                <span className="font-editorial-italic font-normal">
+                  {HOME_HERO_CONTENT.headlineEmphasis}
+                </span>
+              </span>
+            </h1>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
-                <ButtonLink href={HOME_HERO_CONTENT.primaryCta.href} variant="primary" size="lg">
-                  {HOME_HERO_CONTENT.primaryCta.label}
-                </ButtonLink>
-                <ButtonLink
-                  href={HOME_HERO_CONTENT.secondaryLink.href}
-                  variant="link-dark"
-                  className="inline-flex items-center gap-1.5 text-[0.9375rem]"
-                >
-                  <span>{HOME_HERO_CONTENT.secondaryLink.label}</span>
-                  <ArrowDownRight aria-hidden="true" strokeWidth={1.5} className="h-4 w-4" />
-                </ButtonLink>
-              </div>
+            <p className="text-body-lead mx-auto max-w-[54ch] text-[var(--text-on-light-muted)]">
+              {HOME_HERO_CONTENT.body}
+            </p>
 
-              <p className="pt-1 font-mono text-xs tracking-[0.04em] text-[var(--text-on-dark-muted)]">
-                {HOME_HERO_CONTENT.supportingLine}
-              </p>
+            {/* Primary Signature Pill CTA with Inset Arrow Disc + Secondary Action */}
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 pt-3">
+              <Link
+                href={HOME_HERO_CONTENT.primaryCta.href}
+                className="group inline-flex min-h-[3.375rem] items-center gap-3.5 rounded-full bg-[var(--surface-dark)] py-2 pl-7 pr-2 text-[0.9375rem] font-medium text-[var(--text-on-dark)] transition-colors duration-200 hover:bg-[var(--accent-primary)]"
+              >
+                <span>{HOME_HERO_CONTENT.primaryCta.label}</span>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-light)] text-[var(--text-on-light)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
+                  <ArrowUpRight aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
+                </span>
+              </Link>
+
+              <ButtonLink
+                href={HOME_HERO_CONTENT.secondaryLink.href}
+                variant="link-light"
+                className="inline-flex items-center gap-1.5 text-[0.9375rem]"
+              >
+                <span>{HOME_HERO_CONTENT.secondaryLink.label}</span>
+                <ArrowDownRight aria-hidden="true" strokeWidth={1.5} className="h-4 w-4" />
+              </ButtonLink>
             </div>
+          </div>
 
-            {/* Right Asymmetric 2-Column Staggered Fashion Artifact Composition */}
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
-                <div className="space-y-3.5 sm:space-y-4">
-                  {HOME_HERO_CONTENT.heroArtifacts
-                    .filter((_, index) => index % 2 === 0)
-                    .map((artifact) => (
-                      <figure
-                        key={artifact.id}
-                        className="group overflow-hidden rounded-[var(--radius-artifact)] border border-[var(--border-dark)] bg-[var(--surface-dark-elevated)]"
-                      >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface-sand)]">
-                          <Image
-                            src={artifact.src}
-                            alt={artifact.alt}
-                            fill
-                            priority={artifact.id === 'coat-sketch'}
-                            sizes="(max-width: 1023px) 46vw, 24vw"
-                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                          />
-                        </div>
-                        <figcaption className="flex flex-col items-start gap-0.5 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-                          <span className="text-xs font-medium leading-snug text-[var(--text-on-dark)]">
-                            {artifact.caption}
-                          </span>
-                          <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--text-on-dark-muted)]">
-                            {artifact.stageTag}
-                          </span>
-                        </figcaption>
-                      </figure>
-                    ))}
-                </div>
+          {/* Hairline-Flanked Supporting Line (inspired by reference divider rhythm) */}
+          <div className="mt-12 flex w-full max-w-3xl items-center gap-4 sm:mt-14">
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--border-light)]" />
+            <p className="font-mono text-xs tracking-[0.04em] text-[var(--text-on-light-muted)]">
+              {HOME_HERO_CONTENT.supportingLine}
+            </p>
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--border-light)]" />
+          </div>
 
-                <div className="space-y-3.5 pt-6 sm:space-y-4 sm:pt-8">
-                  {HOME_HERO_CONTENT.heroArtifacts
-                    .filter((_, index) => index % 2 === 1)
-                    .map((artifact) => (
-                      <figure
-                        key={artifact.id}
-                        className="group overflow-hidden rounded-[var(--radius-artifact)] border border-[var(--border-dark)] bg-[var(--surface-dark-elevated)]"
-                      >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface-sand)]">
-                          <Image
-                            src={artifact.src}
-                            alt={artifact.alt}
-                            fill
-                            sizes="(max-width: 1023px) 46vw, 24vw"
-                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                          />
-                        </div>
-                        <figcaption className="flex flex-col items-start gap-0.5 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-                          <span className="text-xs font-medium leading-snug text-[var(--text-on-dark)]">
-                            {artifact.caption}
-                          </span>
-                          <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--text-on-dark-muted)]">
-                            {artifact.stageTag}
-                          </span>
-                        </figcaption>
-                      </figure>
-                    ))}
+          {/* Opening 4-Card Editorial Fashion Studio Concept Showcase */}
+          <div className="mt-10 grid w-full grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+            {HOME_HERO_CONTENT.heroArtifacts.map((artifact) => (
+              <figure
+                key={artifact.id}
+                className="group overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-elevated)]"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface-sand)]">
+                  <Image
+                    src={artifact.src}
+                    alt={artifact.alt}
+                    fill
+                    priority={artifact.id === 'coat-sketch' || artifact.id === 'fabric-swatches'}
+                    sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 23vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </div>
-              </div>
-            </div>
+                <figcaption className="flex flex-col items-start gap-0.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                  <span className="text-xs font-medium leading-snug text-[var(--text-on-light)]">
+                    {artifact.caption}
+                  </span>
+                  <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--text-on-light-muted)]">
+                    {artifact.stageTag}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </Container>
       </div>
 
-      {/* Horizontal Showcase Strip Continuing Below the Fold */}
-      <div className="border-t border-[var(--border-dark)] bg-[var(--surface-dark-elevated)]/60 py-8 sm:py-10">
+      {/* Contrasting Deep Ink Horizontal Development Artefacts Showcase Below the Fold */}
+      <div className="border-t border-[var(--border-dark)] bg-[var(--surface-dark)] py-9 text-[var(--text-on-dark)] sm:py-11">
         <Container className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-[var(--text-on-dark-muted)]">
@@ -131,7 +130,7 @@ export function HeroShowcase() {
             {HOME_HERO_CONTENT.showcaseReel.map((item) => (
               <figure
                 key={item.id}
-                className="group overflow-hidden rounded-[var(--radius-artifact)] border border-[var(--border-dark)] bg-[var(--surface-dark)]"
+                className="group overflow-hidden rounded-[var(--radius-artifact)] border border-[var(--border-dark)] bg-[var(--surface-dark-elevated)]"
               >
                 <div className="relative aspect-[3/2] overflow-hidden bg-[var(--surface-sand)]">
                   <Image
