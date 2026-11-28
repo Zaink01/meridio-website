@@ -9,36 +9,42 @@ import { HOME_HOW_IT_WORKS_CONTENT } from '@/content/home';
 export const DESIGN_TO_DELIVERY_STAGES: readonly Step[] = [
   {
     title: 'Design Kick-Off',
+    stageLabel: 'Kick-Off',
     description:
       'Meet with our fashion design experts to align on design and sourcing direction. We work through silhouettes together and source fabrics and trims for you to touch and feel.',
     colorTheme: 'coral',
   },
   {
     title: 'Design Approvals',
+    stageLabel: 'Approvals',
     description:
       'After working through design iterations, you approve the range and select the final fabrics. Together we match the right supply chain to your collection and growth plan.',
     colorTheme: 'blue',
   },
   {
     title: 'Tech Pack Creation',
+    stageLabel: 'Tech Pack',
     description:
       'We build and send factory-ready tech packs to trusted manufacturing partners, guiding you smoothly through technical review and pre-sampling approvals.',
     colorTheme: 'forest',
   },
   {
     title: 'Sample Review',
+    stageLabel: 'Fit Review',
     description:
       'Test, wash, wear and fit your samples until every detail is right. Our designers guide revisions so your production sample matches what you envisioned.',
     colorTheme: 'coral',
   },
   {
     title: 'Production Starts',
+    stageLabel: 'Production',
     description:
       'Once your sealed sample is approved, production begins. Our team monitors timelines, enforces quality checks and raises issues while there is still time to act.',
     colorTheme: 'blue',
   },
   {
     title: 'Production Ships',
+    stageLabel: 'Dispatch',
     description:
       'We coordinate final checks and shipping of your finished pieces to your destination—pre-packed and ready to launch.',
     colorTheme: 'forest',
