@@ -3,6 +3,7 @@ import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
 import { CollectionStitchGameSection } from '@/components/sections/CollectionStitchGameSection';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
+import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { FaqSection } from '@/components/sections/FaqSection';
@@ -58,6 +59,7 @@ export default function HomePage() {
       <ResourcesPreviewSection />
       <FaqSection />
       <EnquirySection sourcePath="/" />
+      <CoreTeamRailSection />
     </>
   );
 }

@@ -24,6 +24,21 @@
   --color-hairline-dark: var(--border-dark);
   --color-pine: var(--status-check);
   --color-crimson: var(--status-error);
+
+  /* Shadcn-compatible semantic aliases mapped directly onto Meridio Direction A */
+  --color-background: var(--surface-light);
+  --color-foreground: var(--text-on-light);
+  --color-card: var(--surface-elevated);
+  --color-card-foreground: var(--text-on-light);
+  --color-muted: var(--surface-sand);
+  --color-muted-foreground: var(--text-on-light-muted);
+  --color-border: var(--border-light);
+  --color-ring: var(--accent-primary);
+  --color-chart-1: #b84229;
+  --color-chart-2: #2d5a3d;
+  --color-chart-3: #8c6239;
+  --color-chart-4: #3d4856;
+  --color-chart-5: #6e3b3b;
 }
 
 html {
