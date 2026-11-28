@@ -101,6 +101,19 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
             path: path.join(SCREENSHOT_DIR, 'hero-retail-brands-strip.png'),
           });
         }
+
+        const wheelSection = page.getByLabel('Meridio capabilities');
+        await wheelSection.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(350);
+        await wheelSection.screenshot({
+          path: path.join(SCREENSHOT_DIR, 'section02-capabilities-wheel-ring.png'),
+        });
+
+        await wheelSection.getByRole('button', { name: 'Collection design' }).click();
+        await page.waitForTimeout(650);
+        await wheelSection.screenshot({
+          path: path.join(SCREENSHOT_DIR, 'section02-capabilities-wheel-drum.png'),
+        });
       }
     }
 
@@ -108,16 +121,18 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
     expect(axeResults.violations).toEqual([]);
   });
 
-  test('mobile capability strip pause toggle works cleanly', async ({ page, isMobile }) => {
-    test.skip(!isMobile, 'Mobile capability marquee pause check');
+  test('interactive capabilities wheel opens drum mode on selection cleanly', async ({ page }) => {
     await page.goto('/');
 
-    const pauseBtn = page.getByRole('button', { name: /Pause capability strip movement/i });
-    await expect(pauseBtn).toBeVisible();
-    await pauseBtn.click();
+    const capabilitySection = page.getByLabel('Meridio capabilities');
+    await capabilitySection.scrollIntoViewIfNeeded();
 
-    const resumeBtn = page.getByRole('button', { name: /Resume capability strip movement/i });
-    await expect(resumeBtn).toBeVisible();
-    await expect(resumeBtn).toHaveAttribute('aria-pressed', 'true');
+    const wheelRoot = capabilitySection.locator('[data-mode]');
+    await expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
+
+    const sourcingBtn = capabilitySection.getByRole('button', { name: 'Sourcing' });
+    await sourcingBtn.click();
+    await expect(wheelRoot).toHaveAttribute('data-mode', 'drum');
+    await expect(sourcingBtn).toHaveAttribute('aria-current', 'true');
   });
 });

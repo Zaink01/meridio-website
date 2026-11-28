@@ -99,13 +99,21 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       'Production coordination',
     ]);
 
-    render(<CapabilityStrip />);
+    const { container } = render(<CapabilityStrip />);
     expect(screen.queryByText('Virtual sampling')).not.toBeInTheDocument();
 
-    const pauseBtn = screen.getByRole('button', { name: /Pause capability strip movement/i });
-    expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
-    fireEvent.click(pauseBtn);
-    expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
+    // Starts in ring mode and opens drum cleanly when selecting a capability
+    const wheelRoot = container.querySelector('[data-mode]');
+    expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
+
+    const sourcingBtn = screen.getByRole('button', { name: 'Sourcing' });
+    fireEvent.click(sourcingBtn);
+    expect(wheelRoot).toHaveAttribute('data-mode', 'drum');
+    expect(sourcingBtn).toHaveAttribute('aria-current', 'true');
+
+    const ringResetBtn = screen.getByRole('button', { name: /Ring view/i });
+    fireEvent.click(ringResetBtn);
+    expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
   });
 
   it('renders Section 03 Dedicated Team with exact brief copy, both situations, and pod roles', () => {

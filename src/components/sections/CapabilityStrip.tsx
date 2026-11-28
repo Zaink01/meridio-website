@@ -1,107 +1,95 @@
 'use client';
 
-import { useState } from 'react';
-import { Pause, Play } from 'lucide-react';
-import { Container } from '@/components/ui/Container';
+import { useMemo } from 'react';
+import { WorksWheel, type WorksWheelItem } from '@/components/ui/works-wheel';
 import { SectionBand } from '@/components/ui/SectionBand';
 import { getCapabilityStripItems } from '@/content/home';
-import { cn } from '@/lib/cn';
 
 export interface CapabilityStripProps {
   /** Optional override primarily for testing conditional capability gating. */
   virtualSamplingConfirmed?: boolean;
 }
 
+const CAPABILITY_WHEEL_METADATA: Record<
+  string,
+  Pick<WorksWheelItem, 'subtitle' | 'image' | 'alt' | 'href'>
+> = {
+  'Market intelligence': {
+    subtitle: 'Market signals, competitor whitespace and trend forecasting for your range.',
+    image: '/images/concepts/service-market-intelligence.svg',
+    alt: 'Studio concept showing market buying signals and competitor whitespace informing range decisions',
+    href: '/#service-intelligence',
+  },
+  'Collection design': {
+    subtitle: 'Silhouettes, colour palettes, fabrics and details that belong together.',
+    image: '/images/concepts/hero-coat-sketch.jpg',
+    alt: 'Hand-drawn tailored coat silhouette sketch on warm studio drafting paper',
+    href: '/#service-design',
+  },
+  'Virtual sampling': {
+    subtitle: 'Digital 3D garment development checks before physical prototyping.',
+    image: '/images/concepts/hero-tech-flat.jpg',
+    alt: 'Technical flat drawings of a structured jacket and trousers with garment construction lines',
+    href: '/#service-sampling',
+  },
+  'Technical development': {
+    subtitle: 'Tech packs, tolerances, first toiles and structured physical fit reviews.',
+    image: '/images/concepts/hero-studio-draping.jpg',
+    alt: 'Unbleached muslin toile jacket pinned onto a linen dress form in studio daylight',
+    href: '/#service-sampling',
+  },
+  Sourcing: {
+    subtitle: 'Comparing factory capability, MOQ fit, lead times and compliance evidence.',
+    image: '/images/concepts/showcase-sourcing-comparison.svg',
+    alt: 'Studio concept redacted supplier quote comparison showing MOQ fit, lead times and compliance checks',
+    href: '/#service-sourcing',
+  },
+  'Production coordination': {
+    subtitle: 'Tracking approvals, coordinating inline quality checks and managing dispatch.',
+    image: '/images/concepts/service-production-tracker.svg',
+    alt: 'Studio concept production milestone schedule tracking pre-production approvals and dispatch',
+    href: '/#service-production',
+  },
+};
+
+/**
+ * Section 02 — Interactive Capabilities Wheel.
+ *
+ * Presents Meridio's approved capabilities (gating Virtual sampling behind
+ * MERIDIO_FLAGS.VIRTUAL_SAMPLING_CONFIRMED) as a 3D ring-to-drum WorksWheel
+ * on Deep Ink Charcoal using strictly verified local studio-concept visuals.
+ */
 export function CapabilityStrip({ virtualSamplingConfirmed }: CapabilityStripProps) {
-  const [paused, setPaused] = useState(false);
-  const items = getCapabilityStripItems(virtualSamplingConfirmed);
+  const wheelItems = useMemo<WorksWheelItem[]>(() => {
+    const capabilities = getCapabilityStripItems(virtualSamplingConfirmed);
+    return capabilities.map((capability) => {
+      const meta = CAPABILITY_WHEEL_METADATA[capability];
+      return {
+        title: capability,
+        subtitle: meta?.subtitle,
+        image: meta?.image ?? '/images/concepts/hero-fabric-swatches.jpg',
+        alt: meta?.alt ?? capability,
+        href: meta?.href ?? '/#services',
+      };
+    });
+  }, [virtualSamplingConfirmed]);
 
   return (
     <SectionBand
-      surface="light"
+      surface="dark"
       spacing="none"
       hairlineTop
       hairlineBottom
       aria-label="Meridio capabilities"
-      className="py-5 sm:py-6"
+      className="relative"
     >
-      <Container>
-        {/* Quiet Centered Editorial Line (Desktop & Tablet) */}
-        <ul className="hidden flex-wrap items-center justify-center gap-x-4 gap-y-2 md:flex">
-          {items.map((capability, index) => (
-            <li key={capability} className="inline-flex items-center gap-4">
-              <span className="text-[0.9375rem] font-medium tracking-[-0.005em] text-[var(--text-on-light)]">
-                {capability}
-              </span>
-              {index < items.length - 1 ? (
-                <span aria-hidden="true" className="text-[var(--text-on-light-muted)]">
-                  ·
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile Compact View — Optional Slow Marquee with Pause & Reduced-Motion Static Fallback */}
-        <div className="flex items-center gap-3 md:hidden">
-          <div className="min-w-0 flex-1 overflow-hidden">
-            <div
-              data-paused={paused ? 'true' : 'false'}
-              className={cn(
-                'meridio-marquee-track flex w-max items-center gap-3 motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:animate-none'
-              )}
-            >
-              {items.map((capability, index) => (
-                <span
-                  key={capability}
-                  className="inline-flex shrink-0 items-center gap-3 text-sm font-medium text-[var(--text-on-light)]"
-                >
-                  <span>{capability}</span>
-                  {index < items.length - 1 ? (
-                    <span aria-hidden="true" className="text-[var(--text-on-light-muted)]">
-                      ·
-                    </span>
-                  ) : null}
-                </span>
-              ))}
-              {/* Duplicate set strictly hidden from assistive tech & reduced-motion users */}
-              <span
-                aria-hidden="true"
-                className="inline-flex shrink-0 items-center gap-3 text-sm font-medium text-[var(--text-on-light)] motion-reduce:hidden"
-              >
-                <span className="text-[var(--text-on-light-muted)]">·</span>
-                {items.map((capability, index) => (
-                  <span
-                    key={`dup-${capability}`}
-                    className="inline-flex shrink-0 items-center gap-3"
-                  >
-                    <span>{capability}</span>
-                    {index < items.length - 1 ? (
-                      <span className="text-[var(--text-on-light-muted)]">·</span>
-                    ) : null}
-                  </span>
-                ))}
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setPaused((prev) => !prev)}
-            aria-pressed={paused}
-            aria-label={
-              paused ? 'Resume capability strip movement' : 'Pause capability strip movement'
-            }
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-light)] bg-[var(--surface-elevated)] text-[var(--text-on-light)] transition-colors hover:border-[var(--text-on-light)] motion-reduce:hidden"
-          >
-            {paused ? (
-              <Play aria-hidden="true" strokeWidth={1.5} className="h-3.5 w-3.5" />
-            ) : (
-              <Pause aria-hidden="true" strokeWidth={1.5} className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </div>
-      </Container>
+      <WorksWheel
+        items={wheelItems}
+        eyebrow="COLLECTION CAPABILITIES"
+        label="What we build"
+        action="Explore"
+        stageLabel="Interactive 3D wheel stage"
+      />
     </SectionBand>
   );
 }
