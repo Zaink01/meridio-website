@@ -1,6 +1,7 @@
 import { LockedComparisonTable } from '@/components/comparison/LockedComparisonTable';
 import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
+import { CollectionStitchGameSection } from '@/components/sections/CollectionStitchGameSection';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
 import { EnquirySection } from '@/components/sections/EnquirySection';
@@ -50,6 +51,7 @@ export default function HomePage() {
       <WorkingStandardsSection />
       <ConciergeSection contextKey="home" />
       <HowItWorksSection />
+      <CollectionStitchGameSection />
       <ConnectedWorkSection />
       <TeamStudioSection />
       <WaysToWorkSection />
