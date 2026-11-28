@@ -89,6 +89,15 @@ test.describe('Phase 3 Batch 3.3 — Section 08b Embedded Concierge & Sections 0
       })
     ).toBeVisible();
 
+    if (SCREENSHOT_DIR && !isMobile) {
+      const howItWorks = page.locator('#how-it-works');
+      await howItWorks.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(300);
+      await howItWorks.screenshot({
+        path: path.join(SCREENSHOT_DIR, 'section09-how-it-works-6-stages.png'),
+      });
+    }
+
     // Verify Launch / Grow / Scale equal card heights on Desktop
     if (!isMobile) {
       const cardHeights = await page

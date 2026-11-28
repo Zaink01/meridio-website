@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
-import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
+import {
+  DESIGN_TO_DELIVERY_STAGES,
+  HowItWorksSection,
+} from '@/components/sections/HowItWorksSection';
 import { TeamStudioSection } from '@/components/sections/TeamStudioSection';
 import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
 import {
@@ -12,7 +15,7 @@ import {
 } from '@/content/home';
 
 describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Governance', () => {
-  it('renders Section 09 How It Works with exact heading, 4 numbered steps, and CTA', () => {
+  it('renders Section 09 How It Works with exact heading, all 6 pinned design-to-delivery stages, and CTA', () => {
     render(<HowItWorksSection />);
 
     expect(screen.getByText('HOW IT WORKS')).toBeInTheDocument();
@@ -24,9 +27,11 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     ).toBeInTheDocument();
     expect(screen.getByText(HOME_HOW_IT_WORKS_CONTENT.body)).toBeInTheDocument();
 
-    for (const step of HOME_HOW_IT_WORKS_CONTENT.steps) {
-      expect(screen.getByRole('heading', { level: 3, name: step.title })).toBeInTheDocument();
-      expect(screen.getByText(step.description)).toBeInTheDocument();
+    expect(DESIGN_TO_DELIVERY_STAGES).toHaveLength(6);
+    for (const [idx, stage] of DESIGN_TO_DELIVERY_STAGES.entries()) {
+      expect(screen.getByText(`0${idx + 1}`)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: stage.title })).toBeInTheDocument();
+      expect(screen.getByText(stage.description)).toBeInTheDocument();
     }
 
     expect(screen.getByRole('link', { name: 'Talk us through your collection' })).toHaveAttribute(
