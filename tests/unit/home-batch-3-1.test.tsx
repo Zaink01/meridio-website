@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
+import { HOW_WE_DO_IT_STEPS, HowWeDoItSection } from '@/components/sections/HowWeDoItSection';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
 import { RetailExperienceStrip } from '@/components/sections/RetailExperienceStrip';
 import { WorkingBenefits } from '@/components/sections/WorkingBenefits';
 import {
-  getCapabilityStripItems,
   HOME_DEDICATED_TEAM_CONTENT,
   HOME_HERO_CONTENT,
   HOME_WORKING_BENEFITS_CONTENT,
@@ -44,8 +43,15 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     expect(screen.queryByText(/Loved by 1000\+/i)).not.toBeInTheDocument();
 
     for (const brandLabel of [
-      'Zara', 'H&M', 'Marks & Spencer', 'ASOS', 'Anthropologie',
-      'Pull&Bear', 'Target', 'Primark', 'Rip Curl',
+      'Zara',
+      'H&M',
+      'Marks & Spencer',
+      'ASOS',
+      'Anthropologie',
+      'Pull&Bear',
+      'Target',
+      'Primark',
+      'Rip Curl',
     ]) {
       expect(screen.getByRole('img', { name: brandLabel })).toBeInTheDocument();
     }
@@ -80,37 +86,55 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     );
   });
 
-  it('gates Virtual sampling in Section 02 Capability Strip behind operational confirmation flag', () => {
-    // Default state: VIRTUAL_SAMPLING_CONFIRMED === false
-    expect(getCapabilityStripItems()).toEqual([
-      'Market intelligence',
-      'Collection design',
-      'Technical development',
-      'Sourcing',
-      'Production coordination',
+  it('renders all six How We Do It steps in the original interactive wheel', () => {
+    expect(HOW_WE_DO_IT_STEPS.map(({ title, subtitle }) => ({ title, subtitle }))).toEqual([
+      {
+        title: 'Read the room.',
+        subtitle:
+          'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
+      },
+      {
+        title: 'Give the idea shape.',
+        subtitle:
+          'Collection strategy, design, colours and materials, built around your brand and target price.',
+      },
+      {
+        title: 'Work out the details.',
+        subtitle:
+          'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
+      },
+      {
+        title: 'Find the right fit.',
+        subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
+      },
+      {
+        title: 'Stay on the floor.',
+        subtitle:
+          'Coordinate production, follow up with suppliers and check quality against approved standards.',
+      },
+      {
+        title: 'Get it out the door.',
+        subtitle:
+          'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
+      },
     ]);
 
-    // When confirmed operational: Virtual sampling appears in exact brief position
-    expect(getCapabilityStripItems(true)).toEqual([
-      'Market intelligence',
-      'Collection design',
-      'Virtual sampling',
-      'Technical development',
-      'Sourcing',
-      'Production coordination',
-    ]);
+    const { container } = render(<HowWeDoItSection />);
+    expect(screen.getByRole('heading', { level: 2, name: 'How we do it' })).toBeInTheDocument();
 
-    const { container } = render(<CapabilityStrip />);
-    expect(screen.queryByText('Virtual sampling')).not.toBeInTheDocument();
+    for (const { title } of HOW_WE_DO_IT_STEPS) {
+      expect(screen.getByRole('button', { name: title })).toBeInTheDocument();
+    }
 
-    // Starts in ring mode and opens drum cleanly when selecting a capability
+    // The ring still opens into a drum and can be reset.
     const wheelRoot = container.querySelector('[data-mode]');
     expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
 
-    const sourcingBtn = screen.getByRole('button', { name: 'Sourcing' });
-    fireEvent.click(sourcingBtn);
+    const lastStep = screen.getByRole('button', { name: 'Get it out the door.' });
+    fireEvent.click(lastStep);
     expect(wheelRoot).toHaveAttribute('data-mode', 'drum');
-    expect(sourcingBtn).toHaveAttribute('aria-current', 'true');
+    expect(lastStep).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByText(HOW_WE_DO_IT_STEPS[5]!.subtitle!)).toBeInTheDocument();
 
     const ringResetBtn = screen.getByRole('button', { name: /Ring view/i });
     fireEvent.click(ringResetBtn);

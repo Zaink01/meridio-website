@@ -112,20 +112,6 @@ export const HOME_HERO_CONTENT = {
   ] satisfies readonly ConceptArtifactItem[],
 } as const;
 
-export function getCapabilityStripItems(
-  virtualSamplingConfirmed: boolean = MERIDIO_FLAGS.VIRTUAL_SAMPLING_CONFIRMED
-): readonly string[] {
-  const items = [
-    'Market intelligence',
-    'Collection design',
-    ...(virtualSamplingConfirmed ? ['Virtual sampling'] : []),
-    'Technical development',
-    'Sourcing',
-    'Production coordination',
-  ];
-  return items;
-}
-
 export const HOME_DEDICATED_TEAM_CONTENT = {
   eyebrow: 'MEET YOUR EXTENDED TEAM',
   headingStem: 'More hands.',

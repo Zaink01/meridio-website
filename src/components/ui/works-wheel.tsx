@@ -1,6 +1,6 @@
 'use client';
 
-// A portfolio / capability index built as a 3D wheel you turn.
+// A process index built as a 3D wheel you turn.
 //
 // At rest (`turn = 0`) the pieces sit in a ring around a central title, each
 // card tangent to the circle. The first notch of scroll, drag, keyboard arrow,
@@ -17,7 +17,7 @@ import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface WorksWheelItem {
-  /** Capability or project name. Shown beside the front card and in the index. */
+  /** Step name. Shown beside the front card and in the index. */
   title: string;
   /** Optional concise 1-line subtitle displayed beneath the active drum title. */
   subtitle?: string;
@@ -256,7 +256,7 @@ export function WorksWheel({
         ref={stageRef}
         tabIndex={0}
         role="region"
-        aria-roledescription="interactive capability wheel"
+        aria-roledescription="interactive process wheel"
         aria-label={stageLabel ?? label}
         className="absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--accent-on-dark-text)] active:cursor-grabbing"
         style={{ perspective: `${metrics.depth}px` }}
@@ -374,9 +374,9 @@ export function WorksWheel({
         ) : null}
       </div>
 
-      {/* Right-hand editorial capability index (desktop/tablet) + bottom bar (mobile) */}
+      {/* Right-hand editorial step index (desktop/tablet) + bottom bar (mobile) */}
       <ol
-        aria-label="Select a capability"
+        aria-label="Select a step"
         className="absolute inset-x-4 bottom-4 z-20 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-[var(--border-dark)]/80 bg-[var(--surface-dark)]/85 px-3.5 py-2.5 backdrop-blur-sm md:inset-x-auto md:bottom-auto md:right-[3%] md:top-[8%] md:block md:space-y-1 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-right md:backdrop-blur-none"
         style={{ fontSize: metrics.index }}
       >
@@ -405,7 +405,7 @@ export function WorksWheel({
       {/* Subtle interaction cue & Ring reset button */}
       <div className="pointer-events-none absolute left-5 top-5 z-20 hidden items-center gap-3 md:bottom-6 md:left-[5%] md:top-auto md:flex">
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--text-on-dark-muted)]">
-          Scroll, drag, or choose a capability
+          Scroll, drag, or choose a step
         </p>
         {isDrumOpen ? (
           <button

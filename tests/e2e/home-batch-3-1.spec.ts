@@ -22,12 +22,12 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
       page.getByText('Studio concept — independently developed by Meridio.').first()
     ).toBeVisible();
 
-    // Section 02 — Capability Strip (Virtual sampling gated off)
-    const capabilitySection = page.getByLabel('Meridio capabilities');
+    // Section 02 — How We Do It interactive wheel
+    const processSection = page.getByLabel('How we do it');
+    await expect(processSection.getByRole('button', { name: 'Read the room.' })).toBeVisible();
     await expect(
-      capabilitySection.getByText('Market intelligence').locator('visible=true').first()
+      processSection.getByRole('button', { name: 'Get it out the door.' })
     ).toBeVisible();
-    await expect(capabilitySection.getByText('Virtual sampling')).toHaveCount(0);
 
     // Section 03 — Dedicated Team
     await expect(

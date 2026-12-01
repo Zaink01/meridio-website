@@ -6,9 +6,8 @@
  */
 export const MERIDIO_FLAGS = {
   /**
-   * Present virtual sampling / CLO 3D as an operational service (including in
-   * Section 02 Capability Strip) ONLY once operational capability and real
-   * examples are explicitly confirmed.
+   * Present virtual sampling / CLO 3D as a dedicated operational service only
+   * once operational capability and real examples are explicitly confirmed.
    */
   VIRTUAL_SAMPLING_CONFIRMED: false,
 

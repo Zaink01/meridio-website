@@ -1,6 +1,5 @@
 import { LockedComparisonTable } from '@/components/comparison/LockedComparisonTable';
 import { ConciergeSection } from '@/components/concierge/ConciergeSection';
-import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
 import { ChallengeSection } from '@/components/sections/ChallengeSection';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
 import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
@@ -8,6 +7,7 @@ import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
+import { HowWeDoItSection } from '@/components/sections/HowWeDoItSection';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
 import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
@@ -24,7 +24,7 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  * 01. Hero & Visual Showcase
  * 01b. Challenge
  * 01c. Meridio Studio Game
- * 02. Capability Strip
+ * 02. How We Do It interactive wheel
  * 03. Dedicated Team Proposition
  * 04. Working Benefits
  * 05. Services (with approved Section 9 Market Intelligence spotlight)
@@ -47,7 +47,7 @@ export default function HomePage() {
       <HeroShowcase />
       <ChallengeSection />
       <MeridioStudioGameSection />
-      <CapabilityStrip />
+      <HowWeDoItSection />
       <DedicatedTeam />
       <WorkingBenefits />
       <ServicesSection />

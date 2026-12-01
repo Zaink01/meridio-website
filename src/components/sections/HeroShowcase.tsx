@@ -17,7 +17,7 @@ import { HOME_HERO_CONTENT } from '@/content/home';
  * Right: 3-column vertical opposing-direction (Up / Down / Up) moving wall of
  * Meridio studio-concept fashion artefacts with soft top/bottom ecru fades.
  * Bottom: Flag-gated monochrome retail-experience brand marquee leading into
- * Section 02 Capability Strip.
+ * Section 02 How We Do It wheel.
  */
 export function HeroShowcase() {
   return (
