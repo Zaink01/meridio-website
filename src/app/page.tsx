@@ -1,6 +1,7 @@
 import { LockedComparisonTable } from '@/components/comparison/LockedComparisonTable';
 import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
+import { ChallengeSection } from '@/components/sections/ChallengeSection';
 import { CollectionStitchGameSection } from '@/components/sections/CollectionStitchGameSection';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
 import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
@@ -21,6 +22,7 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  * (Footer renders as Section 16 in src/app/layout.tsx).
  *
  * 01. Hero & Visual Showcase
+ * 01b. Challenge
  * 02. Capability Strip
  * 03. Dedicated Team Proposition
  * 04. Working Benefits
@@ -42,6 +44,7 @@ export default function HomePage() {
   return (
     <>
       <HeroShowcase />
+      <ChallengeSection />
       <CapabilityStrip />
       <DedicatedTeam />
       <WorkingBenefits />
