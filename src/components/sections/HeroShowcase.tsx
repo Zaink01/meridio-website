@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionBand } from '@/components/ui/SectionBand';
-import { HOME_HERO_CONTENT, STUDIO_CONCEPT_ATTRIBUTION } from '@/content/home';
+import { HOME_HERO_CONTENT } from '@/content/home';
 
 /**
  * Section 01 — Split Editorial Hero & Moving Up/Down/Up Visual Showcase.
@@ -71,9 +71,6 @@ export function HeroShowcase() {
               <div className="space-y-2 border-t border-[var(--border-light)] pt-5">
                 <p className="font-mono text-xs tracking-[0.03em] text-[var(--text-on-light)]">
                   {HOME_HERO_CONTENT.supportingLine}
-                </p>
-                <p className="font-mono text-[0.6875rem] text-[var(--text-on-light-muted)]">
-                  {STUDIO_CONCEPT_ATTRIBUTION}
                 </p>
               </div>
             </div>

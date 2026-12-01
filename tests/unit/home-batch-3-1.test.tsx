@@ -10,11 +10,10 @@ import {
   HOME_DEDICATED_TEAM_CONTENT,
   HOME_HERO_CONTENT,
   HOME_WORKING_BENEFITS_CONTENT,
-  STUDIO_CONCEPT_ATTRIBUTION,
 } from '@/content/home';
 
 describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Governance', () => {
-  it('renders Section 01 Hero with exact approved brief copy and Studio concept attribution', () => {
+  it('renders Section 01 Hero with the approved brief copy', () => {
     render(<HeroShowcase />);
 
     expect(screen.getByText('YOUR COLLECTION. OUR TEAM.')).toBeInTheDocument();
@@ -36,17 +35,19 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     expect(
       screen.getByText('From the first idea to the final production checks.')
     ).toBeInTheDocument();
-    expect(screen.getByText(STUDIO_CONCEPT_ATTRIBUTION)).toBeInTheDocument();
   });
 
-  it('renders the flag-gated retail-experience brand marquee with factual heading and 6 brands', () => {
+  it('renders the flag-gated brand marquee with nine requested logos', () => {
     render(<RetailExperienceStrip enabled={true} />);
 
-    expect(screen.getByText('Experience shaped by global retail standards')).toBeInTheDocument();
+    expect(screen.getByText('brands worked for')).toBeInTheDocument();
     expect(screen.queryByText(/Loved by 1000\+/i)).not.toBeInTheDocument();
 
-    for (const brandLabel of ['ZARA', 'H&M', 'Marks & Spencer (M&S)', 'ASOS', 'MANGO', 'COS']) {
-      expect(screen.getByText(brandLabel)).toBeInTheDocument();
+    for (const brandLabel of [
+      'Zara', 'H&M', 'Marks & Spencer', 'ASOS', 'Anthropologie',
+      'Pull&Bear', 'Target', 'Primark', 'Rip Curl',
+    ]) {
+      expect(screen.getByRole('img', { name: brandLabel })).toBeInTheDocument();
     }
   });
 
@@ -64,7 +65,7 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     expect(columns).toEqual(['up', 'down', 'up']);
 
     const marqueeRegion = screen.getByRole('region', {
-      name: /Moving collection development showcase/i,
+      name: /Moving fashion category showcase/i,
     });
     expect(marqueeRegion).toHaveAttribute('data-paused', 'false');
 

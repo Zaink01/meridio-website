@@ -22,38 +22,33 @@ interface VerticalCardTileProps {
 }
 
 function VerticalCardTile({ card, priority = false }: VerticalCardTileProps) {
-  const isSvg = card.src.endsWith('.svg');
-
   return (
     <figure className="group overflow-hidden rounded-2xl border border-[var(--border-light)] bg-[var(--surface-elevated)] shadow-[0_10px_28px_-18px_rgba(22,20,19,0.22)]">
       <div
         className={`relative w-full overflow-hidden bg-[var(--surface-sand)] ${ASPECT_CLASS_MAP[card.aspect]}`}
       >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 scale-110 bg-cover bg-center blur-md"
+          style={{ backgroundImage: `url("${card.preview}")` }}
+        />
         <Image
           src={card.src}
           alt={card.alt}
           fill
           loading="eager"
           priority={priority}
-          unoptimized={isSvg}
-          sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 18vw"
+          unoptimized
+          sizes="(max-width: 1023px) 33vw, 20vw"
           className={`object-cover ${card.objectPosition ?? 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
         />
       </div>
-      <figcaption className="flex items-center justify-between gap-2 border-t border-[var(--border-light)]/70 bg-[var(--surface-elevated)] px-3 py-2">
-        <span className="truncate text-[0.75rem] font-medium text-[var(--text-on-light)]">
-          {card.caption}
-        </span>
-        <span className="shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-[var(--text-on-light-muted)]">
-          {card.stageTag}
-        </span>
-      </figcaption>
     </figure>
   );
 }
 
 /**
- * 3-column vertical opposing-direction (Up / Down / Up) moving studio-concept wall.
+ * 3-column vertical opposing-direction (Up / Down / Up) moving fashion category wall.
  *
  * - Pure CSS GPU-accelerated vertical motion (`meridio-hero-col-up` / `meridio-hero-col-down`).
  * - Top & bottom soft Atelier Ecru fades integrate cards seamlessly into the light hero surface.
@@ -66,7 +61,7 @@ export function HeroVerticalMarquee() {
     <div className="relative">
       <div
         role="region"
-        aria-label="Moving collection development showcase"
+        aria-label="Moving fashion category showcase"
         data-paused={paused ? 'true' : 'false'}
         className="meridio-hero-vertical-marquee relative h-[23rem] overflow-hidden rounded-[var(--radius-panel)] sm:h-[31rem] lg:h-[39rem]"
       >
@@ -80,19 +75,18 @@ export function HeroVerticalMarquee() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[var(--surface-light)] via-[var(--surface-light)]/75 to-transparent sm:h-20"
         />
 
-        {/* 3 vertical opposing columns on sm+ (Up / Down / Up); 2 crisp columns on mobile */}
-        <div className="grid h-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
-          {HERO_VERTICAL_COLUMNS.map((column, colIndex) => {
+        {/* 3 vertical opposing columns (Up / Down / Up) at every screen size */}
+        <div className="grid h-full grid-cols-3 gap-3 sm:gap-3.5">
+          {HERO_VERTICAL_COLUMNS.map((column) => {
             const directionClass =
               column.direction === 'up' ? 'meridio-hero-col-up' : 'meridio-hero-col-down';
             const speedClass = `meridio-hero-col-${column.durationClass}`;
-            const hideOnTinyMobile = colIndex === 2 ? 'hidden sm:block' : '';
 
             return (
               <div
                 key={column.id}
                 data-direction={column.direction}
-                className={`relative h-full overflow-hidden ${hideOnTinyMobile}`}
+                className="relative h-full overflow-hidden"
               >
                 <div
                   className={`meridio-hero-col-track ${directionClass} ${speedClass} flex flex-col`}
@@ -136,12 +130,12 @@ export function HeroVerticalMarquee() {
           {paused ? (
             <>
               <Play aria-hidden="true" className="h-3 w-3" />
-              <span>Resume motion</span>
+              <span className="sr-only">Resume motion</span>
             </>
           ) : (
             <>
               <Pause aria-hidden="true" className="h-3 w-3" />
-              <span>Pause motion</span>
+              <span className="sr-only">Pause motion</span>
             </>
           )}
         </button>

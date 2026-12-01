@@ -44,8 +44,7 @@ export const MERIDIO_FLAGS = {
   WHATSAPP_FOLLOWUP_ENABLED: false,
 
   /**
-   * Toggle for the hero retail-experience brand marquee strip (ZARA, H&M, M&S,
-   * ASOS, MANGO, COS) framed under a factual, non-endorsement heading.
+   * Toggle for the hero brand logo marquee strip.
    * Set to false to remove the strip cleanly before launch if required.
    */
   RETAIL_EXPERIENCE_STRIP_ENABLED: true,
