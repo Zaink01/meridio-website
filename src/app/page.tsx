@@ -23,6 +23,7 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  *
  * 01. Hero & Visual Showcase
  * 01b. Challenge
+ * 01c. Thread the Collection Game
  * 02. Capability Strip
  * 03. Dedicated Team Proposition
  * 04. Working Benefits
@@ -45,6 +46,7 @@ export default function HomePage() {
     <>
       <HeroShowcase />
       <ChallengeSection />
+      <CollectionStitchGameSection />
       <CapabilityStrip />
       <DedicatedTeam />
       <WorkingBenefits />
@@ -54,7 +56,6 @@ export default function HomePage() {
       <WorkingStandardsSection />
       <ConciergeSection contextKey="home" />
       <HowItWorksSection />
-      <CollectionStitchGameSection />
       <ConnectedWorkSection />
       <WaysToWorkSection />
       <ResourcesPreviewSection />
