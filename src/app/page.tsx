@@ -2,7 +2,6 @@ import { LockedComparisonTable } from '@/components/comparison/LockedComparisonT
 import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { CapabilityStrip } from '@/components/sections/CapabilityStrip';
 import { ChallengeSection } from '@/components/sections/ChallengeSection';
-import { CollectionStitchGameSection } from '@/components/sections/CollectionStitchGameSection';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
 import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
@@ -10,6 +9,7 @@ import { EnquirySection } from '@/components/sections/EnquirySection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
+import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { StudioWorkSection } from '@/components/sections/StudioWorkSection';
@@ -23,7 +23,7 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  *
  * 01. Hero & Visual Showcase
  * 01b. Challenge
- * 01c. Thread the Collection Game
+ * 01c. Meridio Studio Game
  * 02. Capability Strip
  * 03. Dedicated Team Proposition
  * 04. Working Benefits
@@ -46,7 +46,7 @@ export default function HomePage() {
     <>
       <HeroShowcase />
       <ChallengeSection />
-      <CollectionStitchGameSection />
+      <MeridioStudioGameSection />
       <CapabilityStrip />
       <DedicatedTeam />
       <WorkingBenefits />

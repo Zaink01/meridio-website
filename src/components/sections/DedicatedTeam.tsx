@@ -21,6 +21,7 @@ export function DedicatedTeam() {
               <Eyebrow>{HOME_DEDICATED_TEAM_CONTENT.eyebrow}</Eyebrow>
               <h2
                 id="dedicated-team-heading"
+                tabIndex={-1}
                 className="text-display-section font-medium text-[var(--text-on-light)]"
               >
                 {HOME_DEDICATED_TEAM_CONTENT.headingStem}{' '}
