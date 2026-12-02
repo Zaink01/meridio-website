@@ -14,11 +14,14 @@ export function ChallengeSection() {
           <div className="space-y-6 lg:self-center">
             <Eyebrow>THE CHALLENGE</Eyebrow>
             <h2 id="challenge-heading" className="text-display-section font-medium">
-              One collection. How many hats?
+              Your to-do list has a to-do list.
             </h2>
             <p className="text-body-lead text-[var(--text-body)]">
-              Trend reports, tech packs, factory calls, sample revisions. Extra hands? 404 not
-              found. And that’s before lunch.
+              Trend reports. Tech packs. Factory calls. Sample revisions. Extra hands? 404: Not
+              found.
+            </p>
+            <p className="text-body-lead font-medium text-[var(--text-on-light)]">
+              Bring your vision. We’ll bring the people who can move it forward.
             </p>
           </div>
           <div className="h-[min(110vw,520px)] min-h-[360px] w-full lg:h-[min(74vh,820px)] lg:min-h-[620px]">
