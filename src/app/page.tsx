@@ -13,28 +13,7 @@ import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGam
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
 import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
 
-/**
- * Meridio Homepage — Complete 16-Section Sequence + Embedded Section 08b AI Concierge
- * (Footer renders as Section 16 in src/app/layout.tsx).
- *
- * 01. Hero & Visual Showcase
- * 01b. Challenge
- * 01c. Meridio Studio Game
- * 02. How We Do It interactive wheel
- * 03. Dedicated Team Proposition
- * 04–06. Removed from the homepage
- * 07. Compare Your Options (Locked 10×4 Comparison Table)
- * 08. Working Standards removed from the homepage
- * 08b. Embedded LLM-Style AI Concierge (Mock-only until Phase 7)
- * 09. How It Works
- * 10. Keep the Work Connected
- * 11. Meet Meridio + Studio Introduction (with Section 9 wider-team capabilities)
- * 12. Ways to Work (Launch / Grow / Scale)
- * 13. Resources Preview (Conditionally rendered only when RESOURCES_READY && items exist)
- * 14. FAQ (10 approved questions)
- * 15. Collection Enquiry (5-field form with mock adapter until Phase 8 Zoho)
- * 16. Footer (Shared root layout)
- */
+/** Homepage section order; the shared footer renders in the root layout. */
 export default function HomePage() {
   return (
     <>
@@ -42,8 +21,8 @@ export default function HomePage() {
       <ChallengeSection />
       <MeridioStudioGameSection />
       <HowWeDoItSection />
-      <DedicatedTeam />
       <LockedComparisonTable />
+      <DedicatedTeam />
       <ConciergeSection contextKey="home" />
       <HowItWorksSection />
       <ConnectedWorkSection />

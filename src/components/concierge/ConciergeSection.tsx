@@ -22,7 +22,7 @@ export interface ConciergeSectionProps {
 /**
  * Section 08b — Embedded LLM-Style AI Concierge ("Studio Concierge").
  *
- * Strictly integrated into the normal page flow between Comparison (07)
+ * Strictly integrated into the normal page flow after Dedicated Team
  * and How It Works (09). Zero floating launcher, zero popup window, zero human
  * receptionist avatar, zero scroll hijacking.
  */

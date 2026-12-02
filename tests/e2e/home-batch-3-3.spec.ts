@@ -5,15 +5,15 @@ import { expect, test } from '@playwright/test';
 const SCREENSHOT_DIR = process.env.BATCH33_SCREENSHOT_DIR;
 
 test.describe('Phase 3 Batch 3.3 — Section 08b Embedded Concierge & Sections 09–12 E2E', () => {
-  test('renders Section 08b between Comparison and How It Works, supports interactive mock chat, renders Sections 09–12 cleanly, and passes axe-core WCAG AA', async ({
+  test('renders the concierge between Dedicated Team and How It Works, supports interactive mock chat, renders later sections cleanly, and passes axe-core WCAG AA', async ({
     page,
     isMobile,
   }) => {
     await page.goto('/');
 
-    // Verify exact DOM order: #compare (07) -> #studio-concierge (08b) -> #how-it-works (09)
+    // Verify DOM order: #dedicated-team -> #studio-concierge -> #how-it-works
     const sectionOrderValid = await page.evaluate(() => {
-      const s08 = document.querySelector('#compare');
+      const s08 = document.querySelector('#dedicated-team');
       const s08b = document.querySelector('#studio-concierge');
       const s09 = document.querySelector('#how-it-works');
       if (!s08 || !s08b || !s09) return false;

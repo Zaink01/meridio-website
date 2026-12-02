@@ -14,7 +14,8 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
     // Sections 05–06 have been removed from the homepage.
     await expect(page.locator('#services')).toHaveCount(0);
     await expect(page.locator('#studio-work')).toHaveCount(0);
-    await expect(page.locator('#dedicated-team + #compare')).toHaveCount(1);
+    await expect(page.locator('#how-we-do-it + #compare')).toHaveCount(1);
+    await expect(page.locator('#compare + #dedicated-team')).toHaveCount(1);
 
     // Section 07 — Locked 10×4 Comparison Table
     const compareSection = page.locator('#compare');
@@ -35,7 +36,7 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
 
     // Section 08 — Working Standards has been removed.
     await expect(page.locator('#working-standards')).toHaveCount(0);
-    await expect(page.locator('#compare + #studio-concierge')).toHaveCount(1);
+    await expect(page.locator('#dedicated-team + #studio-concierge')).toHaveCount(1);
 
     // Scroll smoothly through full page so lazy images & below-fold reveals settle
     const totalHeight = await page.evaluate(() => document.body.scrollHeight);
