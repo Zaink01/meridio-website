@@ -1,15 +1,21 @@
 import type { Metadata } from 'next';
-import { RouteFoundationPlaceholder } from '@/components/layout/RouteFoundationPlaceholder';
+import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
+import { Container } from '@/components/ui/Container';
+import { SectionBand } from '@/components/ui/SectionBand';
 
-export const metadata: Metadata = { title: 'About Us' };
+export const metadata: Metadata = { title: 'Meet the Team' };
 
 export default function AboutPage() {
   return (
-    <RouteFoundationPlaceholder
-      routePath="/about"
-      pageTitle="About Us"
-      plannedPhase="Phase 5.2"
-      summary="Meridio’s approach, collective roles, and collaboration model will be implemented in Phase 5.2."
-    />
+    <>
+      <SectionBand surface="light" spacing="compact" hairlineBottom>
+        <Container>
+          <h1 className="text-display-section font-medium text-[var(--text-on-light)]">
+            Meet the team
+          </h1>
+        </Container>
+      </SectionBand>
+      <CoreTeamRailSection />
+    </>
   );
 }

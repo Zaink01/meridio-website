@@ -4,12 +4,14 @@ import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.LANYARD_SCREENSHOT_DIR;
 
-test.describe('Core Team Lanyard Rail — Above Footer E2E & Accessibility', () => {
-  test('renders all 6 core team badges above the footer, flips cleanly, prevents overflow and passes axe-core WCAG AA', async ({
+test.describe('Core Team Lanyard Rail — Meet the Team E2E & Accessibility', () => {
+  test('renders all 6 core team badges on the Meet the Team page, flips cleanly, prevents overflow and passes axe-core WCAG AA', async ({
     page,
     isMobile,
   }) => {
-    await page.goto('/');
+    await page.goto('/about');
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Meet the team' })).toBeVisible();
 
     const rail = page.locator('#core-team-rail');
     await rail.scrollIntoViewIfNeeded();

@@ -5,7 +5,7 @@ import TeamLanyardRail from '@/components/ui/team-lanyard-rail';
 import { CORE_TEAM_RAIL_COPY, MERIDIO_CORE_TEAM } from '@/content/core-team';
 
 /**
- * Interactive Core Team Lanyard Rail positioned directly above the Footer.
+ * Interactive Core Team Lanyard Rail on the Meet the Team page.
  *
  * Showcases the 6 core Meridio leads (Anshita, Zain, Laraib, Chayanika, Aman,
  * Sebukta) on Direction A Atelier Ecru with physics-driven swinging, pullable
