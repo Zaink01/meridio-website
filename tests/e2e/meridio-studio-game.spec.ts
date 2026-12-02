@@ -5,6 +5,9 @@ test('the studio game starts and can move from solo work to the team', async ({ 
 
   const section = page.locator('#atelier-playground');
   await expect(section).toBeVisible();
+  await expect(
+    section.getByRole('heading', { name: 'What happens when every task lands on you?' })
+  ).toBeVisible();
   const frame = page.frameLocator('iframe[title="Meridio Studio interactive mini-game"]');
   const game = frame.locator('#meridio-game');
 

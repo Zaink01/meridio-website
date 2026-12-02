@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { Container } from '@/components/ui/Container';
+import { Eyebrow } from '@/components/ui/Eyebrow';
 
 interface StudioMessage {
   type?: unknown;
@@ -38,11 +40,22 @@ export function MeridioStudioGameSection() {
     <section
       id="atelier-playground"
       aria-labelledby="atelier-playground-heading"
-      className="bg-[#f4efe7] py-6 sm:py-10"
+      className="bg-[#f4efe7] pb-6 pt-14 sm:pb-10 sm:pt-20"
     >
-      <h2 id="atelier-playground-heading" className="sr-only">
-        Meridio Studio interactive game
-      </h2>
+      <Container className="mb-10 sm:mb-14">
+        <div className="grid gap-5 border-b border-[var(--border-light)] pb-8 lg:grid-cols-2 lg:items-end lg:gap-12">
+          <div className="space-y-4">
+            <Eyebrow>STEP INTO THE STUDIO</Eyebrow>
+            <h2 id="atelier-playground-heading" className="text-display-section max-w-[21ch]">
+              What happens when every task lands on you?
+            </h2>
+          </div>
+          <p className="text-body-lead max-w-[48ch] text-[var(--text-body)] lg:pb-1">
+            Take a quick turn running the studio solo. Then bring in the team and see how the work
+            moves together.
+          </p>
+        </div>
+      </Container>
       <iframe
         ref={frameRef}
         src="/games/meridio-studio.html"
