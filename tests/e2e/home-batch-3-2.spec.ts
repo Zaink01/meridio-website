@@ -15,7 +15,8 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
     await expect(page.locator('#services')).toHaveCount(0);
     await expect(page.locator('#studio-work')).toHaveCount(0);
     await expect(page.locator('#how-we-do-it + #compare')).toHaveCount(1);
-    await expect(page.locator('#compare + #dedicated-team')).toHaveCount(1);
+    await expect(page.locator('#compare + #ways-to-work')).toHaveCount(1);
+    await expect(page.locator('#ways-to-work + #dedicated-team')).toHaveCount(1);
 
     // Section 07 — Locked 10×4 Comparison Table
     const compareSection = page.locator('#compare');

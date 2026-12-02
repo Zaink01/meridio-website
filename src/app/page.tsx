@@ -21,11 +21,11 @@ export default function HomePage() {
       <MeridioStudioGameSection />
       <HowWeDoItSection />
       <LockedComparisonTable />
+      <WaysToWorkSection />
       <DedicatedTeam />
       <ConciergeSection contextKey="home" />
       <HowItWorksSection />
       <ConnectedWorkSection />
-      <WaysToWorkSection />
       <ResourcesPreviewSection />
       <FaqSection />
       <EnquirySection sourcePath="/" />
