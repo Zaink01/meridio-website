@@ -1291,12 +1291,12 @@
         <div class="mg-overlay" id="overlay-overwhelmed" data-overlay="overwhelmed" role="dialog" aria-labelledby="overwhelmed-title" aria-hidden="true">
           <div class="mg-overlay-card">
             <p class="mg-overlay-eyebrow">The Turning Point</p>
-            <h2 id="overwhelmed-title" class="mg-overlay-title">You’re good. You’re just not six people.</h2>
+            <h2 id="overwhelmed-title" class="mg-overlay-title">Superhumans need a team too. Let Meridio handle the grind.</h2>
             <div class="mg-overlay-stat" id="mg-overwhelmed-stat">
               You completed 0 tasks while more kept arriving.
             </div>
             <div class="mg-overlay-actions">
-              <button type="button" class="mg-btn-primary mg-btn-accent" id="mg-team-btn">Bring in the team.</button>
+              <button type="button" class="mg-btn-primary mg-btn-accent" id="mg-team-btn">Meridio assemble</button>
             </div>
           </div>
         </div>
@@ -1887,7 +1887,7 @@
 
         this.setState("overwhelmed");
         this.renderAll();
-        this.announce(`Solo round paused. You're good. You're just not six people. ${doneCount} tasks completed.`);
+        this.announce(`Solo round paused. Superhumans need a team too. Let Meridio handle the grind. ${doneCount} tasks completed.`);
         this.scheduleTimeout(() => this.el.teamBtn.focus({ preventScroll: true }), 80);
       }
 

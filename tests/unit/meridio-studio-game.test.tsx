@@ -14,6 +14,8 @@ describe('Meridio Studio game', () => {
     expect(html).toContain('Your to-do list is about to come alive.');
     expect(html).toContain('Tap tasks as they appear.');
     expect(html).toContain('Start my shift');
+    expect(html).toContain('Superhumans need a team too. Let Meridio handle the grind.');
+    expect(html).toContain('Meridio assemble');
     expect(html).toContain('id="mg-start-btn"');
     expect(html).toContain('id="mg-team-btn"');
     expect(html).toContain('id="mg-meet-team-btn"');
