@@ -76,7 +76,7 @@ test.describe('Phase 3 Batch 3.3 — Section 08b Embedded Concierge & Sections 0
     await expect(
       page.getByRole('heading', {
         level: 2,
-        name: 'The collection is yours. So is everyone’s follow-up.',
+        name: 'Less chasing. More progress.',
       })
     ).toBeVisible();
     await expect(

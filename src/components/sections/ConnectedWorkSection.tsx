@@ -3,11 +3,10 @@ import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { MotionReveal } from '@/components/ui/MotionPrimitives';
 import { SectionBand } from '@/components/ui/SectionBand';
-import { TagChip } from '@/components/ui/TagChip';
 import { HOME_CONNECTED_WORK_CONTENT } from '@/content/home';
 
 export function ConnectedWorkSection() {
-  const { intro, comparison } = HOME_CONNECTED_WORK_CONTENT;
+  const { comparison } = HOME_CONNECTED_WORK_CONTENT;
 
   return (
     <SectionBand
@@ -18,45 +17,18 @@ export function ConnectedWorkSection() {
       hairlineBottom
       aria-labelledby="connected-work-heading"
     >
-      <Container className="space-y-12 lg:space-y-16">
-        {/* Beat 1 — Compact Frustration Introduction */}
-        <MotionReveal className="grid grid-cols-1 gap-8 border-b border-[var(--border-light)] pb-12 lg:grid-cols-12 lg:items-end">
-          <div className="space-y-4 lg:col-span-7">
-            <Eyebrow>{intro.eyebrow}</Eyebrow>
-            <h2
-              id="connected-work-heading"
-              className="text-display-section font-medium text-[var(--text-on-light)]"
-            >
-              {intro.headingStem}{' '}
-              <span className="font-editorial-italic">{intro.headingEmphasis}</span>
-            </h2>
-            <p className="text-body-lead max-w-[56ch] text-[var(--text-on-light-muted)]">
-              {intro.body}
-            </p>
-          </div>
-
-          <div className="space-y-4 lg:col-span-5">
-            <div className="flex flex-wrap gap-2" aria-label="Common collection bottlenecks">
-              {intro.chips.map((chip) => (
-                <TagChip key={chip} tone="on-light">
-                  {chip}
-                </TagChip>
-              ))}
-            </div>
-            <p className="font-serif text-xl italic text-[var(--text-on-light)]">
-              {intro.closingLine}
-            </p>
-          </div>
-        </MotionReveal>
-
-        {/* Beat 2 — Side-by-Side Connected Working Comparison */}
+      <Container>
+        {/* Side-by-side connected working comparison */}
         <MotionReveal delay={0.06} className="space-y-8">
           <div className="max-w-2xl space-y-3">
             <Eyebrow>{comparison.eyebrow}</Eyebrow>
-            <h3 className="text-[clamp(1.75rem,3vw,2.625rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--text-on-light)]">
+            <h2
+              id="connected-work-heading"
+              className="text-[clamp(1.75rem,3vw,2.625rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--text-on-light)]"
+            >
               {comparison.headingStem}{' '}
               <span className="font-editorial-italic">{comparison.headingEmphasis}</span>
-            </h3>
+            </h2>
             <p className="text-body-lead text-[var(--text-on-light-muted)]">{comparison.body}</p>
           </div>
 

@@ -443,21 +443,6 @@ export const HOME_HOW_IT_WORKS_CONTENT = {
 } as const;
 
 export const HOME_CONNECTED_WORK_CONTENT = {
-  intro: {
-    eyebrow: 'SOUND FAMILIAR?',
-    headingStem: 'The collection is yours.',
-    headingEmphasis: 'So is everyone’s follow-up.',
-    headingFull: 'The collection is yours. So is everyone’s follow-up.',
-    body: 'The designer needs a fabric decision. The factory needs a revised spec. A sample comes back wrong. Suddenly, you’re spending more time joining the dots than moving the collection forward.',
-    chips: [
-      'Scattered feedback',
-      'Sample revisions',
-      'Unclear costs',
-      'Supplier chasing',
-      'Shifting dates',
-    ],
-    closingLine: 'That’s where we come in.',
-  },
   comparison: {
     eyebrow: 'KEEP THE WORK CONNECTED',
     headingStem: 'Less chasing.',

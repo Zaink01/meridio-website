@@ -40,25 +40,15 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     );
   });
 
-  it('renders Section 10 Connected Work with both beats, 5 chips, and side-by-side panels', () => {
+  it('renders Section 10 Connected Work without the removed intro and with both comparison panels', () => {
     render(<ConnectedWorkSection />);
 
-    expect(screen.getByText('SOUND FAMILIAR?')).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'The collection is yours. So is everyone’s follow-up.',
-      })
-    ).toBeInTheDocument();
-
-    for (const chip of HOME_CONNECTED_WORK_CONTENT.intro.chips) {
-      expect(screen.getByText(chip)).toBeInTheDocument();
-    }
-    expect(screen.getByText('That’s where we come in.')).toBeInTheDocument();
+    expect(screen.queryByText('SOUND FAMILIAR?')).not.toBeInTheDocument();
+    expect(screen.queryByText('The collection is yours.')).not.toBeInTheDocument();
 
     expect(screen.getByText('KEEP THE WORK CONNECTED')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Less chasing. More progress.' })
+      screen.getByRole('heading', { level: 2, name: 'Less chasing. More progress.' })
     ).toBeInTheDocument();
 
     for (const point of HOME_CONNECTED_WORK_CONTENT.comparison.leftPanel.points) {
