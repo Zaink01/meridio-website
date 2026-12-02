@@ -11,7 +11,9 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 describe('Meridio Studio game', () => {
   it('includes the supplied game and valid embedded scripts', () => {
     const html = readFileSync(path.join(process.cwd(), 'public/games/meridio-studio.html'), 'utf8');
-    expect(html).toContain('Congratulations. You’re the entire department.');
+    expect(html).toContain('Your to-do list is about to come alive.');
+    expect(html).toContain('Tap tasks as they appear.');
+    expect(html).toContain('Start my shift');
     expect(html).toContain('id="mg-start-btn"');
     expect(html).toContain('id="mg-team-btn"');
     expect(html).toContain('id="mg-meet-team-btn"');

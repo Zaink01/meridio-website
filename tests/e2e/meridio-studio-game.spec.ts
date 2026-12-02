@@ -12,7 +12,7 @@ test('the studio game starts and can move from solo work to the team', async ({ 
   const game = frame.locator('#meridio-game');
 
   await expect(game).toHaveAttribute('data-state', 'idle');
-  await frame.getByRole('button', { name: 'I’ve got this.' }).click();
+  await frame.getByRole('button', { name: 'Start my shift' }).click();
   await expect(game).toHaveAttribute('data-state', 'solo');
   await frame.getByRole('button', { name: 'Skip to the team' }).click();
   await expect(game).toHaveAttribute('data-state', 'team');

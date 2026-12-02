@@ -1279,10 +1279,10 @@
         <div class="mg-overlay is-visible" id="overlay-idle" data-overlay="idle" role="dialog" aria-labelledby="idle-title">
           <div class="mg-overlay-card">
             <p class="mg-overlay-eyebrow">Meridio Studio</p>
-            <h1 id="idle-title" class="mg-overlay-title">Congratulations. You’re the entire department.</h1>
-            <p class="mg-overlay-copy">One collection. Two hands. Give it a go.</p>
+            <h1 id="idle-title" class="mg-overlay-title">Your to-do list is about to come alive.</h1>
+            <p class="mg-overlay-copy">Tap tasks as they appear. Each takes time to finish, but the next one won’t wait. You have 23 seconds.</p>
             <div class="mg-overlay-actions">
-              <button type="button" class="mg-btn-primary" id="mg-start-btn">I’ve got this.</button>
+              <button type="button" class="mg-btn-primary" id="mg-start-btn">Start my shift</button>
             </div>
           </div>
         </div>
@@ -1322,7 +1322,7 @@
           Waiting queue <span class="mg-queue-count" id="mg-queue-count">0</span>
         </span>
         <div class="mg-queue-items" id="mg-queue-items">
-          <span class="mg-queue-pill">Select “I’ve got this.” to step into the studio.</span>
+          <span class="mg-queue-pill">Select “Start my shift” to step into the studio.</span>
         </div>
         <span class="mg-demo-footnote" id="mg-demo-footnote"></span>
       </div>
@@ -2387,7 +2387,7 @@
       renderFooterQueue() {
         if (this.state === "idle") {
           this.el.queueLabel.innerHTML = `Waiting queue <span class="mg-queue-count">0</span>`;
-          this.el.queueItems.innerHTML = `<span class="mg-queue-pill">Select “I’ve got this.” to step into the studio.</span>`;
+          this.el.queueItems.innerHTML = `<span class="mg-queue-pill">Select “Start my shift” to step into the studio.</span>`;
           this.el.demoFootnote.textContent = "";
           return;
         }
