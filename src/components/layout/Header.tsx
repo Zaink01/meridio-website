@@ -82,7 +82,7 @@ export function Header() {
           <MeridioWordmark tone="dark" size="md" />
         </Link>
 
-        {/* Desktop Primary Navigation (5 concise groups — no Login, no Pricing) */}
+        {/* Desktop primary navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {PRIMARY_NAV_ITEMS.map((item) => {
             if (item.href && !item.children) {

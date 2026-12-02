@@ -18,15 +18,17 @@ describe('Governance Flags & Approved Navigation Rules', () => {
     expect(MERIDIO_FLAGS.WHATSAPP_FOLLOWUP_ENABLED).toBe(false);
   });
 
-  it('preserves exact top-bar navigation labels and forbids login/pricing buttons', () => {
+  it('links pricing directly from the top bar without login links', () => {
     const labels = PRIMARY_NAV_ITEMS.map((item) => item.label);
-    expect(labels).toEqual(['Services', 'Ways to work', 'Our work', 'Why Meridio', 'Resources']);
+    expect(labels).toEqual(['Services', 'Pricing', 'Our work', 'Why Meridio', 'Resources']);
+    expect(PRIMARY_NAV_ITEMS.find((item) => item.id === 'pricing')).toMatchObject({
+      href: '/pricing',
+    });
     expect(HEADER_PRIMARY_CTA).toEqual({ label: 'Let’s talk', href: '/contact' });
 
     const allNavText = JSON.stringify({ PRIMARY_NAV_ITEMS, HEADER_PRIMARY_CTA }).toLowerCase();
     expect(allNavText).not.toContain('login');
     expect(allNavText).not.toContain('sign in');
-    expect(allNavText).not.toContain('pricing');
   });
 
   it('preserves exact footer copy, 4 groups, and separates Become a partner in Company', () => {

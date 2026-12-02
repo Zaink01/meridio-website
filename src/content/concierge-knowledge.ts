@@ -107,7 +107,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'Starting with references and an idea is enough. Under Launch, we begin by working through your customer, target price and the pieces you want to make to turn that into a workable brief.\n\nFrom there we build the direction using market data and trend forecasts, develop styles and technical files, review physical samples and revisions, and prepare supplier options and a coordinated production plan.',
       followUps: ['How much does it cost?', 'Who owns the designs?'],
-      deepLink: { label: 'Explore Launch', href: '/launch' },
+      deepLink: { label: 'Explore Launch', href: '/pricing#launch' },
     },
     {
       id: 'grow-existing-team',
@@ -124,7 +124,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'You do not need to start from the beginning or hand over your creative direction. Under Grow, we review what is already in place—your brand direction, existing files, samples and where your team is stretched—and agree responsibilities on both sides.\n\nYou keep your creative direction and approval process while our pod shares the workload across research, design, technical files, sampling and supplier follow-up.',
       followUps: ['Can you work with our existing factory?', 'What happens after I enquire?'],
-      deepLink: { label: 'Explore Grow', href: '/grow' },
+      deepLink: { label: 'Explore Grow', href: '/pricing#grow' },
     },
     {
       id: 'scale-multi-collection',
@@ -140,7 +140,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'When styles, suppliers and deadlines overlap, coordination becomes a job of its own. Under Scale, we map the collections underway, who owns each decision, and where handovers or approvals are slowing work down.\n\nOne lead helps keep development files, sample approval records, supplier communication, quality follow-up and dispatch tracking connected across your collections.',
       followUps: ['How do you approach quality checks?', 'How does Meridio compare to an agent?'],
-      deepLink: { label: 'Explore Scale', href: '/scale' },
+      deepLink: { label: 'Explore Scale', href: '/pricing#scale' },
     },
     {
       id: 'market-intelligence',
@@ -224,7 +224,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'Meridio does not publish fixed fee bands or rigid package tiers. Cost depends on the number of styles, development work, sampling needs and the level of ongoing support you need.\n\nWe talk through your brief first and send a clear proposal setting out the scope, fees and any separate costs—with any changes brought back to you for approval before proceeding.',
       followUps: ['How long does development take?', 'What happens after I enquire?'],
-      deepLink: { label: 'Start a collection enquiry', href: '/contact' },
+      deepLink: { label: 'How pricing works', href: '/pricing' },
     },
     {
       id: 'timeline-and-duration',

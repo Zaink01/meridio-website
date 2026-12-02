@@ -82,7 +82,7 @@ test.describe('Phase 3 Batch 3.3 — Section 08b Embedded Concierge & Sections 0
     await expect(
       page.getByRole('heading', {
         level: 2,
-        name: 'First collection? Next collection? More collections?',
+        name: 'Wherever you are, we can meet you there.',
       })
     ).toBeVisible();
 

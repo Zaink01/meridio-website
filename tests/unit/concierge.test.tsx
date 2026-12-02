@@ -58,7 +58,7 @@ describe('Section 08b — Embedded AI Concierge (Mock-Only Modular Architecture)
     });
     expect(screen.getByRole('link', { name: /Explore Launch/i })).toHaveAttribute(
       'href',
-      '/launch'
+      '/pricing#launch'
     );
 
     const clearBtn = screen.getByRole('button', { name: /Clear chat/i });

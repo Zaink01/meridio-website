@@ -5,7 +5,7 @@ export interface NavLinkItem {
 }
 
 export interface NavGroupItem {
-  readonly id: 'services' | 'ways-to-work' | 'our-work' | 'why-meridio' | 'resources';
+  readonly id: 'services' | 'pricing' | 'our-work' | 'why-meridio' | 'resources';
   readonly label: string;
   readonly href?: string;
   readonly children?: readonly NavLinkItem[];
@@ -23,8 +23,7 @@ export interface SocialLinkItem {
 }
 
 /**
- * Approved top bar navigation structure (Brief Section 2).
- * No login button and no public pricing link.
+ * Primary navigation structure. Pricing links to one explanation of the retainer model.
  */
 export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
   {
@@ -54,25 +53,9 @@ export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
     ],
   },
   {
-    id: 'ways-to-work',
-    label: 'Ways to work',
-    children: [
-      {
-        label: 'Launch',
-        href: '/launch',
-        description: 'Let’s get your first collection off the ground.',
-      },
-      {
-        label: 'Grow',
-        href: '/grow',
-        description: 'Give your team more room to create.',
-      },
-      {
-        label: 'Scale',
-        href: '/scale',
-        description: 'Keep more moving parts moving together.',
-      },
-    ],
+    id: 'pricing',
+    label: 'Pricing',
+    href: '/pricing',
   },
   {
     id: 'our-work',
@@ -139,9 +122,10 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     id: 'work-with-us',
     heading: 'Work with us',
     links: [
-      { label: 'Launch', href: '/launch' },
-      { label: 'Grow', href: '/grow' },
-      { label: 'Scale', href: '/scale' },
+      { label: 'Launch', href: '/pricing#launch' },
+      { label: 'Grow', href: '/pricing#grow' },
+      { label: 'Scale', href: '/pricing#scale' },
+      { label: 'Pricing', href: '/pricing' },
       { label: 'Contact', href: '/contact' },
     ],
   },

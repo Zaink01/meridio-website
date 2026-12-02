@@ -53,7 +53,7 @@ test.describe('Phase 2 Foundation — Visual, Navigation & Accessibility Checks'
     await expect(servicesBtn).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('mobile navigation drawer opens, expands Ways to work, and closes cleanly', async ({
+  test('mobile navigation drawer links directly to Pricing and closes cleanly', async ({
     page,
     isMobile,
   }) => {
@@ -61,10 +61,11 @@ test.describe('Phase 2 Foundation — Visual, Navigation & Accessibility Checks'
     await page.goto('/');
 
     await page.getByRole('button', { name: 'Open navigation menu' }).click();
-    const waysBtn = page.getByRole('button', { name: 'Ways to work' });
-    await expect(waysBtn).toBeVisible();
-    await waysBtn.click();
-    await expect(page.getByRole('link', { name: /Launch/i }).first()).toBeVisible();
+    const pricingLink = page
+      .getByRole('navigation', { name: 'Mobile navigation' })
+      .getByRole('link', { name: 'Pricing' });
+    await expect(pricingLink).toBeVisible();
+    await expect(pricingLink).toHaveAttribute('href', '/pricing');
 
     if (SCREENSHOT_DIR) {
       await page.screenshot({
@@ -73,19 +74,11 @@ test.describe('Phase 2 Foundation — Visual, Navigation & Accessibility Checks'
     }
 
     await page.getByRole('button', { name: 'Close navigation menu' }).click();
-    await expect(waysBtn).toBeHidden();
+    await expect(pricingLink).toBeHidden();
   });
 
   test('secondary route stubs resolve cleanly with shared layout', async ({ page }) => {
-    for (const route of [
-      '/launch',
-      '/grow',
-      '/scale',
-      '/work',
-      '/about',
-      '/contact',
-      '/become-a-partner',
-    ]) {
+    for (const route of ['/pricing', '/work', '/about', '/contact', '/become-a-partner']) {
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

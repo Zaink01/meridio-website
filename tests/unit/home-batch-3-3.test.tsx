@@ -83,14 +83,14 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     expect(container.querySelector('video')).toBeNull();
   });
 
-  it('renders Section 12 Ways to Work with equal-weight Launch, Grow, Scale cards and zero pricing ladders', () => {
+  it('renders equal-weight Launch, Grow, Scale situations with shared services', () => {
     const { container } = render(<WaysToWorkSection />);
 
     expect(screen.getByText('START WHERE YOU ARE')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'First collection? Next collection? More collections?',
+        name: 'Wherever you are, we can meet you there.',
       })
     ).toBeInTheDocument();
 
@@ -102,17 +102,14 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
         'href',
         stage.href
       );
-      for (const bullet of stage.focus) {
-        expect(screen.getByText(bullet)).toBeInTheDocument();
-      }
     }
 
     expect(
-      screen.getByText('The stage changes. The care, clarity and accountability stay.')
+      screen.getByText('The stage changes. The services available to you don’t.')
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('We’ll agree the scope and fees after understanding your collection.')
-    ).toBeInTheDocument();
+    for (const service of HOME_WAYS_TO_WORK_CONTENT.services) {
+      expect(screen.getByText(service)).toBeInTheDocument();
+    }
     expect(
       screen.getByRole('link', { name: 'Not sure where you fit? Tell us what’s on your plate.' })
     ).toHaveAttribute('href', '/contact');
@@ -120,5 +117,6 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     const text = container.textContent?.toLowerCase() ?? '';
     expect(text).not.toContain('best value');
     expect(text).not.toContain('most popular');
+    expect(text).not.toContain('retainer');
   });
 });
