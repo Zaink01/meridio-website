@@ -157,7 +157,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'Market intelligence at Meridio means analysing market data, buying patterns, competitor positioning and emerging trends, then translating those insights into practical collection decisions—shapes, colours, fabric direction and price points.\n\nWe use research to give your collection a clear commercial reason behind its creative point of view, without implying forecasts guarantee sales.',
       followUps: ['What does the 4-step process look like?', 'Explore Launch for a first range'],
-      deepLink: { label: 'See Services on this page', href: '/#service-intelligence' },
+      deepLink: { label: 'See how we do it', href: '/#how-we-do-it' },
     },
     {
       id: 'virtual-sampling',

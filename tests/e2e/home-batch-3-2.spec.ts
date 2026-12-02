@@ -4,40 +4,17 @@ import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.BATCH32_SCREENSHOT_DIR;
 
-test.describe('Phase 3 Batch 3.2 — Homepage Sections 05–08 E2E & Accessibility', () => {
-  test('renders Sections 05–08 cleanly with interactive services, locked comparison table, zero page overflow, and zero WCAG AA violations', async ({
+test.describe('Homepage section removal and comparison E2E & Accessibility', () => {
+  test('removes the three sections before the comparison table with zero page overflow and zero WCAG AA violations', async ({
     page,
     isMobile,
   }) => {
     await page.goto('/');
 
-    // Section 05 — Services + Section 9 Market Intelligence spotlight
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Good ideas need a lot of good decisions.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', {
-        level: 3,
-        name: 'A creative point of view. A commercial reason behind it.',
-      })
-    ).toBeVisible();
-
-    if (!isMobile) {
-      const sourcingBtn = page.getByRole('button', { name: /Find the right production fit/i });
-      await sourcingBtn.click();
-      await expect(sourcingBtn).toHaveAttribute('aria-pressed', 'true');
-    }
-
-    // Section 06 — Studio Work
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'See what goes into a collection.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { level: 3, name: 'The thinking behind the range' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { level: 3, name: 'What changed after the fitting' })
-    ).toBeVisible();
+    // Sections 05–06 have been removed from the homepage.
+    await expect(page.locator('#services')).toHaveCount(0);
+    await expect(page.locator('#studio-work')).toHaveCount(0);
+    await expect(page.locator('#dedicated-team + #compare')).toHaveCount(1);
 
     // Section 07 — Locked 10×4 Comparison Table
     const compareSection = page.locator('#compare');

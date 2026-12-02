@@ -34,16 +34,8 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
       page.getByRole('heading', { level: 2, name: 'More hands. Fewer handovers.' })
     ).toBeVisible();
 
-    // Section 04 — Working Benefits
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'A team that knows what’s happening next.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { level: 3, name: 'People who know your brief' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { level: 3, name: 'Work you can review' })
-    ).toBeVisible();
+    // The former Working Benefits section is no longer on the homepage.
+    await expect(page.locator('#working-benefits')).toHaveCount(0);
 
     // Scroll through page so lazy images & below-fold MotionReveal settle cleanly
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));

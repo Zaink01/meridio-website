@@ -33,22 +33,22 @@ export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
     children: [
       {
         label: 'Market intelligence',
-        href: '/#service-intelligence',
+        href: '/#how-we-do-it',
         description: 'Market data, buying patterns, trend analysis and forecasting.',
       },
       {
         label: 'Collection design',
-        href: '/#service-design',
+        href: '/#how-we-do-it',
         description: 'Shapes, colours, fabrics and details developed together.',
       },
       {
         label: 'Technical development & sampling',
-        href: '/#service-sampling',
+        href: '/#how-we-do-it',
         description: 'Tech packs, fit reviews and structured sample revisions.',
       },
       {
         label: 'Sourcing & production support',
-        href: '/#service-sourcing',
+        href: '/#how-we-do-it',
         description: 'Supplier comparisons, quality checks and delivery follow-up.',
       },
     ],

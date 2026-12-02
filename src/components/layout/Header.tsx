@@ -178,7 +178,7 @@ export function Header() {
               </div>
               <ul className="col-span-9 grid grid-cols-2 gap-4">
                 {activeGroup.children.map((child) => (
-                  <li key={child.href}>
+                  <li key={`${child.label}-${child.href}`}>
                     <Link
                       href={child.href}
                       onClick={() => setOpenMenuId(null)}

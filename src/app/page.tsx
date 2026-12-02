@@ -11,10 +11,7 @@ import { HowWeDoItSection } from '@/components/sections/HowWeDoItSection';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
 import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
-import { ServicesSection } from '@/components/sections/ServicesSection';
-import { StudioWorkSection } from '@/components/sections/StudioWorkSection';
 import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
-import { WorkingBenefits } from '@/components/sections/WorkingBenefits';
 import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsSection';
 
 /**
@@ -26,9 +23,7 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  * 01c. Meridio Studio Game
  * 02. How We Do It interactive wheel
  * 03. Dedicated Team Proposition
- * 04. Working Benefits
- * 05. Services (with approved Section 9 Market Intelligence spotlight)
- * 06. Studio Work
+ * 04–06. Removed from the homepage
  * 07. Compare Your Options (Locked 10×4 Comparison Table)
  * 08. Working Standards
  * 08b. Embedded LLM-Style AI Concierge (Mock-only until Phase 7)
@@ -49,9 +44,6 @@ export default function HomePage() {
       <MeridioStudioGameSection />
       <HowWeDoItSection />
       <DedicatedTeam />
-      <WorkingBenefits />
-      <ServicesSection />
-      <StudioWorkSection />
       <LockedComparisonTable />
       <WorkingStandardsSection />
       <ConciergeSection contextKey="home" />

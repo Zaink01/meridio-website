@@ -96,7 +96,7 @@ export function MobileNavDrawer({ open, onOpenChange }: MobileNavDrawerProps) {
                     <RadixAccordion.Content className="overflow-hidden">
                       <ul className="space-y-1 pb-4 pt-1">
                         {item.children?.map((child) => (
-                          <li key={child.href}>
+                          <li key={`${child.label}-${child.href}`}>
                             <Link
                               href={child.href}
                               onClick={closeDrawer}

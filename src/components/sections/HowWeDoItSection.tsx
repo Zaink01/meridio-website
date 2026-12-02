@@ -10,7 +10,6 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
       'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
     image: '/images/concepts/service-market-intelligence.svg',
     alt: 'Studio concept showing market signals and competitor analysis informing a collection',
-    href: '/#service-intelligence',
   },
   {
     title: 'Give the idea shape.',
@@ -18,7 +17,6 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
       'Collection strategy, design, colours and materials, built around your brand and target price.',
     image: '/images/concepts/showcase-range-architecture.svg',
     alt: 'Studio concept range palette and assortment planning board',
-    href: '/#service-design',
   },
   {
     title: 'Work out the details.',
@@ -26,14 +24,12 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
       'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
     image: '/images/concepts/showcase-tech-spec.svg',
     alt: 'Studio concept garment specification with construction details and review notes',
-    href: '/#service-sampling',
   },
   {
     title: 'Find the right fit.',
     subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
     image: '/images/concepts/showcase-sourcing-comparison.svg',
     alt: 'Studio concept supplier quote comparison with lead times and factory checks',
-    href: '/#service-sourcing',
   },
   {
     title: 'Stay on the floor.',
@@ -41,7 +37,6 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
       'Coordinate production, follow up with suppliers and check quality against approved standards.',
     image: '/images/concepts/showcase-fit-review.svg',
     alt: 'Studio concept fit and quality review log with observations and revisions',
-    href: '/#service-production',
   },
   {
     title: 'Get it out the door.',
@@ -49,7 +44,6 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
       'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
     image: '/images/concepts/service-production-tracker.svg',
     alt: 'Studio concept production schedule tracking final approvals and dispatch',
-    href: '/#service-production',
   },
 ];
 
@@ -57,6 +51,7 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
 export function HowWeDoItSection() {
   return (
     <SectionBand
+      id="how-we-do-it"
       surface="dark"
       spacing="none"
       hairlineTop
