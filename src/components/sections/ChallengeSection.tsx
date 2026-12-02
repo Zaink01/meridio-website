@@ -17,8 +17,7 @@ export function ChallengeSection() {
               One collection. How many hats?
             </h2>
             <p className="text-body-lead text-[var(--text-body)]">
-              Research. Design. Sourcing. Sampling. Production. Shipping. And you still have a brand
-              to run.
+              Research, design, sourcing and 99 others.
             </p>
           </div>
           <div className="h-[min(110vw,520px)] min-h-[360px] w-full lg:h-[min(74vh,820px)] lg:min-h-[620px]">
