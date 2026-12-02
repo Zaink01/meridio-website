@@ -248,7 +248,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'Design ownership, file handover and confidentiality are agreed in writing before development begins. We also identify any third-party materials or licences involved so you know exactly what you are saying yes to.',
       followUps: ['How do you approach sustainability?', 'What happens after I enquire?'],
-      deepLink: { label: 'Review Working Standards', href: '/#working-standards' },
+      deepLink: { label: 'Talk through the terms', href: '/contact' },
     },
     {
       id: 'sustainability-and-quality',

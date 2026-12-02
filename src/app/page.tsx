@@ -12,7 +12,6 @@ import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
 import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
 import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
-import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsSection';
 
 /**
  * Meridio Homepage — Complete 16-Section Sequence + Embedded Section 08b AI Concierge
@@ -25,7 +24,7 @@ import { WorkingStandardsSection } from '@/components/sections/WorkingStandardsS
  * 03. Dedicated Team Proposition
  * 04–06. Removed from the homepage
  * 07. Compare Your Options (Locked 10×4 Comparison Table)
- * 08. Working Standards
+ * 08. Working Standards removed from the homepage
  * 08b. Embedded LLM-Style AI Concierge (Mock-only until Phase 7)
  * 09. How It Works
  * 10. Keep the Work Connected
@@ -45,7 +44,6 @@ export default function HomePage() {
       <HowWeDoItSection />
       <DedicatedTeam />
       <LockedComparisonTable />
-      <WorkingStandardsSection />
       <ConciergeSection contextKey="home" />
       <HowItWorksSection />
       <ConnectedWorkSection />

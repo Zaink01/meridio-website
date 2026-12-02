@@ -94,9 +94,9 @@ export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
         description: 'Design, merchandising and production in one conversation.',
       },
       {
-        label: 'Working standards',
-        href: '/#working-standards',
-        description: 'Clear costs, protected ideas, checked claims and quality.',
+        label: 'Manufacturing network',
+        href: '/manufacturing-network',
+        description: 'How we assess production partners.',
       },
     ],
   },

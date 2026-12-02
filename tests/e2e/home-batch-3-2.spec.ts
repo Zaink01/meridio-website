@@ -33,13 +33,9 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
       expect(isInternallyScrollable).toBe(true);
     }
 
-    // Section 08 — Working Standards
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'You should know what you’re saying yes to.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: /How we assess production partners/i })
-    ).toBeVisible();
+    // Section 08 — Working Standards has been removed.
+    await expect(page.locator('#working-standards')).toHaveCount(0);
+    await expect(page.locator('#compare + #studio-concierge')).toHaveCount(1);
 
     // Scroll smoothly through full page so lazy images & below-fold reveals settle
     const totalHeight = await page.evaluate(() => document.body.scrollHeight);
