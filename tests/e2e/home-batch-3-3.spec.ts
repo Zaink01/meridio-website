@@ -11,9 +11,9 @@ test.describe('Phase 3 Batch 3.3 — Section 08b Embedded Concierge & Sections 0
   }) => {
     await page.goto('/');
 
-    // Verify DOM order: #dedicated-team -> #studio-concierge -> #how-it-works
+    // Verify DOM order: #ways-to-work -> #studio-concierge -> #how-it-works
     const sectionOrderValid = await page.evaluate(() => {
-      const s08 = document.querySelector('#dedicated-team');
+      const s08 = document.querySelector('#ways-to-work');
       const s08b = document.querySelector('#studio-concierge');
       const s09 = document.querySelector('#how-it-works');
       if (!s08 || !s08b || !s09) return false;

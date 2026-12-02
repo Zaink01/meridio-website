@@ -2,7 +2,6 @@ import { LockedComparisonTable } from '@/components/comparison/LockedComparisonT
 import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { ChallengeSection } from '@/components/sections/ChallengeSection';
 import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
-import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
@@ -22,7 +21,6 @@ export default function HomePage() {
       <HowWeDoItSection />
       <LockedComparisonTable />
       <WaysToWorkSection />
-      <DedicatedTeam />
       <ConciergeSection contextKey="home" />
       <HowItWorksSection />
       <ConnectedWorkSection />

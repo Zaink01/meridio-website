@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 interface StudioMessage {
@@ -8,6 +9,7 @@ interface StudioMessage {
 }
 
 export function MeridioStudioGameSection() {
+  const router = useRouter();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [frameHeight, setFrameHeight] = useState(800);
 
@@ -24,20 +26,13 @@ export function MeridioStudioGameSection() {
       }
 
       if (message.type === 'meridio-studio:meet-team') {
-        const heading = document.getElementById('dedicated-team-heading');
-        heading?.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? 'auto'
-            : 'smooth',
-          block: 'start',
-        });
-        heading?.focus({ preventScroll: true });
+        router.push('/about#core-team-rail');
       }
     }
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, []);
+  }, [router]);
 
   return (
     <section

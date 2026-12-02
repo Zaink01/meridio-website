@@ -5,6 +5,9 @@ import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 
+const push = vi.hoisted(() => vi.fn());
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
+
 describe('Meridio Studio game', () => {
   it('includes the supplied game and valid embedded scripts', () => {
     const html = readFileSync(path.join(process.cwd(), 'public/games/meridio-studio.html'), 'utf8');
@@ -46,18 +49,10 @@ describe('Meridio Studio game', () => {
     expect(frame).toHaveStyle({ height: '936px' });
   });
 
-  it('takes the final game button to the team section', () => {
-    render(
-      <>
-        <MeridioStudioGameSection />
-        <h2 id="dedicated-team-heading" tabIndex={-1}>
-          Meet your team
-        </h2>
-      </>
-    );
+  it('takes the final game button to the Meet the Team page', () => {
+    push.mockClear();
+    render(<MeridioStudioGameSection />);
     const frame = screen.getByTitle('Meridio Studio interactive mini-game');
-    const heading = screen.getByRole('heading', { name: 'Meet your team' });
-    heading.scrollIntoView = vi.fn();
 
     act(() => {
       window.dispatchEvent(
@@ -68,7 +63,6 @@ describe('Meridio Studio game', () => {
       );
     });
 
-    expect(heading.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
-    expect(heading).toHaveFocus();
+    expect(push).toHaveBeenCalledWith('/about#core-team-rail');
   });
 });
