@@ -17,8 +17,8 @@ export function ChallengeSection() {
               One collection. How many hats?
             </h2>
             <p className="text-body-lead text-[var(--text-body)]">
-              Trend reports, tech packs, factory calls, sample revisions, and 99 others. And that’s
-              before lunch.
+              Trend reports, tech packs, factory calls, sample revisions. Extra hands? 404 not
+              found. And that’s before lunch.
             </p>
           </div>
           <div className="h-[min(110vw,520px)] min-h-[360px] w-full lg:h-[min(74vh,820px)] lg:min-h-[620px]">
