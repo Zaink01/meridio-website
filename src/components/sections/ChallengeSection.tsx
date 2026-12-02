@@ -1,29 +1,31 @@
 import { Container } from '@/components/ui/Container';
+import CardSphere from '@/components/ui/cue-interactive-card-sphere';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { SectionBand } from '@/components/ui/SectionBand';
 
 export function ChallengeSection() {
   return (
-    <SectionBand id="challenge" surface="sand" aria-labelledby="challenge-heading">
-      <Container>
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="space-y-5 lg:col-span-7">
-            <Eyebrow>CHALLENGE</Eyebrow>
-            <h2
-              id="challenge-heading"
-              className="text-display-section max-w-[18ch] font-medium text-[var(--text-on-light)]"
-            >
-              Your collection needs a whole team. Your budget shouldn’t have to hire one.
+    <section
+      id="challenge"
+      aria-labelledby="challenge-heading"
+      className="bg-[#BFE0FA] py-14 text-[var(--text-on-light)] lg:py-20"
+    >
+      <Container size="wide">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] lg:gap-8">
+          <div className="space-y-6 lg:self-center">
+            <Eyebrow>THE CHALLENGE</Eyebrow>
+            <h2 id="challenge-heading" className="text-display-section font-medium">
+              One collection. How many hats?
             </h2>
+            <p className="text-body-lead text-[var(--text-body)]">
+              Research. Design. Sourcing. Sampling. Production. Shipping. And you still have a brand
+              to run.
+            </p>
           </div>
-          <p className="max-w-[54ch] text-body-lead text-[var(--text-body)] lg:col-span-5 lg:pb-1">
-            Understanding your customer. Reading the market. Designing the range. Getting it made.
-            That’s a lot to ask of one hire and a lot to coordinate across separate freelancers. You
-            need those skills working together, with data informing the creative decisions and
-            someone following every detail through to production...
-          </p>
+          <div className="h-[min(110vw,520px)] min-h-[360px] w-full lg:h-[min(74vh,820px)] lg:min-h-[620px]">
+            <CardSphere />
+          </div>
         </div>
       </Container>
-    </SectionBand>
+    </section>
   );
 }
