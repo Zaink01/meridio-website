@@ -50,7 +50,7 @@ describe('Phase 3 Batch 3.2 — Homepage Sections 05–08 Copy Fidelity & Behavi
 
     expect(screen.getByRole('link', { name: /See the process/i })).toHaveAttribute(
       'href',
-      '/#how-it-works'
+      '/#how-we-do-it'
     );
   });
 

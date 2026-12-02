@@ -29,7 +29,7 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     );
     expect(screen.getByRole('link', { name: /See how we work/i })).toHaveAttribute(
       'href',
-      '/#how-it-works'
+      '/#how-we-do-it'
     );
     expect(
       screen.getByText('From the first idea to the final production checks.')

@@ -68,7 +68,7 @@ export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
     children: [
       {
         label: 'How we work',
-        href: '/#how-it-works',
+        href: '/#how-we-do-it',
         description: 'From the first idea to production coordination.',
       },
       {

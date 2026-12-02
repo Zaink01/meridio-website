@@ -1,12 +1,9 @@
 import { LockedComparisonTable } from '@/components/comparison/LockedComparisonTable';
-import { ConciergeSection } from '@/components/concierge/ConciergeSection';
 import { ChallengeSection } from '@/components/sections/ChallengeSection';
-import { ConnectedWorkSection } from '@/components/sections/ConnectedWorkSection';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
 import { HowWeDoItSection } from '@/components/sections/HowWeDoItSection';
-import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
 import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
 import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
@@ -21,9 +18,6 @@ export default function HomePage() {
       <HowWeDoItSection />
       <LockedComparisonTable />
       <WaysToWorkSection />
-      <ConciergeSection contextKey="home" />
-      <HowItWorksSection />
-      <ConnectedWorkSection />
       <ResourcesPreviewSection />
       <FaqSection />
       <EnquirySection sourcePath="/" />

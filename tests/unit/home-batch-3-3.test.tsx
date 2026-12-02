@@ -83,7 +83,7 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     expect(container.querySelector('video')).toBeNull();
   });
 
-  it('renders equal-weight Launch, Grow, Scale situations with shared services', () => {
+  it('renders equal-weight Launch, Grow, Scale situations', () => {
     const { container } = render(<WaysToWorkSection />);
 
     expect(screen.getByText('START WHERE YOU ARE')).toBeInTheDocument();
@@ -105,11 +105,8 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     }
 
     expect(
-      screen.getByText('The stage changes. The services available to you don’t.')
-    ).toBeInTheDocument();
-    for (const service of HOME_WAYS_TO_WORK_CONTENT.services) {
-      expect(screen.getByText(service)).toBeInTheDocument();
-    }
+      screen.queryByText('The stage changes. The services available to you don’t.')
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Not sure where you fit? Tell us what’s on your plate.' })
     ).toHaveAttribute('href', '/contact');

@@ -31,7 +31,7 @@ export const HOME_HERO_CONTENT = {
   },
   secondaryLink: {
     label: 'See how we work',
-    href: '/#how-it-works',
+    href: '/#how-we-do-it',
   },
   supportingLine: 'From the first idea to the final production checks.',
   heroArtifacts: [
@@ -290,7 +290,7 @@ export const HOME_SERVICES_CONTENT = {
   ] satisfies readonly ServiceItem[],
   processLink: {
     label: 'See the process',
-    href: '/#how-it-works',
+    href: '/#how-we-do-it',
   },
 } as const;
 
@@ -560,15 +560,6 @@ export const HOME_WAYS_TO_WORK_CONTENT = {
       ctaLabel: 'Explore Scale',
       href: '/pricing#scale',
     },
-  ],
-  sharedLine: 'The stage changes. The services available to you don’t.',
-  services: [
-    'Market intelligence',
-    'Collection design',
-    'Technical development',
-    'Sampling',
-    'Sourcing',
-    'Production coordination',
   ],
   helpPrompt: {
     label: 'Not sure where you fit? Tell us what’s on your plate.',

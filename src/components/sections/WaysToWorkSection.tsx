@@ -6,9 +6,7 @@ import { MotionReveal } from '@/components/ui/MotionPrimitives';
 import { SectionBand } from '@/components/ui/SectionBand';
 import { HOME_WAYS_TO_WORK_CONTENT } from '@/content/home';
 
-/**
- * Three starting situations, with one shared range of available services.
- */
+/** Three starting situations for visitors to explore. */
 export function WaysToWorkSection() {
   return (
     <SectionBand
@@ -82,25 +80,9 @@ export function WaysToWorkSection() {
           </div>
         </MotionReveal>
 
-        {/* Shared Promise, Scope/Pricing Line & Help Prompt */}
+        {/* Open invitation for visitors who do not fit neatly into a stage. */}
         <MotionReveal delay={0.1}>
-          <div className="space-y-6 border-t border-[var(--border-light)] pt-8">
-            <div className="space-y-3">
-              <p className="text-base font-medium text-[var(--text-on-light)]">
-                {HOME_WAYS_TO_WORK_CONTENT.sharedLine}
-              </p>
-              <ul className="flex flex-wrap gap-2" aria-label="Services available at every stage">
-                {HOME_WAYS_TO_WORK_CONTENT.services.map((service) => (
-                  <li
-                    key={service}
-                    className="rounded-full border border-[var(--border-light)] px-4 py-2 text-sm text-[var(--text-body)]"
-                  >
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          <div className="border-t border-[var(--border-light)] pt-8">
             <ButtonLink
               href={HOME_WAYS_TO_WORK_CONTENT.helpPrompt.href}
               variant="secondary-light"
