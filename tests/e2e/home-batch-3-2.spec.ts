@@ -23,7 +23,7 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
     // Section 07 — Locked 10×4 Comparison Table
     const compareSection = page.locator('#compare');
     await expect(
-      compareSection.getByRole('heading', { level: 2, name: 'See how the support adds up.' })
+      compareSection.getByRole('heading', { level: 2, name: 'Compare your options' })
     ).toBeVisible();
     await expect(compareSection.getByText('10/10')).toBeVisible();
     await expect(compareSection.getByText('6/10')).toBeVisible();

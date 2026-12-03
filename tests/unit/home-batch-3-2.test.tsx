@@ -83,9 +83,9 @@ describe('Phase 3 Batch 3.2 — Homepage Sections 05–08 Copy Fidelity & Behavi
     render(<LockedComparisonTable />);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: 'See how the support adds up.' })
+      screen.getByRole('heading', { level: 2, name: 'Compare your options' })
     ).toBeInTheDocument();
-    expect(screen.getByText(LOCKED_COMPARISON_TABLE.body)).toBeInTheDocument();
+    expect(screen.getByText('MERIDIO VS ALTERNATIVES')).toBeInTheDocument();
 
     const table = screen.getByRole('table');
     const columnHeaders = within(table)

@@ -19,21 +19,14 @@ export function LockedComparisonTable() {
   return (
     <SectionBand id="compare" surface="light" spacing="default" aria-labelledby="compare-heading">
       <Container className="space-y-8 lg:space-y-10">
-        {/* Heading & Intro */}
-        <MotionReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl space-y-3">
-            <Eyebrow>COMPARE YOUR OPTIONS</Eyebrow>
-            <h2
-              id="compare-heading"
-              className="text-display-section font-medium text-[var(--text-on-light)]"
-            >
-              See how the support <span className="font-editorial-italic">adds up.</span>
-            </h2>
-            <p className="text-body-lead text-[var(--text-on-light-muted)]">
-              {LOCKED_COMPARISON_TABLE.body}
-            </p>
-          </div>
-
+        <MotionReveal className="mx-auto max-w-[80rem] space-y-4 text-center">
+          <Eyebrow>MERIDIO VS ALTERNATIVES</Eyebrow>
+          <h2
+            id="compare-heading"
+            className="text-[clamp(2rem,4.7vw,4.75rem)] leading-[1.22] font-semibold tracking-[-0.045em] text-[var(--text-on-light)]"
+          >
+            {LOCKED_COMPARISON_TABLE.heading}
+          </h2>
         </MotionReveal>
 
         {/* Responsive Scroll Container — Only intentional horizontal scroll on the page */}

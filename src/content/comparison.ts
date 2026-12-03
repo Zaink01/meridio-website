@@ -20,8 +20,7 @@ export interface ComparisonRow {
 }
 
 export const LOCKED_COMPARISON_TABLE = {
-  heading: 'See how the support adds up.',
-  body: 'Look at the whole collection journey, from the first design decisions to dispatch.',
+  heading: 'Compare your options',
   parameterColumnHeader: 'What your brand gets',
   providers: [
     'Meridio team',

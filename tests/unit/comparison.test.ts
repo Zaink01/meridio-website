@@ -2,11 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { LOCKED_COMPARISON_TABLE } from '@/content/comparison';
 
 describe('Locked Comparison Table — character-by-character brief fidelity', () => {
-  it('preserves exact heading, body, and column headers in original order', () => {
-    expect(LOCKED_COMPARISON_TABLE.heading).toBe('See how the support adds up.');
-    expect(LOCKED_COMPARISON_TABLE.body).toBe(
-      'Look at the whole collection journey, from the first design decisions to dispatch.'
-    );
+  it('preserves the heading and column headers in original order', () => {
+    expect(LOCKED_COMPARISON_TABLE.heading).toBe('Compare your options');
     expect(LOCKED_COMPARISON_TABLE.parameterColumnHeader).toBe('What your brand gets');
     expect(LOCKED_COMPARISON_TABLE.providers).toEqual([
       'Meridio team',
