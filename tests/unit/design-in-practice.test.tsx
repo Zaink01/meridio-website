@@ -3,10 +3,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { DesignInPracticeSection } from '@/components/sections/DesignInPracticeSection';
 
 describe('Design in practice section', () => {
-  it('shows the supplied measures and reveals context for each design decision', () => {
+  it('shows the headline without filler copy and reveals the supplied measures', () => {
     const { container } = render(<DesignInPracticeSection />);
 
     expect(container.querySelector('#design-in-practice')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /the right design is only right/i })
+    ).toBeInTheDocument();
+    expect(screen.queryByText('BEYOND THE SKETCH')).not.toBeInTheDocument();
+    expect(screen.queryByText(/hover, tap or focus/i)).not.toBeInTheDocument();
     for (const [label, value] of [
       [/^20\+ vetted/i, '20+'],
       [/^26% increase/i, '26%'],
@@ -18,11 +23,6 @@ describe('Design in practice section', () => {
       expect(screen.getByText(value)).toBeInTheDocument();
       fireEvent.mouseLeave(measure);
     }
-
-    const source = screen.getByRole('button', { name: /^source:/i });
-    fireEvent.mouseEnter(source);
-    expect(source).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getAllByText(/right fabric has to be available/i).length).toBeGreaterThan(0);
 
     const leadTime = screen.getByRole('button', {
       name: /^45% reduction in production lead time/i,
