@@ -1,9 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { DesignInPracticeSection } from '@/components/sections/DesignInPracticeSection';
 
 describe('Design in practice section', () => {
-  it('reveals the design decision text and measures without filler copy', () => {
+  beforeAll(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  });
+
+  it('shows each measure immediately and activates its fluid surface on focus', () => {
     const { container } = render(<DesignInPracticeSection />);
 
     expect(container.querySelector('#design-in-practice')).toBeInTheDocument();
@@ -27,11 +31,11 @@ describe('Design in practice section', () => {
       [/^45% reduction/i, '45%'],
     ] as const) {
       const measure = screen.getByRole('button', { name: label });
-      fireEvent.mouseEnter(measure);
-      expect(measure).toHaveAttribute('aria-pressed', 'true');
       expect(screen.getByText(value)).toBeInTheDocument();
-      fireEvent.mouseLeave(measure);
+      expect(measure).toHaveAttribute('aria-pressed', 'false');
     }
+
+    expect(screen.queryByText('People who can make it.')).not.toBeInTheDocument();
 
     const leadTime = screen.getByRole('button', {
       name: /^45% reduction in production lead time/i,

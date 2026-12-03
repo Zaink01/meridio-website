@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ReceiptText, Shirt, SwatchBook } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionBand } from '@/components/ui/SectionBand';
+import { FluidMeasureTile, measurePalettes } from './FluidMeasureTile';
 
 const designDecisions = [
   {
@@ -33,35 +34,27 @@ const designDecisions = [
 const measures = [
   {
     id: 'partners',
-    name: 'Manufacturing network',
-    prompt: 'People who can make it.',
     value: '20+',
     label: 'vetted manufacturing partners globally',
-    context: 'The right partner depends on the product, capacity, minimums and timeline.',
+    palette: measurePalettes.partners,
   },
   {
     id: 'sell-through',
-    name: 'Market intelligence',
-    prompt: 'Decisions backed by data.',
     value: '26%',
     label: 'increase in sell-through rate for brands using market intelligence and forecasting',
-    context: 'A sharper read on the customer informs which styles make the range.',
+    palette: measurePalettes.intelligence,
   },
   {
     id: 'fob',
-    name: 'FOB',
-    prompt: 'Costing that adds up.',
     value: '32%',
     label: 'reduction in FOB',
-    context: 'Costing choices are reviewed alongside materials, construction and supplier quotes.',
+    palette: measurePalettes.fob,
   },
   {
     id: 'lead-time',
-    name: 'Production lead time',
-    prompt: 'Keep things moving.',
     value: '45%',
     label: 'reduction in production lead time',
-    context: 'Clear handovers and close follow-up help keep the production calendar moving.',
+    palette: measurePalettes.leadTime,
   },
 ] as const;
 
@@ -153,49 +146,22 @@ export function DesignInPracticeSection() {
           </h2>
         </div>
 
-        <div className="grid overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-elevated)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-elevated)] sm:grid-cols-2 xl:grid-cols-4">
           {measures.map((measure) => {
             const active = activeMeasure === measure.id;
             return (
-              <button
+              <FluidMeasureTile
                 key={measure.id}
-                type="button"
-                aria-label={`${measure.value} ${measure.label}. ${measure.context}`}
-                aria-pressed={active}
-                onMouseEnter={() => setHoveredMeasure(measure.id)}
-                onMouseLeave={() => setHoveredMeasure(null)}
-                onFocus={() => setHoveredMeasure(measure.id)}
-                onBlur={() => setHoveredMeasure(null)}
-                onClick={() => setSelectedMeasure(measure.id)}
-                className="relative min-h-44 cursor-pointer overflow-hidden border-b border-[var(--border-light)] p-6 text-left transition-colors duration-300 last:border-b-0 hover:bg-[var(--surface-sand)] focus-visible:bg-[var(--surface-sand)] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--text-on-light)] sm:border-r sm:even:border-r-0 lg:border-b-0 lg:even:border-r lg:last:border-r-0"
-              >
-                <span className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--text-on-light-muted)]">
-                  {measure.name}
-                </span>
-                <span className="relative mt-3 block h-27">
-                  <motion.span
-                    aria-hidden={active}
-                    animate={{ opacity: active ? 0 : 1, y: active && !reduceMotion ? -24 : 0 }}
-                    transition={transition}
-                    className="absolute inset-0 flex items-center text-lg font-medium text-[var(--text-on-light)]"
-                  >
-                    <span>{measure.prompt}</span>
-                  </motion.span>
-                  <motion.span
-                    aria-hidden={!active}
-                    animate={{ opacity: active ? 1 : 0, y: active || reduceMotion ? 0 : 24 }}
-                    transition={transition}
-                    className="absolute inset-0 flex flex-col justify-center"
-                  >
-                    <span className="block text-[clamp(2.5rem,3.5vw,3.5rem)] leading-none font-medium tracking-[-0.04em] text-[var(--text-on-light)]">
-                      {measure.value}
-                    </span>
-                    <span className="mt-2 block text-sm leading-snug text-[var(--text-body)]">
-                      {measure.label}
-                    </span>
-                  </motion.span>
-                </span>
-              </button>
+                value={measure.value}
+                label={measure.label}
+                palette={measure.palette}
+                active={active}
+                onEnter={() => setHoveredMeasure(measure.id)}
+                onLeave={() => setHoveredMeasure(null)}
+                onToggle={() =>
+                  setSelectedMeasure(selectedMeasure === measure.id ? null : measure.id)
+                }
+              />
             );
           })}
         </div>
