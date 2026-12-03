@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, ReceiptText, Shirt, SwatchBook } from 'lucide-react';
+import { ReceiptText, Shirt, SwatchBook } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionBand } from '@/components/ui/SectionBand';
 
@@ -102,10 +102,6 @@ export function DesignInPracticeSection() {
             <Icon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.7} />
           </span>
           {decision.word}
-          <ArrowUpRight
-            aria-hidden="true"
-            className={`hidden h-4 w-4 shrink-0 transition-transform duration-300 sm:block ${active ? 'translate-x-0.5 -translate-y-0.5' : ''}`}
-          />
         </motion.button>
       </span>
     );
@@ -163,7 +159,7 @@ export function DesignInPracticeSection() {
                 onFocus={() => setHoveredMeasure(measure.id)}
                 onBlur={() => setHoveredMeasure(null)}
                 onClick={() => setSelectedMeasure(measure.id)}
-                className="group relative min-h-44 cursor-pointer overflow-hidden border-b border-[var(--border-light)] p-6 text-left transition-colors duration-300 last:border-b-0 hover:bg-[var(--surface-sand)] focus-visible:bg-[var(--surface-sand)] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--text-on-light)] sm:border-r sm:even:border-r-0 lg:border-b-0 lg:even:border-r lg:last:border-r-0"
+                className="relative min-h-44 cursor-pointer overflow-hidden border-b border-[var(--border-light)] p-6 text-left transition-colors duration-300 last:border-b-0 hover:bg-[var(--surface-sand)] focus-visible:bg-[var(--surface-sand)] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--text-on-light)] sm:border-r sm:even:border-r-0 lg:border-b-0 lg:even:border-r lg:last:border-r-0"
               >
                 <span className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--text-on-light-muted)]">
                   {measure.name}
@@ -173,13 +169,9 @@ export function DesignInPracticeSection() {
                     aria-hidden={active}
                     animate={{ opacity: active ? 0 : 1, y: active && !reduceMotion ? -24 : 0 }}
                     transition={transition}
-                    className="absolute inset-0 flex items-center justify-between gap-3 text-lg font-medium text-[var(--text-on-light)]"
+                    className="absolute inset-0 flex items-center text-lg font-medium text-[var(--text-on-light)]"
                   >
                     <span>{measure.prompt}</span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
                   </motion.span>
                   <motion.span
                     aria-hidden={!active}
