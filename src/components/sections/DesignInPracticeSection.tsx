@@ -91,17 +91,25 @@ export function DesignInPracticeSection() {
           onFocus={() => setHoveredWord(id)}
           onBlur={() => setHoveredWord(null)}
           onClick={() => setSelectedWord(selectedWord === id ? null : id)}
-          whileHover={reduceMotion ? undefined : { y: -3, scale: 1.035 }}
-          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-          transition={transition}
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-full border bg-[var(--surface-elevated)] py-1 pr-4 pl-1 align-baseline text-[0.73em] font-medium leading-none shadow-[0_2px_10px_rgba(16,24,40,0.035)] transition-[border-color,box-shadow,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-on-light)] sm:gap-3 sm:pr-5 ${active ? 'border-[var(--border-strong)] shadow-[0_10px_24px_rgba(16,24,40,0.12)]' : 'border-[var(--border-light)] hover:border-[var(--border-strong)] hover:shadow-[0_10px_24px_rgba(16,24,40,0.1)]'}`}
+          onPointerMove={(event) => {
+            if (reduceMotion || event.pointerType === 'touch') return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty('--glass-x', `${event.clientX - bounds.left}px`);
+            event.currentTarget.style.setProperty('--glass-y', `${event.clientY - bounds.top}px`);
+          }}
+          whileHover={reduceMotion ? undefined : { y: -4, scale: 1.045 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.975 }}
+          transition={
+            reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 330, damping: 23 }
+          }
+          className={`meridio-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full py-1 pr-4 pl-1 align-baseline text-[0.73em] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-on-light)] sm:gap-3 sm:pr-5 ${active ? 'meridio-glass-pill-active' : ''}`}
         >
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12 ${decision.iconSurface}`}
+            className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_1px_3px_rgba(29,42,59,0.08)] sm:h-12 sm:w-12 ${decision.iconSurface}`}
           >
             <Icon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.7} />
           </span>
-          {decision.word}
+          <span className="relative z-10">{decision.word}</span>
         </motion.button>
       </span>
     );
