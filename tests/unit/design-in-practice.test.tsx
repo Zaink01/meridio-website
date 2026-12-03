@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { DesignInPracticeSection } from '@/components/sections/DesignInPracticeSection';
 
 describe('Design in practice section', () => {
-  it('shows the headline without filler copy and reveals the supplied measures', () => {
+  it('reveals the design decision text and measures without filler copy', () => {
     const { container } = render(<DesignInPracticeSection />);
 
     expect(container.querySelector('#design-in-practice')).toBeInTheDocument();
@@ -12,6 +12,14 @@ describe('Design in practice section', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('BEYOND THE SKETCH')).not.toBeInTheDocument();
     expect(screen.queryByText(/hover, tap or focus/i)).not.toBeInTheDocument();
+    const source = screen.getByRole('button', { name: 'source' });
+    fireEvent.mouseEnter(source);
+    expect(source).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('tooltip')).toHaveTextContent(/right fabric has to be available/i);
+    fireEvent.click(source);
+    fireEvent.mouseLeave(source);
+    expect(source).toHaveAttribute('aria-expanded', 'true');
+
     for (const [label, value] of [
       [/^20\+ vetted/i, '20+'],
       [/^26% increase/i, '26%'],
@@ -20,6 +28,7 @@ describe('Design in practice section', () => {
     ] as const) {
       const measure = screen.getByRole('button', { name: label });
       fireEvent.mouseEnter(measure);
+      expect(measure).toHaveAttribute('aria-pressed', 'true');
       expect(screen.getByText(value)).toBeInTheDocument();
       fireEvent.mouseLeave(measure);
     }
