@@ -1,5 +1,6 @@
 import { LockedComparisonTable } from '@/components/comparison/LockedComparisonTable';
 import { ChallengeSection } from '@/components/sections/ChallengeSection';
+import { DesignInPracticeSection } from '@/components/sections/DesignInPracticeSection';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroShowcase } from '@/components/sections/HeroShowcase';
@@ -16,6 +17,7 @@ export default function HomePage() {
       <ChallengeSection />
       <MeridioStudioGameSection />
       <HowWeDoItSection />
+      <DesignInPracticeSection />
       <LockedComparisonTable />
       <WaysToWorkSection />
       <ResourcesPreviewSection />

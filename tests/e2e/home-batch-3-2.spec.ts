@@ -14,7 +14,8 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
     // Sections 05–06 have been removed from the homepage.
     await expect(page.locator('#services')).toHaveCount(0);
     await expect(page.locator('#studio-work')).toHaveCount(0);
-    await expect(page.locator('#how-we-do-it + #compare')).toHaveCount(1);
+    await expect(page.locator('#how-we-do-it + #design-in-practice')).toHaveCount(1);
+    await expect(page.locator('#design-in-practice + #compare')).toHaveCount(1);
     await expect(page.locator('#compare + #ways-to-work')).toHaveCount(1);
     await expect(page.locator('#ways-to-work + #resources-preview')).toHaveCount(1);
     await expect(page.locator('#dedicated-team')).toHaveCount(0);
