@@ -86,13 +86,13 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
   it('renders equal-weight Launch, Grow, Scale situations', () => {
     const { container } = render(<WaysToWorkSection />);
 
-    expect(screen.getByText('START WHERE YOU ARE')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Wherever you are, we can meet you there.',
+        name: 'Start where you are',
       })
     ).toBeInTheDocument();
+    expect(screen.queryByText(/First collection, a growing brand/i)).not.toBeInTheDocument();
 
     for (const stage of HOME_WAYS_TO_WORK_CONTENT.stages) {
       expect(screen.getByRole('heading', { level: 3, name: stage.name })).toBeInTheDocument();

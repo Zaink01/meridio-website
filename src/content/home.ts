@@ -530,11 +530,7 @@ export const HOME_TEAM_STUDIO_CONTENT = {
 } as const;
 
 export const HOME_WAYS_TO_WORK_CONTENT = {
-  eyebrow: 'START WHERE YOU ARE',
-  headingStem: 'Wherever you are,',
-  headingEmphasis: 'we can meet you there.',
-  headingFull: 'Wherever you are, we can meet you there.',
-  body: 'First collection, a growing brand, or more ranges in motion—we’ll shape the support around what needs doing.',
+  heading: 'Start where you are',
   stages: [
     {
       id: 'launch',
