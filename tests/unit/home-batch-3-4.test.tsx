@@ -60,9 +60,11 @@ describe('Phase 3 Batch 3.4 — Section 13 (Resources Preview) & Section 14 (FAQ
   });
 
   it('renders all 10 approved FAQ questions verbatim and toggles accessible accordion answers', () => {
-    render(<FaqSection />);
+    const { container } = render(<FaqSection />);
 
-    expect(screen.getByText('A FEW THINGS YOU MIGHT BE WONDERING')).toBeInTheDocument();
+    expect(container.querySelector('#faq')).toHaveAttribute('data-surface', 'light');
+    expect(screen.queryByText('A FEW THINGS YOU MIGHT BE WONDERING')).not.toBeInTheDocument();
+
     expect(
       screen.getByRole('heading', { level: 2, name: 'Let’s clear those up.' })
     ).toBeInTheDocument();

@@ -8,9 +8,6 @@ import type { AccordionEntry } from '@/components/ui/Accordion';
  */
 
 export const HOME_FAQ_CONTENT = {
-  eyebrow: 'A FEW THINGS YOU MIGHT BE WONDERING',
-  headingStem: 'Let’s clear',
-  headingEmphasis: 'those up.',
   headingFull: 'Let’s clear those up.',
   items: [
     {
