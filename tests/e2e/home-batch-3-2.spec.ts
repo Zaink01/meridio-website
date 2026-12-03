@@ -29,7 +29,7 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
     await expect(compareSection.getByText('6/10')).toBeVisible();
 
     if (isMobile) {
-      await expect(compareSection.getByText(/Swipe to compare providers/i)).toBeVisible();
+      await expect(compareSection.getByText(/Swipe to compare providers/i)).toHaveCount(0);
       const tableRegion = compareSection.getByRole('region');
       const isInternallyScrollable = await tableRegion.evaluate(
         (el) => el.scrollWidth > el.clientWidth

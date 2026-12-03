@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { MotionReveal } from '@/components/ui/MotionPrimitives';
@@ -14,7 +13,7 @@ import { cn } from '@/lib/cn';
  * - Original column order (4 providers — NEVER transposed)
  * - Exact ✓ / ✕ marks, coverage scores (10/10, 4/10, 6/10, 4/10), and caveats
  * - Strong Meridio column highlight with neutral sibling columns
- * - Sticky parameter column + horizontal scroll with swipe cue on mobile
+ * - Sticky parameter column + horizontal scroll on mobile
  */
 export function LockedComparisonTable() {
   return (
@@ -35,11 +34,6 @@ export function LockedComparisonTable() {
             </p>
           </div>
 
-          {/* Mobile Horizontal Scroll Swipe Cue */}
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-on-light-muted)] lg:hidden">
-            <span>Swipe to compare providers</span>
-            <ArrowRight aria-hidden="true" strokeWidth={1.5} className="h-3.5 w-3.5" />
-          </p>
         </MotionReveal>
 
         {/* Responsive Scroll Container — Only intentional horizontal scroll on the page */}
