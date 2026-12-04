@@ -113,24 +113,18 @@ export function LockedComparisonTable() {
               ))}
 
               {/* Coverage Score Row */}
-              <tr className="border-t-2 border-[var(--border-light)] bg-[var(--surface-sand)]/55">
+              <tr className="border-t-2 border-[var(--border-light)] bg-[linear-gradient(100deg,#3189f3,#64a7f5)] text-white">
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 border-r border-[var(--border-light)] bg-[var(--surface-sand)] px-4 py-4 text-sm font-semibold text-[var(--text-on-light)] shadow-[4px_0_12px_-6px_rgba(22,20,19,0.1)] sm:px-5 lg:static lg:shadow-none"
+                  className="sticky left-0 z-10 border-r border-white/30 bg-[#3189f3] px-4 py-4 text-sm font-semibold shadow-[4px_0_12px_-6px_rgba(22,20,19,0.1)] sm:px-5 lg:static lg:bg-transparent lg:shadow-none"
                 >
                   {LOCKED_COMPARISON_TABLE.coverageScoreLabel}
                 </th>
                 {LOCKED_COMPARISON_TABLE.coverageScores.map((score, colIdx) => {
-                  const isMeridio = colIdx === 0;
                   return (
                     <td
                       key={`score-${colIdx}`}
-                      className={cn(
-                        'px-4 py-4 text-center font-mono text-base font-semibold sm:px-5',
-                        isMeridio
-                          ? cn('text-white', meridioGradient)
-                          : 'text-[var(--text-on-light)]'
-                      )}
+                      className="px-4 py-4 text-center font-mono text-base font-semibold sm:px-5"
                     >
                       {score}
                     </td>
