@@ -5,6 +5,8 @@ import { SectionBand } from '@/components/ui/SectionBand';
 import { LOCKED_COMPARISON_TABLE } from '@/content/comparison';
 import { cn } from '@/lib/cn';
 
+const meridioGradient = 'bg-[linear-gradient(100deg,#3189f3,#64a7f5)]';
+
 /**
  * Section 07 — Compare your options (LOCKED 10×4 EDITORIAL TABLE).
  *
@@ -54,7 +56,10 @@ export function LockedComparisonTable() {
                       className={cn(
                         'w-[18%] px-4 py-5 text-center text-sm align-bottom sm:px-5',
                         isMeridio
-                          ? 'border-t-[3px] border-t-[var(--accent-primary)] bg-[var(--accent-tint)] font-semibold text-[var(--text-on-light)]'
+                          ? cn(
+                              'border-t-[3px] border-t-[var(--accent-primary)] font-semibold text-white',
+                              meridioGradient
+                            )
                           : 'font-medium text-[var(--text-on-light)]'
                       )}
                     >
@@ -86,15 +91,17 @@ export function LockedComparisonTable() {
                         aria-label={`${LOCKED_COMPARISON_TABLE.providers[colIdx]}: ${isIncluded ? 'Included' : 'Not included'}`}
                         className={cn(
                           'px-4 py-4 text-center text-base sm:px-5',
-                          isMeridio && 'bg-[var(--accent-tint)]/80'
+                          isMeridio && meridioGradient
                         )}
                       >
                         <span
                           className={cn(
                             'inline-flex h-7 w-7 items-center justify-center rounded-full font-sans text-sm font-semibold',
-                            isIncluded
-                              ? 'text-[var(--status-check)]'
-                              : 'text-[var(--text-on-light-muted)]/70'
+                            isIncluded && isMeridio
+                              ? 'bg-white/90 text-[#9a4a22]'
+                              : isIncluded
+                                ? 'text-[#9a4a22]'
+                                : 'text-[var(--text-on-light-muted)]/70'
                           )}
                         >
                           {mark}
@@ -121,7 +128,7 @@ export function LockedComparisonTable() {
                       className={cn(
                         'px-4 py-4 text-center font-mono text-base font-semibold sm:px-5',
                         isMeridio
-                          ? 'bg-[var(--accent-tint)] text-[var(--text-on-light)]'
+                          ? cn('text-white', meridioGradient)
                           : 'text-[var(--text-on-light)]'
                       )}
                     >
@@ -147,7 +154,7 @@ export function LockedComparisonTable() {
                       className={cn(
                         'px-4 py-5 text-[0.8125rem] leading-relaxed sm:px-5',
                         isMeridio
-                          ? 'bg-[var(--accent-tint)]/75 text-[var(--text-on-light)]'
+                          ? cn('text-white', meridioGradient)
                           : 'text-[var(--text-on-light-muted)]'
                       )}
                     >
