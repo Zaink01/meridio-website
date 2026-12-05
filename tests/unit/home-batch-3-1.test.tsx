@@ -131,6 +131,8 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       'data-image-ratio',
       String(4 / 3)
     );
+    expect(screen.getByRole('button', { name: 'Previous step' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next step' })).toBeInTheDocument();
     const accessibleSteps = container.querySelector('#how-we-do-it ul');
     for (const { title, subtitle } of HOW_WE_DO_IT_STEPS) {
       expect(accessibleSteps).toHaveTextContent(`${title} ${subtitle}`);

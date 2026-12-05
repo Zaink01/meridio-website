@@ -9,41 +9,41 @@ export const HOW_WE_DO_IT_STEPS = [
     title: 'Read the room.',
     subtitle:
       'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
-    image: '/images/concepts/service-market-intelligence.svg',
+    image: '/images/concepts/service-market-intelligence.png',
     alt: 'Studio concept showing market signals and competitor analysis informing a collection',
   },
   {
     title: 'Give the idea shape.',
     subtitle:
       'Collection strategy, design, colours and materials, built around your brand and target price.',
-    image: '/images/concepts/showcase-range-architecture.svg',
+    image: '/images/concepts/showcase-range-architecture.png',
     alt: 'Studio concept range palette and assortment planning board',
   },
   {
     title: 'Work out the details.',
     subtitle:
       'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
-    image: '/images/concepts/showcase-tech-spec.svg',
+    image: '/images/concepts/showcase-tech-spec.png',
     alt: 'Studio concept garment specification with construction details and review notes',
   },
   {
     title: 'Find the right fit.',
     subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
-    image: '/images/concepts/showcase-sourcing-comparison.svg',
+    image: '/images/concepts/showcase-sourcing-comparison.png',
     alt: 'Studio concept supplier quote comparison with lead times and factory checks',
   },
   {
     title: 'Stay on the floor.',
     subtitle:
       'Coordinate production, follow up with suppliers and check quality against approved standards.',
-    image: '/images/concepts/showcase-fit-review.svg',
+    image: '/images/concepts/showcase-fit-review.png',
     alt: 'Studio concept fit and quality review log with observations and revisions',
   },
   {
     title: 'Get it out the door.',
     subtitle:
       'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
-    image: '/images/concepts/service-production-tracker.svg',
+    image: '/images/concepts/service-production-tracker.png',
     alt: 'Studio concept production schedule tracking final approvals and dispatch',
   },
 ] as const;

@@ -1,6 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export type ArcItem = {
   /** The picture. */
@@ -39,6 +46,12 @@ type Props = {
 };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+function moveGlassHighlight(event: ReactPointerEvent<HTMLButtonElement>) {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--glass-x', `${event.clientX - bounds.left}px`);
+  event.currentTarget.style.setProperty('--glass-y', `${event.clientY - bounds.top}px`);
+}
 
 const VERT = `#version 300 es
 in vec2 aPos;
@@ -139,6 +152,7 @@ export function ArcGallery({
 }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const stepRef = useRef<(direction: number) => void>(() => {});
   const [ready, setReady] = useState(false);
   const settings = useRef({ curve, split, parallax });
   useEffect(() => {
@@ -219,11 +233,29 @@ export function ArcGallery({
     });
     const textures = items.map(() => gl.createTexture()!);
     const photos = items.map(() => gl.createTexture()!);
+    photos.forEach((texture) => {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        1,
+        1,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        new Uint8Array([237, 231, 221, 255])
+      );
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    });
     // Set on cleanup, so late image loads from an unmounted run never write into textures that are gone.
     let disposed = false;
     const upload = (i: number) => {
       const img = pictures[i]!;
       if (disposed || !img.complete || !img.naturalWidth) return;
+      gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, photos[i]!);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -273,6 +305,7 @@ export function ArcGallery({
         }
         if (line) g.fillText(line, 0, y);
       }
+      gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, textures[i]!);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -453,6 +486,11 @@ export function ArcGallery({
       then = performance.now();
       raf = requestAnimationFrame(frame);
     };
+    stepRef.current = (direction) => {
+      drag.vel = 0;
+      drag.off += direction;
+      wake();
+    };
     const io = new IntersectionObserver(
       ([e]) => {
         visible = !!e?.isIntersecting;
@@ -472,21 +510,29 @@ export function ArcGallery({
       return fn;
     });
     // The reveal starts once the pictures and the type are ready, so nothing pops in half drawn.
-    Promise.all([
-      document.fonts.ready,
-      ...pictures.map((img) => img.decode().catch(() => undefined)),
-    ]).then(() => {
+    Promise.all(
+      pictures.map((img) =>
+        img
+          .decode()
+          .then(() => true)
+          .catch(() => false)
+      )
+    ).then((loaded) => {
       if (disposed) return;
-      paintAll();
-      items.forEach((_, i) => upload(i));
-      born = performance.now();
-      wake();
-      window.setTimeout(
-        () => {
-          if (!disposed) setReady(true);
-        },
-        reduced ? 0 : 1450
-      );
+      if (loaded.some((ok) => !ok)) return;
+      document.fonts.ready.then(() => {
+        if (disposed) return;
+        paintAll();
+        items.forEach((_, i) => upload(i));
+        born = performance.now();
+        wake();
+        window.setTimeout(
+          () => {
+            if (!disposed) setReady(true);
+          },
+          reduced ? 0 : 1450
+        );
+      });
     });
     born = Infinity;
     let timer = 0;
@@ -517,6 +563,7 @@ export function ArcGallery({
       wake();
     };
     const onDown = (e: PointerEvent) => {
+      if ((e.target as HTMLElement).closest('[data-gallery-controls]')) return;
       if (reduced || e.button !== 0) return;
       drag.down = true;
       drag.id = e.pointerId;
@@ -576,9 +623,7 @@ export function ArcGallery({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      drag.vel = 0;
-      drag.off += e.key === 'ArrowRight' ? 1 : -1;
-      wake();
+      stepRef.current(e.key === 'ArrowRight' ? 1 : -1);
     };
     pane.addEventListener('wheel', onWheel, { passive: true });
     pane.addEventListener('keydown', onKeyDown);
@@ -591,6 +636,7 @@ export function ArcGallery({
     el.addEventListener('click', onClick);
     return () => {
       disposed = true;
+      stepRef.current = () => {};
       pictures.forEach((img, i) => img.removeEventListener('load', loaders[i]!));
       cancelAnimationFrame(raf);
       io.disconnect();
@@ -646,6 +692,29 @@ export function ArcGallery({
             ))}
         </div>
         <canvas ref={canvas} className="absolute inset-0 z-[2] h-full w-full" aria-hidden="true" />
+        <div
+          data-gallery-controls
+          className="absolute inset-x-0 bottom-6 z-20 flex justify-center gap-4 sm:bottom-9"
+        >
+          <button
+            type="button"
+            aria-label="Previous step"
+            className="arc-gallery-nav grid h-16 w-16 place-items-center rounded-full text-white sm:h-[4.5rem] sm:w-[4.5rem]"
+            onClick={() => stepRef.current(-1)}
+            onPointerMove={moveGlassHighlight}
+          >
+            <ChevronLeft aria-hidden="true" className="relative z-10 h-8 w-8" strokeWidth={2.8} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next step"
+            className="arc-gallery-nav grid h-16 w-16 place-items-center rounded-full text-white sm:h-[4.5rem] sm:w-[4.5rem]"
+            onClick={() => stepRef.current(1)}
+            onPointerMove={moveGlassHighlight}
+          >
+            <ChevronRight aria-hidden="true" className="relative z-10 h-8 w-8" strokeWidth={2.8} />
+          </button>
+        </div>
         {cursor && (
           <div
             data-cursor
