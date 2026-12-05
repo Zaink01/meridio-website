@@ -140,6 +140,31 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     canvasContext.mockRestore();
   });
 
+  it('opens the first step video with play and pause controls but no timeline', () => {
+    const canvasContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    try {
+      render(<HowWeDoItSection />);
+      fireEvent.click(screen.getByRole('button', { name: 'Expand Read the room. video' }));
+      const dialog = screen.getByRole('dialog', { name: 'Read the room. video' });
+      const video = dialog.querySelector('video');
+      expect(video).toHaveAttribute('src', '/videos/step-01-will-it-sell.mp4');
+      expect(video).toHaveAttribute('poster', '/videos/step-01-poster.jpg');
+      expect(video).not.toHaveAttribute('controls');
+      expect(play).toHaveBeenCalled();
+      fireEvent.play(video!);
+      fireEvent.click(screen.getByRole('button', { name: 'Pause video' }));
+      expect(pause).toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: 'Close video' }));
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    } finally {
+      canvasContext.mockRestore();
+      play.mockRestore();
+      pause.mockRestore();
+    }
+  });
+
   it('renders Section 03 Dedicated Team with exact brief copy and both situations without the pod card', () => {
     render(<DedicatedTeam />);
 

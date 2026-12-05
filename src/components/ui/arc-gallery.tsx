@@ -7,7 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
 export type ArcItem = {
   /** The picture. */
@@ -18,6 +18,8 @@ export type ArcItem = {
   caption?: string;
   /** Where the panel links to, if anywhere. */
   href?: string;
+  /** Optional video opened from this panel. */
+  video?: string;
 };
 
 type Props = {
@@ -152,12 +154,54 @@ export function ArcGallery({
 }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const stepRef = useRef<(direction: number) => void>(() => {});
   const [ready, setReady] = useState(false);
+  const [activeVideo, setActiveVideo] = useState<ArcItem | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const settings = useRef({ curve, split, parallax });
   useEffect(() => {
     settings.current = { curve, split, parallax };
   });
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      videoRef.current?.pause();
+      setActiveVideo(null);
+      setIsPlaying(false);
+    };
+    window.addEventListener('keydown', onEscape);
+    void videoRef.current?.play().catch(() => setIsPlaying(false));
+    return () => {
+      window.removeEventListener('keydown', onEscape);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [activeVideo]);
+
+  const closeVideo = () => {
+    videoRef.current?.pause();
+    setActiveVideo(null);
+    setIsPlaying(false);
+  };
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!isPlaying) {
+      if (video.ended) video.currentTime = 0;
+      void video.play().catch(() => setIsPlaying(false));
+    } else {
+      video.pause();
+    }
+  };
 
   useEffect(() => {
     const pane = panel.current!;
@@ -449,6 +493,8 @@ export function ArcGallery({
 
       // The round button eases after the pointer and grows in over a picture.
       if (dot) {
+        const cursorLabel = dot.querySelector<HTMLElement>('[data-cursor-label]');
+        if (cursorLabel) cursorLabel.textContent = items[hovered]?.video ? 'Expand' : 'Step';
         const k = 1 - Math.exp(-dt * 10);
         ptr.x += (ptr.tx - ptr.x) * k;
         ptr.y += (ptr.ty - ptr.y) * k;
@@ -461,7 +507,8 @@ export function ArcGallery({
         ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
         dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
       }
-      el.style.cursor = hovered >= 0 && items[hovered]?.href ? 'pointer' : '';
+      el.style.cursor =
+        hovered >= 0 && (items[hovered]?.href || items[hovered]?.video) ? 'pointer' : '';
 
       // Rest once the reveal is done and the strip, the swell and the cursor have all settled, or when off screen; the
       // wheel, the pointer or a resize wakes it.
@@ -608,7 +655,12 @@ export function ArcGallery({
         );
         if (hit) at = hit.i;
       }
-      const href = at >= 0 ? items[at]?.href : undefined;
+      const item = at >= 0 ? items[at] : undefined;
+      if (item?.video) {
+        setActiveVideo(item);
+        return;
+      }
+      const href = item?.href;
       if (href) window.location.assign(href);
     };
     // The wheel or trackpad over the section moves the strip, either way, without end.
@@ -621,6 +673,15 @@ export function ArcGallery({
       wake();
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        const index = ((Math.round(pos.x) % n) + n) % n;
+        const item = items[index];
+        if (item?.video) {
+          e.preventDefault();
+          setActiveVideo(item);
+        }
+        return;
+      }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       stepRef.current(e.key === 'ArrowRight' ? 1 : -1);
@@ -725,6 +786,18 @@ export function ArcGallery({
             {cursor}
           </div>
         )}
+        {items
+          .filter((item) => item.video)
+          .map((item) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => setActiveVideo(item)}
+              className="absolute top-4 -left-[9999px] z-30 rounded-full bg-[#181d26] px-4 py-2 text-white focus:left-4"
+            >
+              Expand {item.title} video
+            </button>
+          ))}
         <ul className="sr-only">
           {items.map((it, i) => (
             <li key={i}>
@@ -737,6 +810,57 @@ export function ArcGallery({
           ))}
         </ul>
       </div>
+      {activeVideo?.video && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeVideo.title} video`}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101218]/90 p-3 backdrop-blur-md sm:p-8"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeVideo();
+          }}
+        >
+          <div className="relative w-full max-w-[1120px]">
+            <button
+              ref={closeButtonRef}
+              type="button"
+              aria-label="Close video"
+              onClick={closeVideo}
+              className="absolute top-3 right-3 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-[#181d26]/80 text-white backdrop-blur-lg transition-colors hover:bg-[#181d26] focus-visible:outline-white"
+            >
+              <X aria-hidden="true" className="h-5 w-5" />
+            </button>
+            <video
+              ref={videoRef}
+              src={activeVideo.video}
+              poster={activeVideo.image}
+              aria-label={activeVideo.title}
+              className="block max-h-[82dvh] w-full rounded-2xl bg-[#101218] object-contain shadow-2xl"
+              autoPlay
+              muted
+              playsInline
+              preload="metadata"
+              controls={false}
+              disablePictureInPicture
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onEnded={() => setIsPlaying(false)}
+            />
+            <button
+              type="button"
+              aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              onClick={togglePlayback}
+              className="absolute bottom-4 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full border border-white/30 bg-[#181d26]/80 text-white backdrop-blur-lg transition-transform hover:scale-105 focus-visible:outline-white"
+            >
+              {isPlaying ? (
+                <Pause aria-hidden="true" className="h-6 w-6" fill="currentColor" />
+              ) : (
+                <Play aria-hidden="true" className="h-6 w-6" fill="currentColor" />
+              )}
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

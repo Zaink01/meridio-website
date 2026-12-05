@@ -9,8 +9,9 @@ export const HOW_WE_DO_IT_STEPS = [
     title: 'Read the room.',
     subtitle:
       'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
-    image: '/images/concepts/service-market-intelligence.png',
-    alt: 'Studio concept showing market signals and competitor analysis informing a collection',
+    image: '/videos/step-01-poster.jpg',
+    video: '/videos/step-01-will-it-sell.mp4',
+    alt: 'Video thumbnail showing market data and a capsule brief',
   },
   {
     title: 'Give the idea shape.',
@@ -65,6 +66,7 @@ export function HowWeDoItSection() {
           title: step.title,
           caption: step.subtitle,
           image: step.image,
+          video: 'video' in step ? step.video : undefined,
         }))}
         ratio={4 / 3}
         accent="#181d26"
@@ -73,7 +75,7 @@ export function HowWeDoItSection() {
         captionWeight={400}
         cursor={
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#181d26] text-sm font-medium text-white shadow-lg">
-            Step
+            <span data-cursor-label>Step</span>
           </span>
         }
       >
