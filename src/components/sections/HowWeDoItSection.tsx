@@ -1,9 +1,10 @@
-'use client';
-
-import { WorksWheel, type WorksWheelItem } from '@/components/ui/works-wheel';
+import { Host_Grotesk } from 'next/font/google';
+import { ArcGallery } from '@/components/ui/arc-gallery';
 import { SectionBand } from '@/components/ui/SectionBand';
 
-export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
+const hostGrotesk = Host_Grotesk({ subsets: ['latin'], display: 'swap' });
+
+export const HOW_WE_DO_IT_STEPS = [
   {
     title: 'Read the room.',
     subtitle:
@@ -45,26 +46,43 @@ export const HOW_WE_DO_IT_STEPS: readonly WorksWheelItem[] = [
     image: '/images/concepts/service-production-tracker.svg',
     alt: 'Studio concept production schedule tracking final approvals and dispatch',
   },
-];
+] as const;
 
-/** Six-step collection journey, retaining the original interactive wheel. */
+/** Six-step collection journey with 4:3 artwork ready for future video posters. */
 export function HowWeDoItSection() {
   return (
     <SectionBand
       id="how-we-do-it"
-      surface="dark"
+      surface="light"
       spacing="none"
       hairlineTop
       hairlineBottom
       aria-label="How we do it"
-      className="relative"
+      className={hostGrotesk.className}
     >
-      <h2 className="sr-only">How we do it</h2>
-      <WorksWheel
-        items={HOW_WE_DO_IT_STEPS}
-        label="How we do it"
-        stageLabel="Interactive six-step process wheel"
-      />
+      <ArcGallery
+        items={HOW_WE_DO_IT_STEPS.map((step) => ({
+          title: step.title,
+          caption: step.subtitle,
+          image: step.image,
+        }))}
+        ratio={4 / 3}
+        accent="#181d26"
+        ink="#41454d"
+        titleWeight={500}
+        captionWeight={400}
+        cursor={
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#181d26] text-sm font-medium text-white shadow-lg">
+            Step
+          </span>
+        }
+      >
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-[1448px] px-5 pt-[9svh] md:px-8">
+          <h2 className="arc-gallery-heading text-[clamp(2rem,4vw,2.75rem)] leading-[1.09] font-medium tracking-[-0.025em]">
+            How we do it
+          </h2>
+        </div>
+      </ArcGallery>
     </SectionBand>
   );
 }

@@ -65,6 +65,23 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@keyframes arc-gallery-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.arc-gallery-heading {
+  animation: arc-gallery-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-gallery-heading {
+    animation: none;
+  }
+}
+
 /* Accessible high-visibility keyboard focus states (Airtable info-border #458fff) */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--info-border);

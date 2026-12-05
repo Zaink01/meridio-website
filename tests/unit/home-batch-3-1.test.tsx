@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { HOW_WE_DO_IT_STEPS, HowWeDoItSection } from '@/components/sections/HowWeDoItSection';
 import { DedicatedTeam } from '@/components/sections/DedicatedTeam';
@@ -10,6 +10,10 @@ import {
   HOME_HERO_CONTENT,
   HOME_WORKING_BENEFITS_CONTENT,
 } from '@/content/home';
+
+vi.mock('next/font/google', () => ({
+  Host_Grotesk: () => ({ className: 'host-grotesk' }),
+}));
 
 describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Governance', () => {
   it('renders Section 01 Hero with the approved brief copy', () => {
@@ -86,7 +90,7 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     );
   });
 
-  it('renders all six How We Do It steps in the original interactive wheel', () => {
+  it('renders all six How We Do It steps in a white gallery with 4:3 artwork', () => {
     expect(HOW_WE_DO_IT_STEPS.map(({ title, subtitle }) => ({ title, subtitle }))).toEqual([
       {
         title: 'Read the room.',
@@ -119,26 +123,19 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       },
     ]);
 
+    const canvasContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     const { container } = render(<HowWeDoItSection />);
     expect(screen.getByRole('heading', { level: 2, name: 'How we do it' })).toBeInTheDocument();
-
-    for (const { title } of HOW_WE_DO_IT_STEPS) {
-      expect(screen.getByRole('button', { name: title })).toBeInTheDocument();
+    expect(container.querySelector('#how-we-do-it')).toHaveAttribute('data-surface', 'light');
+    expect(screen.getByLabelText('Browse the six steps')).toHaveAttribute(
+      'data-image-ratio',
+      String(4 / 3)
+    );
+    const accessibleSteps = container.querySelector('#how-we-do-it ul');
+    for (const { title, subtitle } of HOW_WE_DO_IT_STEPS) {
+      expect(accessibleSteps).toHaveTextContent(`${title} ${subtitle}`);
     }
-
-    // The ring still opens into a drum and can be reset.
-    const wheelRoot = container.querySelector('[data-mode]');
-    expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
-
-    const lastStep = screen.getByRole('button', { name: 'Get it out the door.' });
-    fireEvent.click(lastStep);
-    expect(wheelRoot).toHaveAttribute('data-mode', 'drum');
-    expect(lastStep).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByText(HOW_WE_DO_IT_STEPS[5]!.subtitle!)).toBeInTheDocument();
-
-    const ringResetBtn = screen.getByRole('button', { name: /Ring view/i });
-    fireEvent.click(ringResetBtn);
-    expect(wheelRoot).toHaveAttribute('data-mode', 'ring');
+    canvasContext.mockRestore();
   });
 
   it('renders Section 03 Dedicated Team with exact brief copy and both situations without the pod card', () => {
