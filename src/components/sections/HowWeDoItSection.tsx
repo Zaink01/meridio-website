@@ -77,8 +77,11 @@ export function HowWeDoItSection() {
           </span>
         }
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-[1448px] px-5 pt-[9svh] md:px-8">
-          <h2 className="arc-gallery-heading text-[clamp(2rem,4vw,2.75rem)] leading-[1.09] font-medium tracking-[-0.025em]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-[80rem] px-5 pt-[9svh] text-center md:px-8">
+          <h2
+            className="arc-gallery-heading text-[clamp(2rem,4.7vw,4.75rem)] leading-[1.22] font-semibold tracking-[-0.045em] text-[var(--text-on-light)]"
+            style={{ fontFamily: 'var(--font-sans)' }}
+          >
             How we do it
           </h2>
         </div>
