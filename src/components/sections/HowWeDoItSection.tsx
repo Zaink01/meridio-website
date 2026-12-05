@@ -17,8 +17,9 @@ export const HOW_WE_DO_IT_STEPS = [
     title: 'Give the idea shape.',
     subtitle:
       'Collection strategy, design, colours and materials, built around your brand and target price.',
-    image: '/images/concepts/showcase-range-architecture.png',
-    alt: 'Studio concept range palette and assortment planning board',
+    image: '/videos/step-02-poster.jpg',
+    video: '/videos/step-02-give-it-shape.mp4',
+    alt: 'Video thumbnail showing a garment sketch and design details',
   },
   {
     title: 'Work out the details.',
