@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { AccordionList } from '@/components/ui/Accordion';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { MotionReveal } from '@/components/ui/MotionPrimitives';
 import { SectionBand } from '@/components/ui/SectionBand';
 
 export const metadata: Metadata = {
@@ -15,67 +17,44 @@ const startingPoints = [
   {
     id: 'launch',
     name: 'Launch',
-    question: 'Working on your first collection?',
+    question: 'Making your first collection?',
     description:
-      'You may be starting with references, a few designs or a clear idea of the customer. We help turn that starting point into a workable brief and a path through development.',
-    example: 'A first range needs direction, technical detail, samples and a plan for making it.',
+      'You might have references, a few designs or just a clear idea of your customer. We turn that into a workable brief and a clear path to production.',
+    bestFor: 'A first range that needs direction, technical detail, samples and a plan for making it.',
   },
   {
     id: 'grow',
     name: 'Grow',
-    question: 'Already moving, but running out of hands?',
+    question: 'Selling, but short on hands?',
     description:
-      'Your brand and creative direction are yours. We look at what your team has in place, where work is getting stuck and where extra specialist support would help.',
-    example: 'An existing team needs help with development, fittings or supplier follow-up.',
+      'Your brand and creative direction stay yours. We see what your team has, where things get stuck, and add the specialist help you’re missing.',
+    bestFor: 'An in-house team that needs help with development, sampling or supplier follow-up.',
   },
   {
     id: 'scale',
     name: 'Scale',
-    question: 'Juggling more than one moving timeline?',
+    question: 'Too many timelines to juggle?',
     description:
-      'When ranges, suppliers and approvals overlap, keeping everyone aligned becomes work of its own. We help coordinate the details across what is in motion.',
-    example:
-      'Several ranges need clear ownership, development records and production follow-through.',
-  },
-] as const;
-
-const capabilities = [
-  {
-    name: 'Read the market',
-    description: 'Customer, competitor and trend research to inform the choices ahead.',
-  },
-  {
-    name: 'Shape the range',
-    description: 'Collection strategy, designs, colours and materials around your brand.',
-  },
-  {
-    name: 'Develop the details',
-    description: 'Tech packs, patterns, samples, fittings and revisions.',
-  },
-  {
-    name: 'Find the right fit',
-    description: 'Fabric, trim and factory options, quotes and costing conversations.',
-  },
-  {
-    name: 'Keep production moving',
-    description: 'Supplier follow-up, quality checks and coordination through dispatch.',
+      'When ranges, suppliers and approvals overlap, keeping everyone aligned becomes a job in itself. We take it on.',
+    bestFor:
+      'Several ranges that need clear ownership, development records and production follow-through.',
   },
 ] as const;
 
 const scopeFactors = [
   {
-    title: 'What is in motion',
+    title: 'The size of it',
     description:
-      'The number of styles or ranges, their stage of development and how complex they are.',
+      'How many products, how far along they are, and how complex they get.',
   },
   {
-    title: 'Which hands you need',
+    title: 'The skills it takes',
     description:
-      'The research, creative, technical, sourcing and production work we agree to take on.',
+      'Research, creative, technical, sourcing, production. You only pay for the parts we take on.',
   },
   {
-    title: 'How the work needs to run',
-    description: 'Timelines, priorities, coordination and the way our team will work with yours.',
+    title: 'The pace it runs at',
+    description: 'Your timeline, your priorities, and how closely our team works with yours.',
   },
 ] as const;
 
@@ -107,26 +86,34 @@ const questions = [
   },
 ] as const;
 
+const sectionHeading =
+  'mx-auto max-w-3xl text-center text-3xl leading-[1.12] font-medium tracking-[-0.04em] text-[var(--text-on-light)] sm:text-5xl';
+
 export default function PricingPage() {
   return (
     <>
       <SectionBand surface="light" spacing="default" hairlineBottom>
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:items-end">
-          <div className="space-y-6">
+        <Container className="space-y-10">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
             <Eyebrow>PRICING & SCOPE</Eyebrow>
-            <h1 className="text-display-hero max-w-[18ch] text-[var(--text-on-light)]">
-              Pricing starts with the work. Not a package ladder.
+            <h1 className="max-w-[20ch] text-3xl leading-[1.12] font-medium tracking-[-0.04em] text-[var(--text-on-light)] sm:text-5xl">
+              Priced for the brand you are.
             </h1>
-            <p className="text-body-lead max-w-[58ch] text-[var(--text-body)]">
-              We work on a retainer shaped around what your brand needs. Launch, Grow and Scale are
-              starting points, not levels that unlock different services. The work, the people
-              involved and the fee are agreed around your brief.
+            <p className="text-body-lead max-w-[65ch] text-[var(--text-body)]">
+              Launch, Grow and Scale are three retainers built for three kinds of brands: new,
+              growing and running several lines. None is a cut-down version of another. Inside
+              each, the work, the people and the fee are shaped around your brief.
             </p>
-            <ButtonLink href="/contact" variant="primary" size="lg">
-              Tell us what’s in motion <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </ButtonLink>
+            <div className="flex flex-wrap justify-center gap-3">
+              <ButtonLink href="#pricing-starting-points" variant="primary" size="lg">
+                Find your package <ArrowDown aria-hidden="true" className="h-4 w-4" />
+              </ButtonLink>
+              <ButtonLink href="/contact" variant="secondary-light" size="lg">
+                Talk to us <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </ButtonLink>
+            </div>
           </div>
-          <div className="rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-sand)] p-7 sm:p-9">
+          <div className="mx-auto max-w-3xl rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-sand)] p-7 text-center sm:p-9">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-on-light-muted)]">
               THE SHORT VERSION
             </p>
@@ -138,11 +125,11 @@ export default function PricingPage() {
         </Container>
       </SectionBand>
 
-      <SectionBand surface="light" spacing="default" hairlineBottom>
+      <SectionBand id="pricing-starting-points" surface="light" spacing="default" hairlineBottom className="scroll-mt-20">
         <Container className="space-y-10">
-          <div className="max-w-3xl space-y-4">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
             <Eyebrow>START WHERE YOU ARE</Eyebrow>
-            <h2 className="text-display-section text-[var(--text-on-light)]">
+            <h2 className={sectionHeading}>
               Which situation sounds like yours?
             </h2>
             <p className="text-body-lead text-[var(--text-body)]">
@@ -165,7 +152,7 @@ export default function PricingPage() {
                 </h3>
                 <p className="mt-4 leading-relaxed text-[var(--text-body)]">{point.description}</p>
                 <p className="mt-6 border-t border-[var(--border-light)] pt-5 text-sm leading-relaxed text-[var(--text-on-light-muted)]">
-                  For example: {point.example}
+                  Best for: {point.bestFor}
                 </p>
               </article>
             ))}
@@ -173,46 +160,19 @@ export default function PricingPage() {
         </Container>
       </SectionBand>
 
-      <SectionBand surface="sand" spacing="default" hairlineBottom>
-        <Container className="space-y-10">
-          <div className="max-w-3xl space-y-4">
-            <Eyebrow>WHAT WE CAN BRING IN</Eyebrow>
-            <h2 className="text-display-section text-[var(--text-on-light)]">
-              The services don’t belong to a stage.
-            </h2>
-            <p className="text-body-lead text-[var(--text-body)]">
-              Any of these capabilities can be part of your scope. We decide what is useful for your
-              collection and who is responsible for what.
-            </p>
-          </div>
-          <div className="grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--border-light)] md:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((capability) => (
-              <div key={capability.name} className="bg-white p-6 sm:p-8">
-                <h3 className="text-lg font-medium text-[var(--text-on-light)]">
-                  {capability.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-body)]">
-                  {capability.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </SectionBand>
-
       <SectionBand surface="light" spacing="default" hairlineBottom>
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="space-y-4">
-            <Eyebrow>HOW THE FEE TAKES SHAPE</Eyebrow>
-            <h2 className="text-display-section text-[var(--text-on-light)]">
-              We scope the work before we quote it.
+        <Container className="space-y-10">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <Eyebrow>HOW YOUR FEE IS SET</Eyebrow>
+            <h2 className={sectionHeading}>
+              Three things set your fee.
             </h2>
             <p className="text-body-lead text-[var(--text-body)]">
-              A useful quote starts with a real conversation, not a guess from a pricing table.
-              These are the things we need to understand.
+              Your package is the starting point. These decide the final number, and we agree it
+              with you before anything starts.
             </p>
           </div>
-          <ol className="divide-y divide-[var(--border-light)] border-t border-[var(--border-light)]">
+          <ol className="mx-auto max-w-4xl divide-y divide-[var(--border-light)] border-t border-[var(--border-light)]">
             {scopeFactors.map((factor, index) => (
               <li key={factor.title} className="grid grid-cols-[2.5rem_1fr] gap-4 py-6">
                 <span className="font-mono text-sm text-[var(--text-on-light-muted)]">
@@ -232,43 +192,43 @@ export default function PricingPage() {
         </Container>
       </SectionBand>
 
-      <SectionBand surface="sand" spacing="default" hairlineBottom>
-        <Container className="space-y-10">
-          <div className="max-w-3xl space-y-4">
-            <Eyebrow>FROM HELLO TO A PROPOSAL</Eyebrow>
-            <h2 className="text-display-section text-[var(--text-on-light)]">
-              Here’s how we work out what fits.
+      <SectionBand surface="dark" spacing="default" hairlineBottom className="bg-[#191919]">
+        <Container className="max-w-5xl space-y-12">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <Eyebrow tone="on-dark">FROM HELLO TO A PROPOSAL</Eyebrow>
+            <h2 className="mx-auto max-w-3xl text-center text-3xl leading-[1.12] font-medium tracking-[-0.04em] text-white sm:text-5xl">
+              Three steps. No guesswork.
             </h2>
           </div>
-          <ol className="grid gap-5 md:grid-cols-3">
+          <ol className="border-t border-white/20">
             {[
               {
-                title: 'Tell us what you’re making',
+                title: 'You tell us what you’re making',
                 detail:
-                  'An idea, an existing range or several collections in motion. Start wherever you are.',
+                  'One idea, a range that needs work, or several collections already moving. Start wherever you are.',
               },
               {
-                title: 'Talk through the work',
+                title: 'We dig into it',
                 detail:
-                  'We look at what is already in place, what is getting stuck and which skills would help.',
+                  'What’s already in place, what’s stuck, and which skills would actually help. Then we tell you straight.',
               },
               {
-                title: 'Review a clear scope',
+                title: 'You get a clear proposal',
                 detail:
-                  'The proposal sets out the work, responsibilities, fee and any costs that need a separate decision.',
+                  'The work, who does what, the fee, and anything extra that needs your OK first. No surprises.',
               },
             ].map((step, index) => (
               <li
                 key={step.title}
-                className="rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-white p-6 sm:p-8"
+                className="grid gap-3 border-b border-white/20 py-6 sm:grid-cols-[4rem_minmax(0,0.85fr)_minmax(0,1.5fr)] sm:gap-8"
               >
-                <span className="font-mono text-sm text-[var(--text-on-light-muted)]">
+                <span className="text-lg font-medium text-white/80">
                   0{index + 1}
                 </span>
-                <h3 className="mt-5 text-lg font-medium text-[var(--text-on-light)]">
+                <h3 className="text-lg leading-snug font-semibold text-white sm:text-xl">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-body)]">
+                <p className="text-base leading-relaxed text-white/85 sm:text-lg">
                   {step.detail}
                 </p>
               </li>
@@ -278,41 +238,20 @@ export default function PricingPage() {
       </SectionBand>
 
       <SectionBand surface="light" spacing="default">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="space-y-4">
-            <Eyebrow>GOOD QUESTIONS</Eyebrow>
-            <h2 className="text-display-section text-[var(--text-on-light)]">
+        <Container className="max-w-4xl space-y-10 lg:space-y-14">
+          <MotionReveal>
+            <h2 className={sectionHeading}>
               The things you should know before saying yes.
             </h2>
-          </div>
-          <dl className="divide-y divide-[var(--border-light)] border-t border-[var(--border-light)]">
-            {questions.map((item) => (
-              <div key={item.question} className="py-6">
-                <dt className="text-lg font-medium text-[var(--text-on-light)]">{item.question}</dt>
-                <dd className="mt-3 text-sm leading-relaxed text-[var(--text-body)]">
-                  {item.answer}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          </MotionReveal>
+          <AccordionList
+            items={questions.map((item, index) => ({ id: `pricing-question-${index + 1}`, ...item }))}
+            tone="on-light"
+            type="single"
+          />
         </Container>
       </SectionBand>
 
-      <SectionBand surface="forest" spacing="compact">
-        <Container className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <Eyebrow tone="on-dark">NEXT STEP</Eyebrow>
-            <h2 className="text-display-section text-white">Tell us what’s on your plate.</h2>
-            <p className="text-body-lead text-white/85">
-              A first idea, work already underway or more collections than you can comfortably
-              track—we’ll start by understanding what you need.
-            </p>
-          </div>
-          <ButtonLink href="/contact" variant="secondary-dark" size="lg">
-            Start the conversation <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-          </ButtonLink>
-        </Container>
-      </SectionBand>
     </>
   );
 }
